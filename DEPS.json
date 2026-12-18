@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-18T08:10:00Z",
+  "updatedAt": "2026-12-18T20:23:32.641Z",
   "repos": [
     {
       "name": ".github",
@@ -10,7 +10,7 @@
       "capabilityId": "io.github.awesome-os.org-workflows",
       "layer": "org",
       "dependsOn": [],
-      "commit": "3158dcc",
+      "commit": "611580f",
       "version": "0.0.0"
     },
     {
@@ -18,16 +18,21 @@
       "repo": "awesome-os/buildchain",
       "capabilityId": "io.github.awesome-os.buildchain",
       "layer": "toolchain",
-      "dependsOn": [".github"],
-      "commit": "bb1af1c",
-      "version": "0.0.0-ta352da03.3d8aaa11.5c12960e.0"
+      "dependsOn": [
+        ".github"
+      ],
+      "commit": "8692fee",
+      "version": "0.0.0-ta352da03.3d8aaa11.a56b767c.0"
     },
     {
       "name": "ttfx-bootloader",
       "repo": "awesome-os/ttfx-bootloader",
       "capabilityId": "io.github.awesome-os.ttfx-bootloader",
       "layer": "boot",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "b02aea0",
       "version": "0.0.0-t867ba3d5.672d7d3d.3d52253e.0"
     },
@@ -36,25 +41,35 @@
       "repo": "awesome-os/kernel-patches",
       "capabilityId": "io.github.awesome-os.kernel-patches",
       "layer": "kernel",
-      "dependsOn": [".github", "buildchain"],
-      "commit": "af72bae",
-      "version": "0.0.0-t425d2c5e.95938618.2de7ff21.0"
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "6c4fd1a",
+      "version": "0.0.0-t62762ed1.857b4dc2.1181ff37.0"
     },
     {
       "name": "kernel-linux",
       "repo": "awesome-os/kernel-linux",
       "capabilityId": "io.github.awesome-os.kernel-linux",
       "layer": "kernel",
-      "dependsOn": [".github", "buildchain", "kernel-patches"],
-      "commit": "47e76a8",
-      "version": "0.0.0-t96d8a782.8cd4afeb.714ec0be.0"
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-patches"
+      ],
+      "commit": "5550bd7",
+      "version": "0.0.0-t20c89123.c67b9e4d.141ea64a.0"
     },
     {
       "name": "cap-hw-detect",
       "repo": "awesome-os/cap-hw-detect",
       "capabilityId": "io.github.awesome-os.cap-hw-detect",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "8098465",
       "version": "0.0.0-tcff1da81.2f2579f5.13d40b80.0"
     },
@@ -63,7 +78,11 @@
       "repo": "awesome-os/cap-scheduler",
       "capabilityId": "io.github.awesome-os.cap-scheduler",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "kernel-patches"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-patches"
+      ],
       "commit": "9438f76",
       "version": "0.0.0-t26618e10.5117e38b.94c15edb.0"
     },
@@ -72,7 +91,10 @@
       "repo": "awesome-os/cap-updater",
       "capabilityId": "io.github.awesome-os.cap-updater",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "273f5c9",
       "version": "0.0.0-te0f94d9d.bfcbf624.2fce4589.0"
     },
@@ -81,7 +103,12 @@
       "repo": "awesome-os/cap-installer",
       "capabilityId": "io.github.awesome-os.cap-installer",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "ttfx-bootloader", "kernel-linux"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "ttfx-bootloader",
+        "kernel-linux"
+      ],
       "commit": "6558ea4",
       "version": "0.0.0-t0088257f.310b2987.d2f1289b.0"
     },
@@ -90,7 +117,12 @@
       "repo": "awesome-os/cap-recovery",
       "capabilityId": "io.github.awesome-os.cap-recovery",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "ttfx-bootloader", "kernel-linux"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "ttfx-bootloader",
+        "kernel-linux"
+      ],
       "commit": "0b98e02",
       "version": "0.0.0-t0706ebf2.34a8d8fd.a3cdc931.0"
     },
@@ -99,7 +131,10 @@
       "repo": "awesome-os/cap-benchmarker",
       "capabilityId": "io.github.awesome-os.cap-benchmarker",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "9ca4727",
       "version": "0.0.0-ta7b36672.c81f28ff.b5cc5c46.0"
     },
@@ -108,7 +143,11 @@
       "repo": "awesome-os/cap-oversight",
       "capabilityId": "io.github.awesome-os.cap-oversight",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "capability-registry"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "capability-registry"
+      ],
       "commit": "70fb23e",
       "version": "0.0.0-t95b29554.7c3aad85.81462a7a.0"
     },
@@ -117,7 +156,10 @@
       "repo": "awesome-os/cap-notebook",
       "capabilityId": "io.github.awesome-os.cap-notebook",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "f9d8bc1",
       "version": "0.0.0-t96c57573.ab099717.7b0180ff.0"
     },
@@ -126,7 +168,10 @@
       "repo": "awesome-os/cap-studio-3d",
       "capabilityId": "io.github.awesome-os.cap-studio-3d",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "cffaf76",
       "version": "0.0.0-t5506441d.a7c98b67.7cf22ace.0"
     },
@@ -135,7 +180,10 @@
       "repo": "awesome-os/cap-showcase-games",
       "capabilityId": "io.github.awesome-os.cap-showcase-games",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "592150c",
       "version": "0.0.0-t0515e7aa.221f1fbf.ff98ddc1.0"
     },
@@ -144,25 +192,36 @@
       "repo": "awesome-os/cap-skia",
       "capabilityId": "io.github.awesome-os.cap-skia",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
-      "commit": "74d3925",
-      "version": "0.0.0-t7321d7bd.fc0c2bc9.bf31f875.0"
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "9d2cf6e",
+      "version": "0.0.0-t7321d7bd.fc0c2bc9.ec5913db.0"
     },
     {
       "name": "cap-dawn",
       "repo": "awesome-os/cap-dawn",
       "capabilityId": "io.github.awesome-os.cap-dawn",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
-      "commit": "fba442c",
-      "version": "0.0.0-tbd76ea02.c9a425c5.2a0148d0.0"
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "87da092",
+      "version": "0.0.0-tbd76ea02.c9a425c5.06160c1a.0"
     },
     {
       "name": "cap-chromium-content",
       "repo": "awesome-os/cap-chromium-content",
       "capabilityId": "io.github.awesome-os.cap-chromium-content",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "cap-skia", "cap-dawn"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-skia",
+        "cap-dawn"
+      ],
       "commit": "1d6742e",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0"
     },
@@ -171,7 +230,10 @@
       "repo": "awesome-os/capability-redirector",
       "capabilityId": "io.github.awesome-os.capability-redirector",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain"],
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
       "commit": "b479de5",
       "version": "0.0.0-t60b6a375.abe9f12a.541cf484.0"
     },
@@ -180,16 +242,26 @@
       "repo": "awesome-os/capability-registry",
       "capabilityId": "io.github.awesome-os.capability-registry",
       "layer": "capability",
-      "dependsOn": [".github", "buildchain", "capability-redirector"],
-      "commit": "c2f2591",
-      "version": "0.0.0-t127f6109.d252e317.d14128b5.0"
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "capability-redirector"
+      ],
+      "commit": "4b717b5",
+      "version": "0.0.0-t0ec0c7a2.d252e317.d14128b5.0"
     },
     {
       "name": "edition-server",
       "repo": "awesome-os/edition-server",
       "capabilityId": "io.github.awesome-os.edition-server",
       "layer": "edition",
-      "dependsOn": [".github", "buildchain", "kernel-linux", "cap-scheduler", "cap-updater"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-linux",
+        "cap-scheduler",
+        "cap-updater"
+      ],
       "commit": "f6a372e",
       "version": "0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0"
     },
@@ -198,7 +270,13 @@
       "repo": "awesome-os/edition-handheld",
       "capabilityId": "io.github.awesome-os.edition-handheld",
       "layer": "edition",
-      "dependsOn": [".github", "buildchain", "kernel-linux", "cap-hw-detect", "cap-scheduler"],
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-linux",
+        "cap-hw-detect",
+        "cap-scheduler"
+      ],
       "commit": "b556a7f",
       "version": "0.0.0-t72745296.4add5014.efedce61.0"
     },
@@ -224,8 +302,8 @@
         "edition-server",
         "edition-handheld"
       ],
-      "commit": "b2b8e72",
-      "version": "0.0.0-tb68da714.c7dc4838.4ff4a281.0"
+      "commit": "c5e0e23",
+      "version": "0.0.0-t349d4a92.c7dc4838.d8bbe14c.0"
     }
   ]
 }
