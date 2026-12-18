@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   roll-deps:
@@ -21,14 +22,21 @@ jobs:
           node-version: "24"
 
       - name: Poll Latest Commits & Triplets from awesome-os Org
+        id: poll
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node -e '
-            const fs = require("fs");
-            const { execFileSync } = require("child_process");
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { execFileSync } from "node:child_process";
+            import { classifyTripletDrift } from "./src/deps.mts";
+
             const deps = JSON.parse(fs.readFileSync("DEPS.json", "utf8"));
+            const changes = [];
+
             for (const r of deps.repos) {
+              const oldCommit = r.commit;
+              const oldVersion = r.version;
               try {
                 const sha = execFileSync("gh", ["api", `repos/${r.repo}/commits/main`, "--jq", ".sha[0:7]"], { encoding: "utf8" }).trim();
                 if (sha) r.commit = sha;
@@ -38,9 +46,31 @@ jobs:
                 const m = JSON.parse(Buffer.from(b64, "base64").toString("utf8"));
                 if (m.version) r.version = m.version;
               } catch {}
+
+              if (r.commit !== oldCommit || r.version !== oldVersion) {
+                const drift = classifyTripletDrift(oldVersion, r.version);
+                changes.push({
+                  name: r.name,
+                  repo: r.repo,
+                  oldCommit,
+                  newCommit: r.commit,
+                  oldVersion,
+                  newVersion: r.version,
+                  drift,
+                });
+              }
             }
-            deps.updatedAt = new Date().toISOString();
-            fs.writeFileSync("DEPS.json", JSON.stringify(deps, null, 2) + "\n", "utf8");
+
+            if (changes.length > 0) {
+              deps.updatedAt = new Date().toISOString();
+              fs.writeFileSync("DEPS.json", JSON.stringify(deps, null, 2) + "\n", "utf8");
+            }
+
+            const breaking = changes.filter((c) => c.drift === "abi-breaking" || c.drift === "signature-change");
+            const requiresPr = breaking.length > 0;
+            fs.writeFileSync("/tmp/roll-summary.json", JSON.stringify({ changes, breaking, requiresPr }, null, 2) + "\n", "utf8");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `requires_pr=${requiresPr}\nchanged_count=${changes.length}\n`);
+            console.log(JSON.stringify({ changedCount: changes.length, breakingCount: breaking.length, requiresPr }, null, 2));
           '
 
       - name: Regenerate org-graph.json & Verify Tests
@@ -48,12 +78,48 @@ jobs:
           npm run graph
           npm test
 
-      - name: Commit Rolled DEPS.json (if changed)
+      - name: Commit Safe Rolls or Open PR for ABI/Signature Drift
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUIRES_PR: ${{ steps.poll.outputs.requires_pr }}
         run: |
           git config user.name "awesome-os-bot"
           git config user.email "bot@awesome-os.dev"
           if ! git diff --quiet DEPS.json org-graph.json; then
-            git add DEPS.json org-graph.json
-            git commit -m "chore(deps): auto-roll awesome-os capability triplets [skip ci]"
-            git push origin HEAD:main
+            if [ "$REQUIRES_PR" = "true" ]; then
+              BRANCH="auto-roll/drift-${GITHUB_RUN_ID:-manual}"
+              git checkout -b "$BRANCH"
+              git add DEPS.json org-graph.json
+              git commit -m "chore(deps): PR-gated auto-roll (ABI/signature drift detected)"
+              git push origin "$BRANCH"
+
+              node -e '
+                const fs = require("fs");
+                const summary = JSON.parse(fs.readFileSync("/tmp/roll-summary.json", "utf8"));
+                const rows = summary.changes
+                  .map((c) => `| \`${c.name}\` | \`${c.drift}\` | \`${c.oldCommit}\` -> \`${c.newCommit}\` | \`${c.oldVersion}\` -> \`${c.newVersion}\` |`)
+                  .join("\n");
+                const body = [
+                  "## PR-Gated Dependency Auto-Roll",
+                  "",
+                  `Detected **${summary.breaking.length}** \`abi-breaking\` or \`signature-change\` triplet drift(s) across **${summary.changes.length}** rolled repos.`,
+                  "Direct push to `main` was blocked by the PR-Gated Autoroller policy; review downstream impact before merging.",
+                  "",
+                  "| Repo | Drift | Commit | SemVer-Triplet |",
+                  "| :--- | :--- | :--- | :--- |",
+                  rows,
+                ].join("\n");
+                fs.writeFileSync("/tmp/roll-pr-body.md", body + "\n", "utf8");
+              '
+
+              gh pr create \
+                --base main \
+                --head "$BRANCH" \
+                --title "chore(deps): PR-gated auto-roll (ABI/signature drift)" \
+                --body-file /tmp/roll-pr-body.md
+            else
+              git add DEPS.json org-graph.json
+              git commit -m "chore(deps): auto-roll awesome-os capability triplets [skip ci]"
+              git push origin HEAD:main
+            fi
           fi

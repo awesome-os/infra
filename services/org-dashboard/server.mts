@@ -2,31 +2,190 @@
 /**
  * @file services/org-dashboard/server.mts
  * @description Zero-dependency **Awesome-OS Org Control Plane** web UI showing
- * all 16+ capability repos, topological layers, SemVer-Triplet versions, and
- * dependency relations (`/`, `/api/deps`, `/api/graph`).
+ * all 23 capability repos, interactive zoomable SVG dependency DAG, live search
+ * & layer filtering, live GitHub Actions badge links, SemVer-Triplet versions,
+ * and JSON endpoints (`/`, `/api/deps`, `/api/graph`).
  */
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildOrgGraph, loadDeps, type DepsManifest, type OrgGraph } from '../../src/deps.mts';
+import { buildOrgGraph, loadDeps, type DepRepoEntry, type DepsManifest, type OrgGraph, type OrgLayer } from '../../src/deps.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+const LAYER_ORDER: OrgLayer[] = [
+  'org',
+  'toolchain',
+  'boot',
+  'kernel',
+  'capability',
+  'edition',
+  'distro',
+];
+
+const LAYER_COLORS: Record<OrgLayer, string> = {
+  org: '#64748b',
+  toolchain: '#8b5cf6',
+  boot: '#f59e0b',
+  kernel: '#ef4444',
+  capability: '#0ea5e9',
+  edition: '#10b981',
+  distro: '#ec4899',
+};
+
+interface DagNodePos {
+  repo: DepRepoEntry;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+function computeLayeredDagLayout(deps: DepsManifest): {
+  nodes: DagNodePos[];
+  headers: Array<{ label: string; x: number; layer: OrgLayer }>;
+  width: number;
+  height: number;
+} {
+  const nodeW = 166;
+  const nodeH = 40;
+  const colGap = 54;
+  const rowGap = 14;
+  const padX = 28;
+  const padTop = 52;
+  const padBottom = 28;
+
+  const byLayer = new Map<OrgLayer, DepRepoEntry[]>();
+  for (const layer of LAYER_ORDER) byLayer.set(layer, []);
+  for (const r of deps.repos) {
+    byLayer.get(r.layer)?.push(r);
+  }
+
+  // Split large layers (e.g. capability with 15 repos) into 2 balanced columns
+  const columns: Array<{ layer: OrgLayer; label: string; items: DepRepoEntry[] }> = [];
+  for (const layer of LAYER_ORDER) {
+    const items = byLayer.get(layer) ?? [];
+    if (items.length === 0) continue;
+    if (items.length > 8) {
+      const mid = Math.ceil(items.length / 2);
+      columns.push({ layer, label: `${layer} (1/2)`, items: items.slice(0, mid) });
+      columns.push({ layer, label: `${layer} (2/2)`, items: items.slice(mid) });
+    } else {
+      columns.push({ layer, label: layer, items });
+    }
+  }
+
+  const maxRows = Math.max(1, ...columns.map((c) => c.items.length));
+  const contentH = maxRows * nodeH + (maxRows - 1) * rowGap;
+  const width = padX * 2 + columns.length * nodeW + (columns.length - 1) * colGap;
+  const height = padTop + contentH + padBottom;
+
+  const nodes: DagNodePos[] = [];
+  const headers: Array<{ label: string; x: number; layer: OrgLayer }> = [];
+
+  columns.forEach((col, ci) => {
+    const x = padX + ci * (nodeW + colGap);
+    headers.push({ label: col.label.toUpperCase(), x: x + nodeW / 2, layer: col.layer });
+    const colH = col.items.length * nodeH + (col.items.length - 1) * rowGap;
+    const startY = padTop + Math.round((contentH - colH) / 2);
+    col.items.forEach((repo, ri) => {
+      nodes.push({
+        repo,
+        x,
+        y: startY + ri * (nodeH + rowGap),
+        w: nodeW,
+        h: nodeH,
+      });
+    });
+  });
+
+  return { nodes, headers, width, height };
+}
+
 export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): string {
-  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const rows = deps.repos
+  const esc = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const layout = computeLayeredDagLayout(deps);
+  const posByName = new Map(layout.nodes.map((n) => [n.repo.name, n]));
+
+  const svgHeaders = layout.headers
     .map(
-      (r) => `<tr>
-        <td><a href="https://github.com/${esc(r.repo)}" target="_blank">${esc(r.name)}</a></td>
-        <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
-        <td class="mono">${esc(r.version)}</td>
-        <td class="mono">${esc(r.commit)}</td>
-        <td class="mono">${esc(r.dependsOn.join(', ') || '—')}</td>
-        <td class="mono">${esc((graph.dependents[r.name] ?? []).join(', ') || '—')}</td>
-      </tr>`,
+      (h) =>
+        `<text x="${h.x}" y="26" text-anchor="middle" class="dag-col-hdr" fill="${LAYER_COLORS[h.layer]}">${esc(h.label)}</text>`,
     )
+    .join('\n      ');
+
+  const svgEdges = graph.edges
+    .map((e) => {
+      const a = posByName.get(e.from);
+      const b = posByName.get(e.to);
+      if (!a || !b) return '';
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      const x2 = b.x;
+      const y2 = b.y + b.h / 2;
+      const dx = Math.max(28, Math.abs(x2 - x1) * 0.45);
+      const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      return `<path class="dag-edge" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="${d}" />`;
+    })
+    .filter(Boolean)
+    .join('\n      ');
+
+  const svgNodes = layout.nodes
+    .map((n) => {
+      const color = LAYER_COLORS[n.repo.layer];
+      const label = n.repo.name.length > 21 ? `${n.repo.name.slice(0, 20)}…` : n.repo.name;
+      return `<g class="dag-node" data-repo="${esc(n.repo.name)}" data-layer="${esc(n.repo.layer)}" transform="translate(${n.x},${n.y})">
+        <rect class="node-bg" width="${n.w}" height="${n.h}" rx="7" ry="7" />
+        <rect class="node-accent" width="5" height="${n.h}" rx="2" fill="${color}" />
+        <text x="13" y="17" class="node-title">${esc(label)}</text>
+        <text x="13" y="31" class="node-sub">${esc(n.repo.layer)} · ${esc(n.repo.commit)}</text>
+        <title>${esc(n.repo.name)} (${esc(n.repo.layer)}) — ${esc(n.repo.version)}</title>
+      </g>`;
+    })
+    .join('\n      ');
+
+  const rows = deps.repos
+    .map((r) => {
+      const downstream = graph.dependents[r.name] ?? [];
+      const searchBlob = [r.name, r.repo, r.capabilityId, r.layer, r.commit, r.version, ...r.dependsOn, ...downstream]
+        .join(' ')
+        .toLowerCase();
+      return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-search="${esc(searchBlob)}">
+        <td>
+          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+          <div class="cap-id">${esc(r.capabilityId)}</div>
+        </td>
+        <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
+        <td>
+          <a class="actions-badge" href="https://github.com/${esc(r.repo)}/actions" target="_blank" rel="noopener" title="View GitHub Actions workflows for ${esc(r.repo)}">
+            <span class="ab-k">Actions</span><span class="ab-v">CI ↗</span>
+          </a>
+        </td>
+        <td class="mono">${esc(r.version)}</td>
+        <td class="mono"><a class="commit-link" href="https://github.com/${esc(r.repo)}/commit/${esc(r.commit)}" target="_blank" rel="noopener">${esc(r.commit)}</a></td>
+        <td class="mono">${esc(r.dependsOn.join(', ') || '—')}</td>
+        <td class="mono">${esc(downstream.join(', ') || '—')}</td>
+      </tr>`;
+    })
     .join('\n');
+
+  const layerOptions = LAYER_ORDER.map((l) => `<option value="${l}">${l}</option>`).join('');
+
+  const graphClientData = JSON.stringify({
+    edges: graph.edges,
+    repos: deps.repos.map((r) => ({
+      name: r.name,
+      repo: r.repo,
+      layer: r.layer,
+      version: r.version,
+      commit: r.commit,
+      dependsOn: r.dependsOn,
+      dependents: graph.dependents[r.name] ?? [],
+    })),
+  }).replace(/<\//g, '<\\/');
 
   return `<!doctype html>
 <html lang="en">
@@ -36,16 +195,75 @@ export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): str
 <title>Awesome-OS Infra — Org Control Plane</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; padding: 28px; }
-  h1 { font-size: 22px; margin-bottom: 6px; color: #38bdf8; }
-  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
-  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #334155; font-size: 13px; }
+  body { background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; padding: 24px 28px; }
+  .wrap { max-width: 1440px; margin: 0 auto; }
+  .hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
+  h1 { font-size: 22px; margin-bottom: 4px; color: #38bdf8; }
+  .sub { color: #94a3b8; font-size: 13px; }
+  .nav a { color: #38bdf8; text-decoration: none; font-weight: 700; margin-left: 16px; font-size: 13px; }
+  .nav a:hover { text-decoration: underline; }
+
+  .dag-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; margin-bottom: 20px; overflow: hidden; }
+  .dag-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 14px; background: #0b1220; border-bottom: 1px solid #334155;
+  }
+  .dag-title { font-size: 13px; font-weight: 700; color: #f8fafc; }
+  .dag-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dag-btn {
+    padding: 5px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b;
+    color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .dag-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+  .zoom-pill { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #94a3b8; min-width: 44px; text-align: center; }
+  .dag-info {
+    padding: 8px 14px; background: #111c33; border-bottom: 1px solid #1e293b;
+    font-size: 12px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  }
+  .dag-info strong { color: #f8fafc; }
+  .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 99px; margin-right: 4px; vertical-align: middle; }
+  .dag-stage { position: relative; width: 100%; height: 470px; overflow: hidden; cursor: grab; background: radial-gradient(circle at 50% 0%, #162238 0%, #0b1220 100%); }
+  .dag-stage.dragging { cursor: grabbing; }
+  #dag-svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .dag-col-hdr { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
+  .dag-edge { fill: none; stroke: #475569; stroke-width: 1.3; stroke-opacity: 0.45; transition: stroke 0.15s, stroke-opacity 0.15s, stroke-width 0.15s; }
+  .dag-edge.dim { stroke-opacity: 0.07; }
+  .dag-edge.up { stroke: #f59e0b; stroke-width: 2.3; stroke-opacity: 0.95; }
+  .dag-edge.down { stroke: #10b981; stroke-width: 2.3; stroke-opacity: 0.95; }
+  .dag-node { cursor: pointer; transition: opacity 0.15s; }
+  .dag-node .node-bg { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
+  .dag-node:hover .node-bg { stroke: #38bdf8; fill: #24344d; }
+  .dag-node.dim { opacity: 0.18; }
+  .dag-node.selected .node-bg { stroke: #38bdf8; stroke-width: 2.4; fill: #16324f; }
+  .dag-node.up .node-bg { stroke: #f59e0b; stroke-width: 1.8; }
+  .dag-node.down .node-bg { stroke: #10b981; stroke-width: 1.8; }
+  .node-title { fill: #f8fafc; font-size: 11.5px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+  .node-sub { fill: #94a3b8; font-size: 9.5px; font-family: ui-monospace, Consolas, monospace; }
+
+  .filter-bar {
+    display: grid; grid-template-columns: 1.6fr 200px auto auto; gap: 10px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .filter-bar input, .filter-bar select, .filter-bar button {
+    padding: 9px 12px; border-radius: 8px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-size: 13px; outline: none;
+  }
+  .filter-bar input:focus, .filter-bar select:focus { border-color: #38bdf8; }
+  .filter-bar button { background: #0284c7; border-color: #38bdf8; font-weight: 700; cursor: pointer; }
+  .repo-count { font-size: 12px; color: #94a3b8; text-align: right; white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #334155; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #334155; font-size: 13px; vertical-align: top; }
   th { background: #0b1220; color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  tr:hover td { background: #243247; }
+  tr.selected-row td { background: #16324f; }
   a { color: #38bdf8; text-decoration: none; font-weight: 700; }
   a:hover { text-decoration: underline; }
+  .cap-id { font-size: 11px; color: #64748b; font-family: ui-monospace, Consolas, monospace; margin-top: 2px; }
   .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #cbd5e1; }
-  .badge { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #334155; color: #f8fafc; }
+  .commit-link { color: #cbd5e1; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #334155; color: #f8fafc; }
   .layer-org { background: #475569; }
   .layer-toolchain { background: #7c3aed; }
   .layer-boot { background: #d97706; }
@@ -53,17 +271,253 @@ export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): str
   .layer-capability { background: #0284c7; }
   .layer-edition { background: #059669; }
   .layer-distro { background: #db2777; }
+
+  .actions-badge {
+    display: inline-flex; align-items: center; border-radius: 5px; overflow: hidden;
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
+    border: 1px solid #334155; text-decoration: none !important; white-space: nowrap;
+  }
+  .actions-badge .ab-k { background: #0b1220; color: #cbd5e1; padding: 2px 6px; }
+  .actions-badge .ab-v { background: #15803d; color: #f0fdf4; padding: 2px 7px; }
+  .actions-badge:hover .ab-v { background: #16a34a; }
+
+  @media (max-width: 820px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+    .repo-count { text-align: left; }
+  }
 </style>
 </head>
 <body>
-  <h1>Awesome-OS Infra — Org Control Plane</h1>
-  <div class="sub">${deps.repos.length} tracked capability repositories · ${graph.edges.length} DAG dependency edges · SemVer-Triplet Algebra</div>
-  <table>
-    <thead>
-      <tr><th>Repository</th><th>Layer</th><th>SemVer-Triplet</th><th>Commit</th><th>Depends On</th><th>Downstream Consumers</th></tr>
-    </thead>
-    <tbody>${rows}</tbody>
-  </table>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1>Awesome-OS Infra — Org Control Plane</h1>
+      <div class="sub">${deps.repos.length} tracked capability repositories · ${graph.edges.length} DAG dependency edges · SemVer-Triplet Algebra</div>
+    </div>
+    <div class="nav">
+      <a href="https://awesome-os.github.io/">Awesome-OS Hub</a>
+      <a href="https://awesome-os.github.io/capability-registry/">Capability Registry</a>
+      <a href="./DEPS.json">DEPS.json</a>
+      <a href="./org-graph.json">org-graph.json</a>
+    </div>
+  </div>
+
+  <section class="dag-card" aria-label="Interactive SVG Dependency Graph">
+    <div class="dag-toolbar">
+      <div class="dag-title">Interactive Layered SVG Dependency DAG (${deps.repos.length} repos · ${graph.edges.length} edges)</div>
+      <div class="dag-controls">
+        <button type="button" class="dag-btn" id="zoom-out" title="Zoom out">−</button>
+        <span class="zoom-pill" id="zoom-pct">100%</span>
+        <button type="button" class="dag-btn" id="zoom-in" title="Zoom in">+</button>
+        <button type="button" class="dag-btn" id="zoom-reset">Reset View</button>
+        <button type="button" class="dag-btn" id="dag-clear">Clear Selection</button>
+      </div>
+    </div>
+    <div class="dag-info" id="dag-info">
+      <span>Click any node to highlight <span class="legend-dot" style="background:#f59e0b"></span><strong>upstream dependencies</strong> &amp; <span class="legend-dot" style="background:#10b981"></span><strong>downstream consumers</strong>. Scroll to zoom, drag to pan.</span>
+    </div>
+    <div class="dag-stage" id="dag-stage">
+      <svg id="dag-svg" viewBox="0 0 ${layout.width} ${layout.height}" preserveAspectRatio="xMidYMid meet">
+        <g id="dag-viewport">
+          ${svgHeaders}
+          ${svgEdges}
+          ${svgNodes}
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <input id="repo-search" type="search" placeholder="Search ${deps.repos.length} repositories (name, capability ID, commit, dependency)..." />
+    <select id="layer-filter" aria-label="Filter by layer">
+      <option value="">All Layers</option>
+      ${layerOptions}
+    </select>
+    <button type="button" id="filter-reset">Reset</button>
+    <div class="repo-count" id="repo-count">Showing ${deps.repos.length} of ${deps.repos.length} repositories</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>Layer</th>
+          <th>GitHub Actions</th>
+          <th>SemVer-Triplet</th>
+          <th>Commit</th>
+          <th>Depends On</th>
+          <th>Downstream Consumers</th>
+        </tr>
+      </thead>
+      <tbody id="repo-rows">${rows}</tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DATA = ${graphClientData};
+  const repoMap = new Map(DATA.repos.map((r) => [r.name, r]));
+
+  // --- Interactive SVG Pan & Zoom ---
+  const stage = document.getElementById('dag-stage');
+  const svg = document.getElementById('dag-svg');
+  const viewport = document.getElementById('dag-viewport');
+  const zoomPct = document.getElementById('zoom-pct');
+  const infoBar = document.getElementById('dag-info');
+
+  let scale = 1;
+  let tx = 0;
+  let ty = 0;
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let selectedRepo = null;
+
+  function applyTransform() {
+    viewport.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') scale(' + scale.toFixed(3) + ')');
+    zoomPct.textContent = Math.round(scale * 100) + '%';
+  }
+
+  function setZoom(nextScale) {
+    scale = Math.max(0.35, Math.min(2.6, nextScale));
+    applyTransform();
+  }
+
+  document.getElementById('zoom-in').onclick = () => setZoom(scale * 1.2);
+  document.getElementById('zoom-out').onclick = () => setZoom(scale / 1.2);
+  document.getElementById('zoom-reset').onclick = () => { scale = 1; tx = 0; ty = 0; applyTransform(); };
+
+  svg.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    const factor = ev.deltaY < 0 ? 1.12 : 1 / 1.12;
+    setZoom(scale * factor);
+  }, { passive: false });
+
+  stage.addEventListener('mousedown', (ev) => {
+    if (ev.target.closest('.dag-node')) return;
+    dragging = true;
+    stage.classList.add('dragging');
+    dragStartX = ev.clientX - tx;
+    dragStartY = ev.clientY - ty;
+  });
+  window.addEventListener('mousemove', (ev) => {
+    if (!dragging) return;
+    tx = ev.clientX - dragStartX;
+    ty = ev.clientY - dragStartY;
+    applyTransform();
+  });
+  window.addEventListener('mouseup', () => {
+    dragging = false;
+    stage.classList.remove('dragging');
+  });
+
+  // --- Upstream / Downstream Highlighting ---
+  function collectTransitive(start, key) {
+    const visited = new Set();
+    const stack = [...(repoMap.get(start)?.[key] || [])];
+    while (stack.length) {
+      const cur = stack.pop();
+      if (visited.has(cur)) continue;
+      visited.add(cur);
+      for (const nxt of repoMap.get(cur)?.[key] || []) stack.push(nxt);
+    }
+    return visited;
+  }
+
+  const nodeEls = Array.from(svg.querySelectorAll('.dag-node'));
+  const edgeEls = Array.from(svg.querySelectorAll('.dag-edge'));
+  const tableRows = Array.from(document.querySelectorAll('#repo-rows tr'));
+
+  function selectNode(name) {
+    selectedRepo = selectedRepo === name ? null : name;
+    if (!selectedRepo) {
+      nodeEls.forEach((n) => n.classList.remove('selected', 'up', 'down', 'dim'));
+      edgeEls.forEach((e) => e.classList.remove('up', 'down', 'dim'));
+      tableRows.forEach((tr) => tr.classList.remove('selected-row'));
+      infoBar.innerHTML = '<span>Click any node to highlight <span class="legend-dot" style="background:#f59e0b"></span><strong>upstream dependencies</strong> &amp; <span class="legend-dot" style="background:#10b981"></span><strong>downstream consumers</strong>. Scroll to zoom, drag to pan.</span>';
+      return;
+    }
+
+    const upSet = collectTransitive(selectedRepo, 'dependsOn');
+    const downSet = collectTransitive(selectedRepo, 'dependents');
+    const upAll = new Set([...upSet, selectedRepo]);
+    const downAll = new Set([...downSet, selectedRepo]);
+
+    nodeEls.forEach((n) => {
+      const r = n.getAttribute('data-repo');
+      n.classList.remove('selected', 'up', 'down', 'dim');
+      if (r === selectedRepo) n.classList.add('selected');
+      else if (upSet.has(r)) n.classList.add('up');
+      else if (downSet.has(r)) n.classList.add('down');
+      else n.classList.add('dim');
+    });
+
+    edgeEls.forEach((e) => {
+      const from = e.getAttribute('data-from');
+      const to = e.getAttribute('data-to');
+      e.classList.remove('up', 'down', 'dim');
+      if (upAll.has(from) && upAll.has(to) && (to === selectedRepo || upSet.has(to))) {
+        e.classList.add('up');
+      } else if (downAll.has(from) && downAll.has(to) && (from === selectedRepo || downSet.has(from))) {
+        e.classList.add('down');
+      } else {
+        e.classList.add('dim');
+      }
+    });
+
+    tableRows.forEach((tr) => {
+      tr.classList.toggle('selected-row', tr.getAttribute('data-name') === selectedRepo);
+    });
+
+    const info = repoMap.get(selectedRepo);
+    if (info) {
+      infoBar.innerHTML =
+        '<span><strong>' + info.name + '</strong> (' + info.layer + ')</span>' +
+        '<span><span class="legend-dot" style="background:#f59e0b"></span>Upstream: <strong>' + upSet.size + '</strong></span>' +
+        '<span><span class="legend-dot" style="background:#10b981"></span>Downstream: <strong>' + downSet.size + '</strong></span>' +
+        '<a href="https://github.com/' + info.repo + '" target="_blank" rel="noopener">GitHub ↗</a>' +
+        '<a href="https://github.com/' + info.repo + '/actions" target="_blank" rel="noopener">Actions ↗</a>';
+    }
+  }
+
+  nodeEls.forEach((n) => {
+    n.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      selectNode(n.getAttribute('data-repo'));
+    });
+  });
+  document.getElementById('dag-clear').onclick = () => { if (selectedRepo) selectNode(selectedRepo); };
+
+  // --- Live Search & Layer Filter ---
+  const searchInput = document.getElementById('repo-search');
+  const layerSelect = document.getElementById('layer-filter');
+  const countEl = document.getElementById('repo-count');
+
+  function applyTableFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    const layer = layerSelect.value;
+    let visible = 0;
+    tableRows.forEach((tr) => {
+      const matchLayer = !layer || tr.getAttribute('data-layer') === layer;
+      const matchQuery = !q || (tr.getAttribute('data-search') || '').includes(q);
+      const show = matchLayer && matchQuery;
+      tr.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    countEl.textContent = 'Showing ' + visible + ' of ' + tableRows.length + ' repositories';
+  }
+
+  searchInput.addEventListener('input', applyTableFilter);
+  layerSelect.addEventListener('change', applyTableFilter);
+  document.getElementById('filter-reset').onclick = () => {
+    searchInput.value = '';
+    layerSelect.value = '';
+    applyTableFilter();
+  };
+})();
+</script>
 </body>
 </html>`;
 }

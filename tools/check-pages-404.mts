@@ -22,12 +22,25 @@ export interface LinkCheckResult {
   error?: string;
 }
 
+export interface ConsoleErrorEntry {
+  pageUrl: string;
+  text: string;
+}
+
+export interface FunctionalCheckResult {
+  name: string;
+  ok: boolean;
+  detail: string;
+}
+
 export interface WatchdogReport {
   baseUrl: string;
   checkedAt: string;
   checkedCount: number;
   okCount: number;
   broken: LinkCheckResult[];
+  consoleErrors?: ConsoleErrorEntry[];
+  functionalChecks?: FunctionalCheckResult[];
 }
 
 export function extractHtmlLinks(html: string, baseUrl: string): string[] {

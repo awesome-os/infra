@@ -59,6 +59,12 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     const html = await (await fetch(url)).text();
     assert.ok(html.includes('Awesome-OS Infra — Org Control Plane'));
     assert.ok(html.includes('ttfx-bootloader'));
+    assert.ok(html.includes('id="dag-svg"'));
+    assert.ok(html.includes('id="repo-search"'));
+    assert.ok(html.includes('id="layer-filter"'));
+    assert.ok(html.includes('https://github.com/awesome-os/ttfx-bootloader/actions'));
+    assert.ok(html.includes('class="dag-node"'));
+    assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
     assert.equal(depsJson.repos.length, 23);

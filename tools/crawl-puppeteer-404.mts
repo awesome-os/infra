@@ -10,7 +10,13 @@
  * and XHR/fetch requests.
  */
 import { existsSync } from 'node:fs';
-import { formatBrokenLinksIssueBody, type LinkCheckResult, type WatchdogReport } from './check-pages-404.mts';
+import {
+  formatBrokenLinksIssueBody,
+  type ConsoleErrorEntry,
+  type FunctionalCheckResult,
+  type LinkCheckResult,
+  type WatchdogReport,
+} from './check-pages-404.mts';
 
 function resolveChromeBinary(): string {
   const candidates = [
@@ -53,11 +59,26 @@ const browser = await puppeteer.launch({
 const visitedPages = new Set<string>();
 const queue: string[] = [...seedUrls];
 const brokenMap = new Map<string, LinkCheckResult>();
+const consoleErrors: ConsoleErrorEntry[] = [];
+const functionalChecks: FunctionalCheckResult[] = [];
 let totalRequestsChecked = 0;
 
 try {
   const page = await browser.newPage();
   let currentPageUrl = baseUrl;
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      consoleErrors.push({ pageUrl: currentPageUrl, text: msg.text() });
+    }
+  });
+
+  page.on('pageerror', (err) => {
+    consoleErrors.push({
+      pageUrl: currentPageUrl,
+      text: err instanceof Error ? err.message : String(err),
+    });
+  });
 
   page.on('response', (res) => {
     totalRequestsChecked++;
@@ -143,6 +164,75 @@ try {
       });
     }
   }
+
+  // Functional E2E UI Assertions on capability-registry
+  const registryUrl = 'https://awesome-os.github.io/capability-registry/';
+  const mirrorsUrl = 'https://awesome-os.github.io/capability-registry/mirrors.html';
+
+  try {
+    currentPageUrl = registryUrl;
+    await page.goto(registryUrl, { waitUntil: 'networkidle2', timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#rows tr').length > 0, { timeout: 10000 });
+
+    // 1. Type "skia" into #q and verify rendered #rows tr contains cap-skia
+    await page.click('#q', { clickCount: 3 });
+    await page.type('#q', 'skia');
+    const skiaRows: string[] = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#rows tr')).map((tr) => (tr.textContent || '').trim()),
+    );
+    const hasSkia = skiaRows.length > 0 && skiaRows.some((r) => r.includes('cap-skia'));
+    functionalChecks.push({
+      name: 'capability-registry:search-skia',
+      ok: hasSkia,
+      detail: hasSkia
+        ? `Matched ${skiaRows.length} row(s) including cap-skia`
+        : `Expected cap-skia in #rows tr, got ${skiaRows.length} row(s)`,
+    });
+
+    // 2. Reset, select "znver4" in #arch, verify every rendered row shows znver4
+    await page.click('#reset');
+    await page.select('#arch', 'znver4');
+    const znver4Rows: string[] = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#rows tr')).map((tr) => (tr.textContent || '').trim()),
+    );
+    const allZnver4 = znver4Rows.length > 0 && znver4Rows.every((r) => r.includes('znver4'));
+    functionalChecks.push({
+      name: 'capability-registry:filter-arch-znver4',
+      ok: allZnver4,
+      detail: allZnver4
+        ? `All ${znver4Rows.length} rendered row(s) show znver4`
+        : `Expected all rows to show znver4, got ${znver4Rows.length} row(s)`,
+    });
+  } catch (err) {
+    functionalChecks.push({
+      name: 'capability-registry:interactive-filters',
+      ok: false,
+      detail: err instanceof Error ? err.message : String(err),
+    });
+  }
+
+  // 3. Visit mirrors.html and verify github.com/awesome-os and HEALTHY are rendered
+  try {
+    currentPageUrl = mirrorsUrl;
+    await page.goto(mirrorsUrl, { waitUntil: 'networkidle2', timeout: 15000 });
+    const bodyText: string = await page.evaluate(() => document.body.innerText || '');
+    const hasOrg = bodyText.includes('github.com/awesome-os');
+    const hasHealthy = bodyText.includes('HEALTHY');
+    functionalChecks.push({
+      name: 'capability-registry:mirrors-healthy',
+      ok: hasOrg && hasHealthy,
+      detail:
+        hasOrg && hasHealthy
+          ? 'Rendered github.com/awesome-os and HEALTHY status'
+          : `Missing expected text (github.com/awesome-os=${hasOrg}, HEALTHY=${hasHealthy})`,
+    });
+  } catch (err) {
+    functionalChecks.push({
+      name: 'capability-registry:mirrors-healthy',
+      ok: false,
+      detail: err instanceof Error ? err.message : String(err),
+    });
+  }
 } finally {
   await browser.close();
 }
@@ -154,6 +244,8 @@ const report: WatchdogReport = {
   checkedCount: totalRequestsChecked,
   okCount: Math.max(0, totalRequestsChecked - broken.length),
   broken,
+  consoleErrors,
+  functionalChecks,
 };
 
 console.log(JSON.stringify(report, null, 2));
