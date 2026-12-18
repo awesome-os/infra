@@ -53,7 +53,14 @@ const seedUrls = [
 const browser = await puppeteer.launch({
   executablePath: resolveChromeBinary(),
   headless: true,
-  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+  args: [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
+  ],
 });
 
 const visitedPages = new Set<string>();
