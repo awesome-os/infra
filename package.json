@@ -8,6 +8,7 @@
     "graph": "node tools/osmium-sync.mts graph",
     "audit": "node tools/osmium-sync.mts audit",
     "roll": "node tools/osmium-sync.mts roll",
+    "check:404": "node tools/check-pages-404.mts",
     "dashboard": "node services/org-dashboard/server.mts"
   },
   "license": "Apache-2.0"

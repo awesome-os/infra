@@ -1,0 +1,42 @@
+name: Watchdog — awesome-os.github.io 404 Checker & Auto-Issue
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-404:
+    name: Check awesome-os.github.io for 404s & Raise Issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run 404 Watchdog & Sync GitHub Issue on awesome-os.github.io
+        env:
+          GH_TOKEN: ${{ secrets.ORG_ISSUES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          node tools/check-pages-404.mts > watchdog-report.json
+          cat watchdog-report.json
+          BROKEN=$(node -e "const r=require('./watchdog-report.json'); console.log(r.broken.length);")
+          TARGET_REPO="awesome-os/awesome-os.github.io"
+          TITLE="[404 Watchdog] Broken links detected on awesome-os.github.io"
+          EXISTING=$(gh issue list --repo "$TARGET_REPO" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty' || true)
+
+          if [ "$BROKEN" -gt 0 ]; then
+            node -e "import('./tools/check-pages-404.mts').then(m => { const fs = require('fs'); fs.writeFileSync('issue-body.md', m.formatBrokenLinksIssueBody(JSON.parse(fs.readFileSync('watchdog-report.json','utf8')))); })"
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --repo "$TARGET_REPO" --body-file issue-body.md
+            else
+              gh issue create --repo "$TARGET_REPO" --title "$TITLE" --body-file issue-body.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --repo "$TARGET_REPO" --comment "All checked URLs on awesome-os.github.io are now returning HTTP 200 OK."
+          fi

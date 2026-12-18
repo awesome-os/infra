@@ -8,7 +8,10 @@ import {
   findDownstreamImpact,
   loadDeps,
 } from '../src/deps.mts';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { OrgDashboardServer } from '../services/org-dashboard/server.mts';
+import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pages-404.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,5 +67,34 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.equal(graphJson.order.length, 16);
   } finally {
     await srv.close();
+  }
+});
+
+test('404 Watchdog crawls links, detects 404s, and formats GitHub issue body', async () => {
+  const srv = http.createServer((req, res) => {
+    if (req.url === '/') {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<a href="/ok">OK</a><a href="/missing-demo">Broken</a>');
+    } else if (req.url === '/ok') {
+      res.writeHead(200);
+      res.end('ok');
+    } else {
+      res.writeHead(404);
+      res.end('not found');
+    }
+  });
+  await new Promise<void>((resolve) => srv.listen(0, '127.0.0.1', () => resolve()));
+  const { port } = srv.address() as AddressInfo;
+  try {
+    const report = await runPagesWatchdog({ baseUrl: `http://127.0.0.1:${port}/` });
+    assert.equal(report.checkedCount, 3);
+    assert.equal(report.okCount, 2);
+    assert.equal(report.broken.length, 1);
+    assert.equal(report.broken[0].status, 404);
+    const md = formatBrokenLinksIssueBody(report);
+    assert.ok(md.includes('404'));
+    assert.ok(md.includes('/missing-demo'));
+  } finally {
+    await new Promise<void>((resolve) => srv.close(() => resolve()));
   }
 });
