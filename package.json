@@ -1,0 +1,14 @@
+{
+  "name": "@awesome-os/infra",
+  "version": "0.0.0-t00000000.00000000.00000000.0",
+  "type": "module",
+  "description": "Awesome-OS Org Control Plane: Chromium-style DEPS.json, SemVer-Triplet Auto-Roller, Dependency DAG, Audit CLI & Visual Org Dashboard",
+  "scripts": {
+    "test": "node --test tests/infra.test.mts",
+    "graph": "node tools/osmium-sync.mts graph",
+    "audit": "node tools/osmium-sync.mts audit",
+    "roll": "node tools/osmium-sync.mts roll",
+    "dashboard": "node services/org-dashboard/server.mts"
+  },
+  "license": "Apache-2.0"
+}

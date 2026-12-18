@@ -1,0 +1,59 @@
+name: Auto-Roll Org DEPS.json & Dependency Graph
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  roll-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Poll Latest Commits & Triplets from awesome-os Org
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const deps = JSON.parse(fs.readFileSync("DEPS.json", "utf8"));
+            for (const r of deps.repos) {
+              try {
+                const sha = execFileSync("gh", ["api", `repos/${r.repo}/commits/main`, "--jq", ".sha[0:7]"], { encoding: "utf8" }).trim();
+                if (sha) r.commit = sha;
+              } catch {}
+              try {
+                const b64 = execFileSync("gh", ["api", `repos/${r.repo}/contents/manifest.json`, "--jq", ".content"], { encoding: "utf8" }).trim();
+                const m = JSON.parse(Buffer.from(b64, "base64").toString("utf8"));
+                if (m.version) r.version = m.version;
+              } catch {}
+            }
+            deps.updatedAt = new Date().toISOString();
+            fs.writeFileSync("DEPS.json", JSON.stringify(deps, null, 2) + "\n", "utf8");
+          '
+
+      - name: Regenerate org-graph.json & Verify Tests
+        run: |
+          npm run graph
+          npm test
+
+      - name: Commit Rolled DEPS.json (if changed)
+        run: |
+          git config user.name "awesome-os-bot"
+          git config user.email "bot@awesome-os.dev"
+          if ! git diff --quiet DEPS.json org-graph.json; then
+            git add DEPS.json org-graph.json
+            git commit -m "chore(deps): auto-roll awesome-os capability triplets [skip ci]"
+            git push origin HEAD:main
+          fi
