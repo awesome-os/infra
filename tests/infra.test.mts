@@ -15,13 +15,13 @@ import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pag
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 16 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 20 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 16);
+  assert.equal(deps.repos.length, 20);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 16);
+  assert.equal(graph.order.length, 20);
   assert.equal(graph.order[0], '.github');
   assert.equal(graph.order[graph.order.length - 1], 'distro');
   assert.ok(graph.mermaid.startsWith('flowchart LR'));
@@ -61,10 +61,10 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('ttfx-bootloader'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 16);
+    assert.equal(depsJson.repos.length, 20);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 16);
+    assert.equal(graphJson.order.length, 20);
   } finally {
     await srv.close();
   }

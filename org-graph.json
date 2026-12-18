@@ -1,6 +1,6 @@
 {
   "org": "awesome-os",
-  "repoCount": 16,
+  "repoCount": 20,
   "buildOrder": [
     ".github",
     "buildchain",
@@ -9,6 +9,9 @@
     "cap-hw-detect",
     "cap-updater",
     "cap-benchmarker",
+    "cap-notebook",
+    "cap-studio-3d",
+    "cap-showcase-games",
     "capability-redirector",
     "kernel-linux",
     "cap-scheduler",
@@ -17,6 +20,7 @@
     "cap-recovery",
     "edition-server",
     "edition-handheld",
+    "cap-oversight",
     "distro"
   ],
   "edges": [
@@ -119,6 +123,42 @@
     {
       "from": "buildchain",
       "to": "cap-benchmarker"
+    },
+    {
+      "from": ".github",
+      "to": "cap-oversight"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-oversight"
+    },
+    {
+      "from": "capability-registry",
+      "to": "cap-oversight"
+    },
+    {
+      "from": ".github",
+      "to": "cap-notebook"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-notebook"
+    },
+    {
+      "from": ".github",
+      "to": "cap-studio-3d"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-studio-3d"
+    },
+    {
+      "from": ".github",
+      "to": "cap-showcase-games"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-showcase-games"
     },
     {
       "from": ".github",
@@ -241,6 +281,10 @@
       "cap-installer",
       "cap-recovery",
       "cap-benchmarker",
+      "cap-oversight",
+      "cap-notebook",
+      "cap-studio-3d",
+      "cap-showcase-games",
       "capability-redirector",
       "capability-registry",
       "edition-server",
@@ -257,6 +301,10 @@
       "cap-installer",
       "cap-recovery",
       "cap-benchmarker",
+      "cap-oversight",
+      "cap-notebook",
+      "cap-studio-3d",
+      "cap-showcase-games",
       "capability-redirector",
       "capability-registry",
       "edition-server",
@@ -300,10 +348,16 @@
       "distro"
     ],
     "cap-benchmarker": [],
+    "cap-oversight": [],
+    "cap-notebook": [],
+    "cap-studio-3d": [],
+    "cap-showcase-games": [],
     "capability-redirector": [
       "capability-registry"
     ],
-    "capability-registry": [],
+    "capability-registry": [
+      "cap-oversight"
+    ],
     "edition-server": [
       "distro"
     ],
@@ -312,5 +366,5 @@
     ],
     "distro": []
   },
-  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]"
+  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> cap_oversight[\"cap-oversight\"]\n  buildchain[\"buildchain\"] --> cap_oversight[\"cap-oversight\"]\n  capability_registry[\"capability-registry\"] --> cap_oversight[\"cap-oversight\"]\n  _github[\".github\"] --> cap_notebook[\"cap-notebook\"]\n  buildchain[\"buildchain\"] --> cap_notebook[\"cap-notebook\"]\n  _github[\".github\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  buildchain[\"buildchain\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  _github[\".github\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  buildchain[\"buildchain\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]"
 }

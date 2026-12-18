@@ -104,6 +104,42 @@
       "version": "0.0.0-ta7b36672.c81f28ff.b5cc5c46.0"
     },
     {
+      "name": "cap-oversight",
+      "repo": "awesome-os/cap-oversight",
+      "capabilityId": "io.github.awesome-os.cap-oversight",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain", "capability-registry"],
+      "commit": "70fb23e",
+      "version": "0.0.0-t95b29554.7c3aad85.81462a7a.0"
+    },
+    {
+      "name": "cap-notebook",
+      "repo": "awesome-os/cap-notebook",
+      "capabilityId": "io.github.awesome-os.cap-notebook",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain"],
+      "commit": "f9d8bc1",
+      "version": "0.0.0-t96c57573.ab099717.7b0180ff.0"
+    },
+    {
+      "name": "cap-studio-3d",
+      "repo": "awesome-os/cap-studio-3d",
+      "capabilityId": "io.github.awesome-os.cap-studio-3d",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain"],
+      "commit": "cffaf76",
+      "version": "0.0.0-t5506441d.a7c98b67.7cf22ace.0"
+    },
+    {
+      "name": "cap-showcase-games",
+      "repo": "awesome-os/cap-showcase-games",
+      "capabilityId": "io.github.awesome-os.cap-showcase-games",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain"],
+      "commit": "592150c",
+      "version": "0.0.0-t0515e7aa.221f1fbf.ff98ddc1.0"
+    },
+    {
       "name": "capability-redirector",
       "repo": "awesome-os/capability-redirector",
       "capabilityId": "io.github.awesome-os.capability-redirector",
