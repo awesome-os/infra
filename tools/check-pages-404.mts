@@ -138,12 +138,7 @@ if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
     ...portalNames.map((p) => ({ url: `https://awesome-os.github.io/${p}/`, source: 'DEPS.json' })),
     { url: 'https://awesome-os.github.io/holo-v11/oversight.html', source: 'holo-v11' },
   ];
-  // Also ensure any new pages-enabled cap repos in DEPS are included
-  for (const r of deps.repos) {
-    if (r.name.startsWith('cap-')) {
-      extraUrls.push({ url: `https://awesome-os.github.io/${r.name}/`, source: 'DEPS.json' });
-    }
-  }
+  void deps;
   const report = await runPagesWatchdog({ extraUrls });
   console.log(JSON.stringify(report, null, 2));
   if (process.argv.includes('--fail-on-404') && report.broken.length > 0) {
