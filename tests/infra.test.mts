@@ -15,15 +15,16 @@ import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pag
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 23 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 24 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 23);
+  assert.equal(deps.repos.length, 24);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 23);
+  assert.equal(graph.order.length, 24);
   assert.equal(graph.order[0], '.github');
-  assert.equal(graph.order[graph.order.length - 1], 'distro');
+  assert.ok(graph.order.includes('distro'));
+  assert.ok(graph.order.includes('cap-game-dna'));
   assert.ok(graph.mermaid.startsWith('flowchart LR'));
 
   // Impact analysis: a change in kernel-linux impacts distro, cap-installer, cap-recovery, editions

@@ -304,6 +304,19 @@
       ],
       "commit": "c5e0e23",
       "version": "0.0.0-t349d4a92.c7dc4838.d8bbe14c.0"
+    },
+    {
+      "name": "cap-game-dna",
+      "repo": "awesome-os/cap-game-dna",
+      "capabilityId": "io.github.awesome-os.cap-game-dna",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-notebook"
+      ],
+      "commit": "f647197",
+      "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0"
     }
   ]
 }
