@@ -140,6 +140,33 @@
       "version": "0.0.0-t0515e7aa.221f1fbf.ff98ddc1.0"
     },
     {
+      "name": "cap-skia",
+      "repo": "awesome-os/cap-skia",
+      "capabilityId": "io.github.awesome-os.cap-skia",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain"],
+      "commit": "74d3925",
+      "version": "0.0.0-t7321d7bd.fc0c2bc9.bf31f875.0"
+    },
+    {
+      "name": "cap-dawn",
+      "repo": "awesome-os/cap-dawn",
+      "capabilityId": "io.github.awesome-os.cap-dawn",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain"],
+      "commit": "fba442c",
+      "version": "0.0.0-tbd76ea02.c9a425c5.2a0148d0.0"
+    },
+    {
+      "name": "cap-chromium-content",
+      "repo": "awesome-os/cap-chromium-content",
+      "capabilityId": "io.github.awesome-os.cap-chromium-content",
+      "layer": "capability",
+      "dependsOn": [".github", "buildchain", "cap-skia", "cap-dawn"],
+      "commit": "1d6742e",
+      "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0"
+    },
+    {
       "name": "capability-redirector",
       "repo": "awesome-os/capability-redirector",
       "capabilityId": "io.github.awesome-os.capability-redirector",
@@ -191,10 +218,13 @@
         "cap-updater",
         "cap-installer",
         "cap-recovery",
+        "cap-skia",
+        "cap-dawn",
+        "cap-chromium-content",
         "edition-server",
         "edition-handheld"
       ],
-      "commit": "869e0ae",
+      "commit": "b2b8e72",
       "version": "0.0.0-tb68da714.c7dc4838.4ff4a281.0"
     }
   ]
