@@ -393,12 +393,25 @@
         "cap-forensic",
         "cap-rkanary",
         "cap-pacwiz",
+        "cap-labels",
         "cap-scheduler",
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "6843d2d",
-      "version": "0.0.0-t3d762873.6be78623.36bd6c72.0"
+      "commit": "22d70b4",
+      "version": "0.0.0-tecc13dbc.b5386b50.36bd6c72.0"
+    },
+    {
+      "name": "cap-labels",
+      "repo": "awesome-os/cap-labels",
+      "capabilityId": "io.github.awesome-os.cap-labels",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "e6c318d",
+      "version": "0.0.0-tb7f70b98.88375604.c96c9824.0"
     }
   ]
 }
