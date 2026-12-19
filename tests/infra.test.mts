@@ -15,13 +15,13 @@ import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pag
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 31 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 34 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 31);
+  assert.equal(deps.repos.length, 34);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 31);
+  assert.equal(graph.order.length, 34);
   assert.equal(graph.order[0], '.github');
   assert.ok(graph.order.includes('distro'));
   assert.ok(graph.order.includes('cap-game-dna'));
@@ -31,6 +31,9 @@ test('DEPS.json forms a valid acyclic DAG across all 31 awesome-os repos', () =>
   assert.ok(graph.order.includes('cap-rkanary'));
   assert.ok(graph.order.includes('cap-pacwiz'));
   assert.ok(graph.order.includes('cap-labels'));
+  assert.ok(graph.order.includes('cap-wm'));
+  assert.ok(graph.order.includes('cap-desktop'));
+  assert.ok(graph.order.includes('edition-desktop'));
   assert.ok(graph.order.includes('edition-forensic-lab'));
   assert.ok(graph.mermaid.startsWith('flowchart LR'));
 
@@ -75,10 +78,10 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 31);
+    assert.equal(depsJson.repos.length, 34);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 31);
+    assert.equal(graphJson.order.length, 34);
   } finally {
     await srv.close();
   }

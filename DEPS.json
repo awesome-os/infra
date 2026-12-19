@@ -412,6 +412,52 @@
       ],
       "commit": "e6c318d",
       "version": "0.0.0-tb7f70b98.88375604.c96c9824.0"
+    },
+    {
+      "name": "cap-wm",
+      "repo": "awesome-os/cap-wm",
+      "capabilityId": "io.github.awesome-os.cap-wm",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "fcf086f",
+      "version": "0.0.0-tabc37910.fe3f58dc.af29b046.0"
+    },
+    {
+      "name": "cap-desktop",
+      "repo": "awesome-os/cap-desktop",
+      "capabilityId": "io.github.awesome-os.cap-desktop",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-wm",
+        "cap-notebook"
+      ],
+      "commit": "f009a73",
+      "version": "0.0.0-t9c91c69f.b588c6eb.209ad2ab.0"
+    },
+    {
+      "name": "edition-desktop",
+      "repo": "awesome-os/edition-desktop",
+      "capabilityId": "io.github.awesome-os.edition-desktop",
+      "layer": "edition",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-linux",
+        "cap-wm",
+        "cap-desktop",
+        "cap-notebook",
+        "cap-labels",
+        "cap-noqtis",
+        "cap-updater",
+        "cap-recovery"
+      ],
+      "commit": "d0ed766",
+      "version": "0.0.0-td8692087.88b4612e.0e25daf7.0"
     }
   ]
 }
