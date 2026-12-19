@@ -47,6 +47,9 @@ const seedUrls = [
   'https://awesome-os.github.io/cap-notebook/',
   'https://awesome-os.github.io/cap-studio-3d/',
   'https://awesome-os.github.io/cap-showcase-games/',
+  'https://awesome-os.github.io/cap-game-dna/',
+  'https://awesome-os.github.io/cap-desktop/',
+  'https://awesome-os.github.io/installer/',
   'https://awesome-os.github.io/holo-v11/oversight.html',
 ];
 
@@ -239,6 +242,94 @@ try {
       ok: false,
       detail: err instanceof Error ? err.message : String(err),
     });
+  }
+
+  // Functional E2E UI Assertions on cap-desktop
+  const desktopBaseUrl = 'https://awesome-os.github.io/cap-desktop/';
+  const desktopChecks = [
+    {
+      name: 'cap-desktop:win311-program-manager',
+      url: desktopBaseUrl,
+      verify: async () =>
+        page.evaluate(() => {
+          const text = document.body.innerText || '';
+          const hasProgramManager = text.includes('Program Manager');
+          const hasPmGrid = Boolean(document.querySelector('.pm-grid'));
+          return {
+            ok: hasProgramManager && hasPmGrid,
+            detail:
+              hasProgramManager && hasPmGrid
+                ? 'Program Manager rendered (.pm-grid present)'
+                : `Program Manager check failed (text=${hasProgramManager}, pmGrid=${hasPmGrid})`,
+          };
+        }),
+    },
+    {
+      name: 'cap-desktop:classic95-taskbar',
+      url: `${desktopBaseUrl}?mode=classic95`,
+      verify: async () =>
+        page.evaluate(() => {
+          const mode = document.body.getAttribute('data-mode');
+          const taskbar = document.querySelector('#classic95-taskbar');
+          const startBtn = document.querySelector('#start-btn');
+          const taskbarVisible = Boolean(taskbar && getComputedStyle(taskbar).display !== 'none');
+          const startVisible = Boolean(
+            startBtn && getComputedStyle(startBtn).display !== 'none' && (startBtn.textContent || '').includes('Start'),
+          );
+          return {
+            ok: mode === 'classic95' && taskbarVisible && startVisible,
+            detail:
+              mode === 'classic95' && taskbarVisible && startVisible
+                ? 'classic95 taskbar and Start button visible'
+                : `classic95 check failed (mode=${mode}, taskbarVisible=${taskbarVisible}, startVisible=${startVisible})`,
+          };
+        }),
+    },
+    {
+      name: 'cap-desktop:modern-glass-chrome',
+      url: `${desktopBaseUrl}?mode=modern-glass`,
+      verify: async () =>
+        page.evaluate(() => {
+          const mode = document.body.getAttribute('data-mode');
+          const topbar = document.querySelector('#glass-topbar');
+          const dock = document.querySelector('#glass-dock');
+          const topbarVisible = Boolean(topbar && getComputedStyle(topbar).display !== 'none');
+          const dockVisible = Boolean(dock && getComputedStyle(dock).display !== 'none');
+          return {
+            ok: mode === 'modern-glass' && topbarVisible && dockVisible,
+            detail:
+              mode === 'modern-glass' && topbarVisible && dockVisible
+                ? 'modern-glass Liquid Glass topbar and dock visible'
+                : `modern-glass check failed (mode=${mode}, topbarVisible=${topbarVisible}, dockVisible=${dockVisible})`,
+          };
+        }),
+    },
+  ];
+
+  for (const check of desktopChecks) {
+    const errorsBefore = consoleErrors.length;
+    const brokenBefore = brokenMap.size;
+    try {
+      currentPageUrl = check.url;
+      await page.goto(check.url, { waitUntil: 'networkidle2', timeout: 15000 });
+      const res = await check.verify();
+      const newConsoleErrors = consoleErrors.length - errorsBefore;
+      const newBrokenAssets = brokenMap.size - brokenBefore;
+      const clean = newConsoleErrors === 0 && newBrokenAssets === 0;
+      functionalChecks.push({
+        name: check.name,
+        ok: res.ok && clean,
+        detail: clean
+          ? res.detail
+          : `${res.detail}; consoleErrors=${newConsoleErrors}, brokenAssets=${newBrokenAssets}`,
+      });
+    } catch (err) {
+      functionalChecks.push({
+        name: check.name,
+        ok: false,
+        detail: err instanceof Error ? err.message : String(err),
+      });
+    }
   }
 } finally {
   await browser.close();

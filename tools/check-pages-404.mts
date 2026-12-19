@@ -146,7 +146,17 @@ export function formatBrokenLinksIssueBody(report: WatchdogReport): string {
 if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const deps = loadDeps(root);
-  const portalNames = ['infra', 'capability-registry', 'cap-oversight', 'cap-notebook', 'cap-studio-3d', 'cap-showcase-games'];
+  const portalNames = [
+    'infra',
+    'capability-registry',
+    'cap-oversight',
+    'cap-notebook',
+    'cap-studio-3d',
+    'cap-showcase-games',
+    'cap-game-dna',
+    'cap-desktop',
+    'installer',
+  ];
   const extraUrls = [
     ...portalNames.map((p) => ({ url: `https://awesome-os.github.io/${p}/`, source: 'DEPS.json' })),
     { url: 'https://awesome-os.github.io/holo-v11/oversight.html', source: 'holo-v11' },
