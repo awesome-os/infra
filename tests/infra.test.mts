@@ -15,16 +15,22 @@ import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pag
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 24 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 30 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 24);
+  assert.equal(deps.repos.length, 30);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 24);
+  assert.equal(graph.order.length, 30);
   assert.equal(graph.order[0], '.github');
   assert.ok(graph.order.includes('distro'));
   assert.ok(graph.order.includes('cap-game-dna'));
+  assert.ok(graph.order.includes('cap-noqtis'));
+  assert.ok(graph.order.includes('cap-forensic'));
+  assert.ok(graph.order.includes('cap-t2-rivr'));
+  assert.ok(graph.order.includes('cap-rkanary'));
+  assert.ok(graph.order.includes('cap-pacwiz'));
+  assert.ok(graph.order.includes('edition-forensic-lab'));
   assert.ok(graph.mermaid.startsWith('flowchart LR'));
 
   // Impact analysis: a change in kernel-linux impacts distro, cap-installer, cap-recovery, editions
@@ -68,10 +74,10 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 23);
+    assert.equal(depsJson.repos.length, 30);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 23);
+    assert.equal(graphJson.order.length, 30);
   } finally {
     await srv.close();
   }

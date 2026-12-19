@@ -317,6 +317,88 @@
       ],
       "commit": "f647197",
       "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0"
+    },
+    {
+      "name": "cap-noqtis",
+      "repo": "awesome-os/cap-noqtis",
+      "capabilityId": "io.github.awesome-os.cap-noqtis",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "df38b9f",
+      "version": "0.0.0-t4ebb4d5f.079d6fda.ce8705da.0"
+    },
+    {
+      "name": "cap-forensic",
+      "repo": "awesome-os/cap-forensic",
+      "capabilityId": "io.github.awesome-os.cap-forensic",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-noqtis"
+      ],
+      "commit": "c07d70d",
+      "version": "0.0.0-ta9454a9c.dd301cc4.059fd9e1.0"
+    },
+    {
+      "name": "cap-t2-rivr",
+      "repo": "awesome-os/cap-t2-rivr",
+      "capabilityId": "io.github.awesome-os.cap-t2-rivr",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "355cea0",
+      "version": "0.0.0-t4b3d8075.1d88f6a7.e4f59ecf.0"
+    },
+    {
+      "name": "cap-rkanary",
+      "repo": "awesome-os/cap-rkanary",
+      "capabilityId": "io.github.awesome-os.cap-rkanary",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "4808b0a",
+      "version": "0.0.0-tde2fd965.8ec1d5f0.5f8bd495.0"
+    },
+    {
+      "name": "cap-pacwiz",
+      "repo": "awesome-os/cap-pacwiz",
+      "capabilityId": "io.github.awesome-os.cap-pacwiz",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-noqtis"
+      ],
+      "commit": "5baeb7d",
+      "version": "0.0.0-t913b469f.fd30bfc2.31c18694.0"
+    },
+    {
+      "name": "edition-forensic-lab",
+      "repo": "awesome-os/edition-forensic-lab",
+      "capabilityId": "io.github.awesome-os.edition-forensic-lab",
+      "layer": "edition",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-linux",
+        "cap-noqtis",
+        "cap-forensic",
+        "cap-rkanary",
+        "cap-pacwiz",
+        "cap-scheduler",
+        "cap-updater",
+        "cap-recovery"
+      ],
+      "commit": "6843d2d",
+      "version": "0.0.0-t3d762873.6be78623.36bd6c72.0"
     }
   ]
 }
