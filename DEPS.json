@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-18T20:23:32.641Z",
+  "updatedAt": "2026-12-19T20:29:48.340Z",
   "repos": [
     {
       "name": ".github",
@@ -21,7 +21,7 @@
       "dependsOn": [
         ".github"
       ],
-      "commit": "8692fee",
+      "commit": "374ad14",
       "version": "0.0.0-ta352da03.3d8aaa11.a56b767c.0"
     },
     {
@@ -160,8 +160,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "f9d8bc1",
-      "version": "0.0.0-t96c57573.ab099717.7b0180ff.0"
+      "commit": "283040c",
+      "version": "0.0.0-t96c57573.ab099717.08f9fe88.0"
     },
     {
       "name": "cap-studio-3d",
@@ -196,8 +196,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "9d2cf6e",
-      "version": "0.0.0-t7321d7bd.fc0c2bc9.ec5913db.0"
+      "commit": "0163892",
+      "version": "0.0.0-t813f1873.fc0c2bc9.ec5913db.0"
     },
     {
       "name": "cap-dawn",
@@ -208,8 +208,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "87da092",
-      "version": "0.0.0-tbd76ea02.c9a425c5.06160c1a.0"
+      "commit": "1c9be2a",
+      "version": "0.0.0-tdbc6eadf.c9a425c5.06160c1a.0"
     },
     {
       "name": "cap-chromium-content",
@@ -277,8 +277,8 @@
         "cap-hw-detect",
         "cap-scheduler"
       ],
-      "commit": "b556a7f",
-      "version": "0.0.0-t72745296.4add5014.efedce61.0"
+      "commit": "e15d68f",
+      "version": "0.0.0-te2bf44f2.5b09ab82.1809669e.0"
     },
     {
       "name": "distro",
@@ -302,8 +302,8 @@
         "edition-server",
         "edition-handheld"
       ],
-      "commit": "c5e0e23",
-      "version": "0.0.0-t349d4a92.c7dc4838.d8bbe14c.0"
+      "commit": "e92917a",
+      "version": "0.0.0-t015a690a.c97e3a2d.d8bbe14c.0"
     },
     {
       "name": "cap-game-dna",
@@ -327,7 +327,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "df38b9f",
+      "commit": "df38b9fb",
       "version": "0.0.0-t4ebb4d5f.079d6fda.ce8705da.0"
     },
     {
@@ -340,7 +340,7 @@
         "buildchain",
         "cap-noqtis"
       ],
-      "commit": "c07d70d",
+      "commit": "c07d70d0",
       "version": "0.0.0-ta9454a9c.dd301cc4.059fd9e1.0"
     },
     {
@@ -352,7 +352,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "355cea0",
+      "commit": "355cea07",
       "version": "0.0.0-t4b3d8075.1d88f6a7.e4f59ecf.0"
     },
     {
@@ -398,8 +398,8 @@
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "22d70b4",
-      "version": "0.0.0-tecc13dbc.b5386b50.36bd6c72.0"
+      "commit": "b4744e8",
+      "version": "0.0.0-t85cc9193.4e678c01.f9a723b1.0"
     },
     {
       "name": "cap-labels",
@@ -436,8 +436,8 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "f009a73",
-      "version": "0.0.0-t9c91c69f.b588c6eb.209ad2ab.0"
+      "commit": "6b1bd07",
+      "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0"
     },
     {
       "name": "edition-desktop",
