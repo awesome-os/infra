@@ -14,6 +14,7 @@
  *   node scripts/sync-releases.mts --json
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,7 @@ export interface ReleaseAssetRecord {
 
 export interface ReleaseRecord {
   tagName: string;
+  triplet: string;
   name: string;
   publishedAt: string | null;
   prerelease: boolean;
@@ -48,6 +50,7 @@ export interface RepoReleasesIndex {
   fullName: string;
   releaseCount: number;
   latestTag: string | null;
+  latestTriplet: string | null;
   latestPublishedAt: string | null;
   releasesMdUrl: string;
   releases: ReleaseRecord[];
@@ -87,6 +90,54 @@ export const DEFAULT_MIRRORS: MirrorEntry[] = [
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VALID_MIRROR_STATUSES = new Set(['primary', 'mirror', 'planned']);
+const SEMVER_TRIPLET_RE = /^0\.0\.0-t[0-9a-f]{8}\.[0-9a-f]{8}\.[0-9a-f]{8}\.0$/i;
+const RAW_TRIPLET_RE = /^([0-9a-f]{8,16})\.([0-9a-f]{8,16})\.([0-9a-f]{8,16})$/i;
+
+function sha256Hex8(input: string): string {
+  return createHash('sha256').update(input, 'utf8').digest('hex').slice(0, 8);
+}
+
+/**
+ * Computes the canonical SemVer-Triplet (`0.0.0-t<abi8>.<sig8>.<impl8>.0`)
+ * for a release record:
+ * 1. Existing SemVer-Triplet tags (with optional leading `v`) are preserved lowercase.
+ * 2. Raw 3-part hex triplets (e.g. `win-omarchy`) are normalized to 8 hex chars per segment.
+ * 3. Legacy tags are deterministically mapped via SHA-256 over repo and asset metadata.
+ */
+export function computeReleaseTriplet(
+  repo: string,
+  release: Pick<ReleaseRecord, 'tagName' | 'assets'>,
+): string {
+  const tagWithoutV =
+    release.tagName.startsWith('v') || release.tagName.startsWith('V')
+      ? release.tagName.slice(1)
+      : release.tagName;
+
+  if (SEMVER_TRIPLET_RE.test(tagWithoutV)) {
+    return tagWithoutV.toLowerCase();
+  }
+
+  const rawMatch = RAW_TRIPLET_RE.exec(release.tagName);
+  if (rawMatch) {
+    return `0.0.0-t${rawMatch[1].slice(0, 8).toLowerCase()}.${rawMatch[2].slice(0, 8).toLowerCase()}.${rawMatch[3].slice(0, 8).toLowerCase()}.0`;
+  }
+
+  const sortedAssets = [...release.assets].sort((a, b) => a.name.localeCompare(b.name));
+  const sortedAssetExtensionsOrNames = sortedAssets
+    .map((a) => {
+      const dot = a.name.lastIndexOf('.');
+      return dot > 0 ? a.name.slice(dot).toLowerCase() : a.name.toLowerCase();
+    })
+    .sort()
+    .join('\n');
+  const assetNamesAndSizes = sortedAssets.map((a) => `${a.name}:${a.sizeBytes}`).join('\n');
+  const assetSha256sOrSizes = sortedAssets.map((a) => a.sha256 ?? String(a.sizeBytes)).join('\n');
+
+  const abi = sha256Hex8(`${repo}\n${sortedAssetExtensionsOrNames}`);
+  const sig = sha256Hex8(`${repo}\n${assetNamesAndSizes}`);
+  const impl = sha256Hex8(`${release.tagName}\n${assetSha256sOrSizes}`);
+  return `0.0.0-t${abi}.${sig}.${impl}.0`;
+}
 
 function isValidMirrorEntry(value: unknown): value is MirrorEntry {
   if (!value || typeof value !== 'object') return false;
@@ -204,14 +255,8 @@ export async function fetchRepoReleases(fullName: string): Promise<ReleaseRecord
   const raw = await ghApiJson<RawRelease[]>(`/repos/${fullName}/releases?per_page=100`);
   return raw
     .filter((r) => !r.draft)
-    .map((r) => ({
-      tagName: r.tag_name,
-      name: r.name && r.name.trim().length > 0 ? r.name.trim() : r.tag_name,
-      publishedAt: r.published_at ?? r.created_at ?? null,
-      prerelease: Boolean(r.prerelease),
-      draft: Boolean(r.draft),
-      htmlUrl: r.html_url,
-      assets: (r.assets ?? [])
+    .map((r) => {
+      const assets = (r.assets ?? [])
         .map((a) => ({
           name: a.name,
           sizeBytes: a.size,
@@ -219,8 +264,18 @@ export async function fetchRepoReleases(fullName: string): Promise<ReleaseRecord
           downloadUrl: a.browser_download_url,
           contentType: a.content_type ?? 'application/octet-stream',
         }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      return {
+        tagName: r.tag_name,
+        triplet: computeReleaseTriplet(fullName, { tagName: r.tag_name, assets }),
+        name: r.name && r.name.trim().length > 0 ? r.name.trim() : r.tag_name,
+        publishedAt: r.published_at ?? r.created_at ?? null,
+        prerelease: Boolean(r.prerelease),
+        draft: Boolean(r.draft),
+        htmlUrl: r.html_url,
+        assets,
+      };
+    })
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
@@ -258,6 +313,7 @@ export async function buildOrgManifest(
       fullName,
       releaseCount: releases.length,
       latestTag: releases[0]?.tagName ?? null,
+      latestTriplet: releases[0]?.triplet ?? null,
       latestPublishedAt: releases[0]?.publishedAt ?? null,
       releasesMdUrl: `https://github.com/${fullName}/blob/main/RELEASES.md`,
       releases,
@@ -312,13 +368,14 @@ export function renderRepoReleasesMarkdown(
   }
 
   lines.push(
-    '| Tag | Date | Channel | Assets | Release |',
-    '| :--- | :--- | :--- | ---: | :--- |',
+    '| Tag | Triplet | Date | Channel | Assets | Release |',
+    '| :--- | :--- | :--- | :--- | ---: | :--- |',
   );
   for (const r of releases) {
     const channel = r.prerelease ? 'prerelease' : 'stable';
+    const triplet = r.triplet || computeReleaseTriplet(fullName, r);
     lines.push(
-      `| [\`${r.tagName}\`](${r.htmlUrl}) | ${formatDate(r.publishedAt)} | \`${channel}\` | ${r.assets.length} | [View](${r.htmlUrl}) |`,
+      `| [\`${r.tagName}\`](${r.htmlUrl}) | \`${triplet}\` | ${formatDate(r.publishedAt)} | \`${channel}\` | ${r.assets.length} | [View](${r.htmlUrl}) |`,
     );
   }
   lines.push('', '## Assets & Digests', '');
@@ -358,16 +415,20 @@ export function renderOrgReleasesMarkdown(manifest: OrgReleasesManifest): string
     ...renderMirrorsSection(manifest.mirrors),
     '## Repositories With Releases',
     '',
-    '| Repository | Releases | Latest Tag | Latest Date | Assets | Self-Contained Ledger |',
-    '| :--- | ---: | :--- | :--- | ---: | :--- |',
+    '| Repository | Releases | Latest Tag | Triplet | Latest Date | Assets | Self-Contained Ledger |',
+    '| :--- | ---: | :--- | :--- | :--- | ---: | :--- |',
   ];
 
   for (const r of manifest.repos) {
     const assetTotal = r.releases.reduce((sum, rel) => sum + rel.assets.length, 0);
     const latestUrl = r.releases[0]?.htmlUrl ?? `https://github.com/${r.fullName}/releases`;
     const latestTagCell = r.latestTag ? `[\`${r.latestTag}\`](${latestUrl})` : '—';
+    const latestTriplet =
+      r.latestTriplet ??
+      (r.releases[0] ? r.releases[0].triplet || computeReleaseTriplet(r.fullName, r.releases[0]) : null);
+    const tripletCell = latestTriplet ? `\`${latestTriplet}\`` : '—';
     lines.push(
-      `| [\`${r.repo}\`](https://github.com/${r.fullName}) | ${r.releaseCount} | ${latestTagCell} | ${formatDate(r.latestPublishedAt)} | ${assetTotal} | [\`RELEASES.md\`](${r.releasesMdUrl}) |`,
+      `| [\`${r.repo}\`](https://github.com/${r.fullName}) | ${r.releaseCount} | ${latestTagCell} | ${tripletCell} | ${formatDate(r.latestPublishedAt)} | ${assetTotal} | [\`RELEASES.md\`](${r.releasesMdUrl}) |`,
     );
   }
 

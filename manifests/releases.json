@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-20T17:16:10.122Z",
+  "updatedAt": "2026-12-20T17:22:20.080Z",
   "mirrors": [
     {
       "id": "github",
@@ -31,11 +31,13 @@
       "fullName": "awesome-os/awesome-oci",
       "releaseCount": 7,
       "latestTag": "cas-a8",
+      "latestTriplet": "0.0.0-taea3d316.850c08ea.0dcd9123.0",
       "latestPublishedAt": "2026-12-02T14:14:48Z",
       "releasesMdUrl": "https://github.com/awesome-os/awesome-oci/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "cas-a8",
+          "triplet": "0.0.0-taea3d316.850c08ea.0dcd9123.0",
           "name": "CAS Shard a8",
           "publishedAt": "2026-12-02T14:14:48Z",
           "prerelease": false,
@@ -53,6 +55,7 @@
         },
         {
           "tagName": "cas-47",
+          "triplet": "0.0.0-t3462d914.afb22e7b.68525176.0",
           "name": "CAS Shard 47",
           "publishedAt": "2026-12-02T14:14:47Z",
           "prerelease": false,
@@ -70,6 +73,7 @@
         },
         {
           "tagName": "cas-36",
+          "triplet": "0.0.0-taea3d316.62f174f4.48bcc237.0",
           "name": "Awesome-OCI Planetary CAS Shard 36",
           "publishedAt": "2026-12-02T09:58:07Z",
           "prerelease": false,
@@ -87,6 +91,7 @@
         },
         {
           "tagName": "cas-8e",
+          "triplet": "0.0.0-taea3d316.663605cb.d004882e.0",
           "name": "Awesome-OCI Planetary CAS Shard 8e",
           "publishedAt": "2026-12-02T09:58:04Z",
           "prerelease": false,
@@ -104,6 +109,7 @@
         },
         {
           "tagName": "cas-34",
+          "triplet": "0.0.0-tc858dcbb.0e9f944a.6f42901e.0",
           "name": "Awesome-OCI Planetary CAS Shard 34",
           "publishedAt": "2026-12-02T09:58:01Z",
           "prerelease": false,
@@ -121,6 +127,7 @@
         },
         {
           "tagName": "cas-11",
+          "triplet": "0.0.0-t52e67459.4950edee.32804175.0",
           "name": "Awesome-OCI Planetary CAS Shard 11",
           "publishedAt": "2026-12-02T09:46:46Z",
           "prerelease": false,
@@ -138,6 +145,7 @@
         },
         {
           "tagName": "rolling-2026.12.02",
+          "triplet": "0.0.0-t0333454e.933b0298.cf4f2906.0",
           "name": "AwesomeOs Rolling Base — 2026.12.02 (lo-win64 + 5 VirtIO DLLs + omarchy.wasm)",
           "publishedAt": "2026-12-02T07:53:12Z",
           "prerelease": false,
@@ -230,11 +238,13 @@
       "fullName": "awesome-os/awesome-os",
       "releaseCount": 2,
       "latestTag": "v1.0.0",
+      "latestTriplet": "0.0.0-td402d2e1.46737be8.a533dc51.0",
       "latestPublishedAt": "2026-11-26T18:04:56Z",
       "releasesMdUrl": "https://github.com/awesome-os/awesome-os/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v1.0.0",
+          "triplet": "0.0.0-td402d2e1.46737be8.a533dc51.0",
           "name": "AwesomeOS v1.0.0 (Planetary Holo v11 Distro Release)",
           "publishedAt": "2026-11-26T18:04:56Z",
           "prerelease": false,
@@ -350,6 +360,7 @@
         },
         {
           "tagName": "cas-v11-latest",
+          "triplet": "0.0.0-tce6ca93d.46e73643.1471380c.0",
           "name": "AwesomeOS Pure CAS v11 Release (cas-v11-latest)",
           "publishedAt": "2026-11-26T17:03:09Z",
           "prerelease": false,
@@ -421,11 +432,13 @@
       "fullName": "awesome-os/buildchain",
       "releaseCount": 3,
       "latestTag": "v0.0.0-ta352da03.3d8aaa11.1ba41619.0",
+      "latestTriplet": "0.0.0-ta352da03.3d8aaa11.1ba41619.0",
       "latestPublishedAt": "2026-12-19T18:03:02Z",
       "releasesMdUrl": "https://github.com/awesome-os/buildchain/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-ta352da03.3d8aaa11.1ba41619.0",
+          "triplet": "0.0.0-ta352da03.3d8aaa11.1ba41619.0",
           "name": "Awesome-OS Buildchain v0.0.0-ta352da03.3d8aaa11.1ba41619.0",
           "publishedAt": "2026-12-19T18:03:02Z",
           "prerelease": false,
@@ -485,6 +498,7 @@
         },
         {
           "tagName": "v0.0.0-ta352da03.3d8aaa11.a56b767c.0",
+          "triplet": "0.0.0-ta352da03.3d8aaa11.a56b767c.0",
           "name": "Awesome-OS Buildchain v0.0.0-ta352da03.3d8aaa11.a56b767c.0",
           "publishedAt": "2026-12-18T15:36:15Z",
           "prerelease": false,
@@ -544,6 +558,7 @@
         },
         {
           "tagName": "v0.0.0-ta352da03.3d8aaa11.5c12960e.0",
+          "triplet": "0.0.0-ta352da03.3d8aaa11.5c12960e.0",
           "name": "Awesome-OS Buildchain v0.0.0-ta352da03.3d8aaa11.5c12960e.0",
           "publishedAt": "2026-12-18T06:07:29Z",
           "prerelease": false,
@@ -608,11 +623,13 @@
       "fullName": "awesome-os/cap-chromium-content",
       "releaseCount": 1,
       "latestTag": "v0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
+      "latestTriplet": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
       "latestPublishedAt": "2026-12-18T10:58:00Z",
       "releasesMdUrl": "https://github.com/awesome-os/cap-chromium-content/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
+          "triplet": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
           "name": "awesome-os/cap-chromium-content v0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
           "publishedAt": "2026-12-18T10:58:00Z",
           "prerelease": false,
@@ -677,11 +694,13 @@
       "fullName": "awesome-os/cap-dawn",
       "releaseCount": 4,
       "latestTag": "v0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
+      "latestTriplet": "0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
       "latestPublishedAt": "2026-12-20T13:54:49Z",
       "releasesMdUrl": "https://github.com/awesome-os/cap-dawn/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
+          "triplet": "0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
           "name": "awesome-os/cap-dawn v0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
           "publishedAt": "2026-12-20T13:54:49Z",
           "prerelease": false,
@@ -748,6 +767,7 @@
         },
         {
           "tagName": "v0.0.0-tc61278bf.c9a425c5.06160c1a.0",
+          "triplet": "0.0.0-tc61278bf.c9a425c5.06160c1a.0",
           "name": "awesome-os/cap-dawn v0.0.0-tc61278bf.c9a425c5.06160c1a.0",
           "publishedAt": "2026-12-19T18:25:22Z",
           "prerelease": false,
@@ -814,6 +834,7 @@
         },
         {
           "tagName": "v0.0.0-tbd76ea02.c9a425c5.06160c1a.0",
+          "triplet": "0.0.0-tbd76ea02.c9a425c5.06160c1a.0",
           "name": "awesome-os/cap-dawn v0.0.0-tbd76ea02.c9a425c5.06160c1a.0",
           "publishedAt": "2026-12-18T15:43:01Z",
           "prerelease": false,
@@ -880,6 +901,7 @@
         },
         {
           "tagName": "v0.0.0-tbd76ea02.c9a425c5.2a0148d0.0",
+          "triplet": "0.0.0-tbd76ea02.c9a425c5.2a0148d0.0",
           "name": "awesome-os/cap-dawn v0.0.0-tbd76ea02.c9a425c5.2a0148d0.0",
           "publishedAt": "2026-12-18T10:54:03Z",
           "prerelease": false,
@@ -944,11 +966,13 @@
       "fullName": "awesome-os/cap-sectium-browser",
       "releaseCount": 1,
       "latestTag": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
+      "latestTriplet": "0.0.0-t776be93c.27ad4658.19f67fea.0",
       "latestPublishedAt": "2026-12-20T17:10:25Z",
       "releasesMdUrl": "https://github.com/awesome-os/cap-sectium-browser/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
+          "triplet": "0.0.0-t776be93c.27ad4658.19f67fea.0",
           "name": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
           "publishedAt": "2026-12-20T17:10:25Z",
           "prerelease": false,
@@ -978,11 +1002,13 @@
       "fullName": "awesome-os/cap-skia",
       "releaseCount": 4,
       "latestTag": "v0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
+      "latestTriplet": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
       "latestPublishedAt": "2026-12-20T13:54:55Z",
       "releasesMdUrl": "https://github.com/awesome-os/cap-skia/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
+          "triplet": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
           "name": "awesome-os/cap-skia v0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
           "publishedAt": "2026-12-20T13:54:55Z",
           "prerelease": false,
@@ -1049,6 +1075,7 @@
         },
         {
           "tagName": "v0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0",
+          "triplet": "0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0",
           "name": "awesome-os/cap-skia v0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0",
           "publishedAt": "2026-12-19T18:24:52Z",
           "prerelease": false,
@@ -1115,6 +1142,7 @@
         },
         {
           "tagName": "v0.0.0-t7321d7bd.fc0c2bc9.ec5913db.0",
+          "triplet": "0.0.0-t7321d7bd.fc0c2bc9.ec5913db.0",
           "name": "awesome-os/cap-skia v0.0.0-t7321d7bd.fc0c2bc9.ec5913db.0",
           "publishedAt": "2026-12-18T15:42:46Z",
           "prerelease": false,
@@ -1181,6 +1209,7 @@
         },
         {
           "tagName": "v0.0.0-t7321d7bd.fc0c2bc9.bf31f875.0",
+          "triplet": "0.0.0-t7321d7bd.fc0c2bc9.bf31f875.0",
           "name": "awesome-os/cap-skia v0.0.0-t7321d7bd.fc0c2bc9.bf31f875.0",
           "publishedAt": "2026-12-18T10:53:41Z",
           "prerelease": false,
@@ -1245,11 +1274,13 @@
       "fullName": "awesome-os/chromium-baseline",
       "releaseCount": 1,
       "latestTag": "v11-chromium-baseline-latest",
+      "latestTriplet": "0.0.0-tba261517.142c786d.2dd2165c.0",
       "latestPublishedAt": "2026-11-26T20:49:23Z",
       "releasesMdUrl": "https://github.com/awesome-os/chromium-baseline/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-chromium-baseline-latest",
+          "triplet": "0.0.0-tba261517.142c786d.2dd2165c.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -1286,11 +1317,13 @@
       "fullName": "awesome-os/desktop",
       "releaseCount": 3,
       "latestTag": "v1.0.0",
+      "latestTriplet": "0.0.0-tf8ab6645.326a509b.45b50a5d.0",
       "latestPublishedAt": "2026-11-26T18:05:21Z",
       "releasesMdUrl": "https://github.com/awesome-os/desktop/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v1.0.0",
+          "triplet": "0.0.0-tf8ab6645.326a509b.45b50a5d.0",
           "name": "AwesomeOS v1.0.0 — Multi-Arch Dual-Slot Pure Holo v11 Distro",
           "publishedAt": "2026-11-26T18:05:21Z",
           "prerelease": false,
@@ -1385,6 +1418,7 @@
         },
         {
           "tagName": "v0.3.0",
+          "triplet": "0.0.0-tedc4b6f1.4f586f5d.8c0ad86f.0",
           "name": "Awesome-OS Desktop v0.3.0 — Unified Cross-Platform Foundation",
           "publishedAt": "2026-11-26T04:50:32Z",
           "prerelease": false,
@@ -1430,6 +1464,7 @@
         },
         {
           "tagName": "v0.1.0",
+          "triplet": "0.0.0-ta5aeb67b.c1fe42be.1d319eea.0",
           "name": "Awesome-OS Desktop v0.1.0 — Install-on-Launch Startup Greeter & holo-display-*",
           "publishedAt": "2026-11-25T09:13:38Z",
           "prerelease": false,
@@ -1459,11 +1494,13 @@
       "fullName": "awesome-os/devtools",
       "releaseCount": 1,
       "latestTag": "v11-devtools-launchers-latest",
+      "latestTriplet": "0.0.0-t1b651e61.c02191fa.0e4612d7.0",
       "latestPublishedAt": "2026-11-26T20:49:25Z",
       "releasesMdUrl": "https://github.com/awesome-os/devtools/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-devtools-launchers-latest",
+          "triplet": "0.0.0-t1b651e61.c02191fa.0e4612d7.0",
           "name": "Awesome-OS DevTools Holo v11 Native Launchers",
           "publishedAt": "2026-11-26T20:49:25Z",
           "prerelease": false,
@@ -1500,11 +1537,13 @@
       "fullName": "awesome-os/distro",
       "releaseCount": 3,
       "latestTag": "v0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
+      "latestTriplet": "0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
       "latestPublishedAt": "2026-12-19T20:29:52Z",
       "releasesMdUrl": "https://github.com/awesome-os/distro/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
+          "triplet": "0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
           "name": "Awesome-OS Live UEFI ISO v0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
           "publishedAt": "2026-12-19T20:29:52Z",
           "prerelease": false,
@@ -1543,6 +1582,7 @@
         },
         {
           "tagName": "v0.0.0-t349d4a92.c7dc4838.d8bbe14c.0",
+          "triplet": "0.0.0-t349d4a92.c7dc4838.d8bbe14c.0",
           "name": "Awesome-OS Live UEFI ISO v0.0.0-t349d4a92.c7dc4838.d8bbe14c.0",
           "publishedAt": "2026-12-18T11:16:17Z",
           "prerelease": false,
@@ -1581,6 +1621,7 @@
         },
         {
           "tagName": "v0.0.0-tb68da714.c7dc4838.d8bbe14c.0",
+          "triplet": "0.0.0-tb68da714.c7dc4838.d8bbe14c.0",
           "name": "Awesome-OS Live UEFI ISO v0.0.0-tb68da714.c7dc4838.d8bbe14c.0",
           "publishedAt": "2026-12-18T10:13:15Z",
           "prerelease": false,
@@ -1624,11 +1665,13 @@
       "fullName": "awesome-os/dockerimages",
       "releaseCount": 1,
       "latestTag": "v11-oci-latest",
+      "latestTriplet": "0.0.0-t8d8e85ca.5cdb8550.170ac826.0",
       "latestPublishedAt": "2026-11-26T21:49:24Z",
       "releasesMdUrl": "https://github.com/awesome-os/dockerimages/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-oci-latest",
+          "triplet": "0.0.0-t8d8e85ca.5cdb8550.170ac826.0",
           "name": "Awesome-OS Holo v11 Public OCI Images (v11-oci-latest)",
           "publishedAt": "2026-11-26T21:49:24Z",
           "prerelease": false,
@@ -1770,11 +1813,13 @@
       "fullName": "awesome-os/installer",
       "releaseCount": 6,
       "latestTag": "v0.2.4",
+      "latestTriplet": "0.0.0-t500fca46.9ff8f944.b902655c.0",
       "latestPublishedAt": "2026-11-25T09:13:42Z",
       "releasesMdUrl": "https://github.com/awesome-os/installer/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.2.4",
+          "triplet": "0.0.0-t500fca46.9ff8f944.b902655c.0",
           "name": "@awesome-os/installer v0.2.4",
           "publishedAt": "2026-11-25T09:13:42Z",
           "prerelease": false,
@@ -1806,6 +1851,7 @@
         },
         {
           "tagName": "v0.2.3",
+          "triplet": "0.0.0-t41aa15fc.8012a333.eb465a69.0",
           "name": "@awesome-os/installer v0.2.3",
           "publishedAt": "2026-11-24T22:49:49Z",
           "prerelease": false,
@@ -1830,6 +1876,7 @@
         },
         {
           "tagName": "v0.2.2",
+          "triplet": "0.0.0-t41aa15fc.cbe35c05.56014f57.0",
           "name": "@awesome-os/installer v0.2.2",
           "publishedAt": "2026-11-24T22:26:56Z",
           "prerelease": false,
@@ -1854,6 +1901,7 @@
         },
         {
           "tagName": "v0.2.1",
+          "triplet": "0.0.0-t41aa15fc.366ff290.f1886aab.0",
           "name": "@awesome-os/installer v0.2.1",
           "publishedAt": "2026-11-24T22:21:46Z",
           "prerelease": false,
@@ -1878,6 +1926,7 @@
         },
         {
           "tagName": "v0.2.0",
+          "triplet": "0.0.0-t41aa15fc.13d36401.cb3dd7f2.0",
           "name": "@awesome-os/installer v0.2.0",
           "publishedAt": "2026-11-24T22:05:04Z",
           "prerelease": false,
@@ -1902,6 +1951,7 @@
         },
         {
           "tagName": "v0.1.0",
+          "triplet": "0.0.0-t41aa15fc.b79150b3.ace61222.0",
           "name": "@awesome-os/installer v0.1.0",
           "publishedAt": "2026-11-24T18:44:53Z",
           "prerelease": false,
@@ -1931,11 +1981,13 @@
       "fullName": "awesome-os/kernel-linux",
       "releaseCount": 2,
       "latestTag": "v0.0.0-t20c89123.c67b9e4d.141ea64a.0",
+      "latestTriplet": "0.0.0-t20c89123.c67b9e4d.141ea64a.0",
       "latestPublishedAt": "2026-12-18T20:14:01Z",
       "releasesMdUrl": "https://github.com/awesome-os/kernel-linux/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t20c89123.c67b9e4d.141ea64a.0",
+          "triplet": "0.0.0-t20c89123.c67b9e4d.141ea64a.0",
           "name": "Awesome-OS Linux Kernel v0.0.0-t20c89123.c67b9e4d.141ea64a.0",
           "publishedAt": "2026-12-18T20:14:01Z",
           "prerelease": false,
@@ -2009,6 +2061,7 @@
         },
         {
           "tagName": "v0.0.0-t96d8a782.8cd4afeb.714ec0be.0",
+          "triplet": "0.0.0-t96d8a782.8cd4afeb.714ec0be.0",
           "name": "Awesome-OS Linux Kernel v0.0.0-t96d8a782.8cd4afeb.714ec0be.0",
           "publishedAt": "2026-12-18T06:27:19Z",
           "prerelease": false,
@@ -2087,11 +2140,13 @@
       "fullName": "awesome-os/osmium-browser",
       "releaseCount": 4,
       "latestTag": "v0.4.0-runtime",
+      "latestTriplet": "0.0.0-t3c663dbf.e955fac4.d8e1101e.0",
       "latestPublishedAt": "2026-12-20T16:00:34Z",
       "releasesMdUrl": "https://github.com/awesome-os/osmium-browser/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.4.0-runtime",
+          "triplet": "0.0.0-t3c663dbf.e955fac4.d8e1101e.0",
           "name": "Osmium Browser v0.4.0-runtime — Real Compiled Sectium/Chromium Runtimes",
           "publishedAt": "2026-12-20T16:00:34Z",
           "prerelease": false,
@@ -2144,6 +2199,7 @@
         },
         {
           "tagName": "v0.3.0",
+          "triplet": "0.0.0-t9e27812b.b36aaed7.d05ab926.0",
           "name": "Osmium Browser v0.3.0 — Native cap-chromium-content Host",
           "publishedAt": "2026-12-20T13:55:22Z",
           "prerelease": false,
@@ -2182,6 +2238,7 @@
         },
         {
           "tagName": "v0.2.0",
+          "triplet": "0.0.0-t9e27812b.89cea010.51d27102.0",
           "name": "Osmium Browser v0.2.0 — Sectium Lumi Shell",
           "publishedAt": "2026-12-20T13:06:27Z",
           "prerelease": false,
@@ -2220,6 +2277,7 @@
         },
         {
           "tagName": "v0.1.0",
+          "triplet": "0.0.0-t9e27812b.ebc748e1.9d860d03.0",
           "name": "Osmium Browser v0.1.0 — Sectium Lumi Shell",
           "publishedAt": "2026-12-20T06:28:41Z",
           "prerelease": false,
@@ -2263,11 +2321,13 @@
       "fullName": "awesome-os/repositorys",
       "releaseCount": 1,
       "latestTag": "rolling-2026.12.02-5os",
+      "latestTriplet": "0.0.0-td044725c.262d154f.05a492a7.0",
       "latestPublishedAt": "2026-12-02T08:14:21Z",
       "releasesMdUrl": "https://github.com/awesome-os/repositorys/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "rolling-2026.12.02-5os",
+          "triplet": "0.0.0-td044725c.262d154f.05a492a7.0",
           "name": "AwesomeOs Rolling Base — rolling-2026.12.02-5os (5-OS Matrix)",
           "publishedAt": "2026-12-02T08:14:21Z",
           "prerelease": false,
@@ -2402,11 +2462,13 @@
       "fullName": "awesome-os/t2linux-baseline",
       "releaseCount": 2,
       "latestTag": "holo-linux-7.3.6",
+      "latestTriplet": "0.0.0-t4b7f88a9.b8f0d53c.facaeaae.0",
       "latestPublishedAt": "2026-11-26T18:30:39Z",
       "releasesMdUrl": "https://github.com/awesome-os/t2linux-baseline/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "holo-linux-7.3.6",
+          "triplet": "0.0.0-t4b7f88a9.b8f0d53c.facaeaae.0",
           "name": "Holo-Linux 7.3.6 Kernel + b8g_abi.ko (/dev/b8g-arena)",
           "publishedAt": "2026-11-26T18:30:39Z",
           "prerelease": false,
@@ -2438,6 +2500,7 @@
         },
         {
           "tagName": "v0.1.0",
+          "triplet": "0.0.0-tc49317b8.f01d6711.d2c6289e.0",
           "name": "Awesome-OS T2Linux Baseline v0.1.0 — Original T2 SDE + v11 CAS",
           "publishedAt": "2026-11-26T05:38:54Z",
           "prerelease": false,
@@ -2481,11 +2544,13 @@
       "fullName": "awesome-os/ttfx-bootloader",
       "releaseCount": 3,
       "latestTag": "v0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
+      "latestTriplet": "0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
       "latestPublishedAt": "2026-12-18T06:14:52Z",
       "releasesMdUrl": "https://github.com/awesome-os/ttfx-bootloader/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
+          "triplet": "0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
           "name": "Awesome-OS TTFX Bootloader v0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
           "publishedAt": "2026-12-18T06:14:52Z",
           "prerelease": false,
@@ -2559,6 +2624,7 @@
         },
         {
           "tagName": "v0.0.0-t867ba3d5.672d7d3d.c5c41436.0",
+          "triplet": "0.0.0-t867ba3d5.672d7d3d.c5c41436.0",
           "name": "Awesome-OS TTFX Bootloader v0.0.0-t867ba3d5.672d7d3d.c5c41436.0",
           "publishedAt": "2026-12-18T06:02:22Z",
           "prerelease": false,
@@ -2632,6 +2698,7 @@
         },
         {
           "tagName": "v0.0.0-t867ba3d5.672d7d3d.2778f382.0",
+          "triplet": "0.0.0-t867ba3d5.672d7d3d.2778f382.0",
           "name": "Awesome-OS TTFX Bootloader v0.0.0-t867ba3d5.672d7d3d.2778f382.0",
           "publishedAt": "2026-12-18T05:50:02Z",
           "prerelease": false,
@@ -2696,11 +2763,13 @@
       "fullName": "awesome-os/upstream-mirrors",
       "releaseCount": 5,
       "latestTag": "v11-max-5os-latest",
+      "latestTriplet": "0.0.0-tea3909ad.9efeeca3.15156742.0",
       "latestPublishedAt": "2026-11-26T21:29:55Z",
       "releasesMdUrl": "https://github.com/awesome-os/upstream-mirrors/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-max-5os-latest",
+          "triplet": "0.0.0-tea3909ad.9efeeca3.15156742.0",
           "name": "Holo v11 Max 5-OS Shared + WASI Libraries (v11-max-5os-latest)",
           "publishedAt": "2026-11-26T21:29:55Z",
           "prerelease": false,
@@ -6253,6 +6322,7 @@
         },
         {
           "tagName": "v0.3.0-holo-5os",
+          "triplet": "0.0.0-t874570ba.1206334b.5a03660e.0",
           "name": "Holo 5-OS Shards (v0.3.0-holo-5os) — Zero-CMake / Zero-Ninja Cross-Compiled + WASI",
           "publishedAt": "2026-11-24T01:32:50Z",
           "prerelease": false,
@@ -6613,6 +6683,7 @@
         },
         {
           "tagName": "v0.2.0-holo-5os",
+          "triplet": "0.0.0-t557b70bd.63291bc6.a84eef44.0",
           "name": "Holo 5-OS Shards (v0.2.0-holo-5os) — Zero-CMake / Zero-Ninja Cross-Compiled + WASI",
           "publishedAt": "2026-11-24T00:04:13Z",
           "prerelease": false,
@@ -6826,6 +6897,7 @@
         },
         {
           "tagName": "v0.1.0-ghost-toolchains",
+          "triplet": "0.0.0-t8b1c1188.37410657.582ddf15.0",
           "name": "Ghost Build Stacks (v0.1.0-ghost-toolchains) — Hermetic Toolchains for holo-compiler",
           "publishedAt": "2026-11-23T21:53:38Z",
           "prerelease": false,
@@ -6934,6 +7006,7 @@
         },
         {
           "tagName": "v0.1.0-holo-4os",
+          "triplet": "0.0.0-t6a964bf4.e1c1acec.a3894c92.0",
           "name": "Holo 4-OS Shards (v0.1.0-holo-4os) — Zero-CMake / Zero-Ninja Cross-Compiled",
           "publishedAt": "2026-11-23T21:45:56Z",
           "prerelease": false,
@@ -7124,11 +7197,13 @@
       "fullName": "awesome-os/win-omarchy",
       "releaseCount": 1,
       "latestTag": "b695c79c6fbc.8d5617aa68d7.76e8b25766b6",
+      "latestTriplet": "0.0.0-tb695c79c.8d5617aa.76e8b257.0",
       "latestPublishedAt": "2026-12-02T10:52:23Z",
       "releasesMdUrl": "https://github.com/awesome-os/win-omarchy/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "b695c79c6fbc.8d5617aa68d7.76e8b25766b6",
+          "triplet": "0.0.0-tb695c79c.8d5617aa.76e8b257.0",
           "name": "Win-Omarchy — b695c79c6fbc.8d5617aa68d7.76e8b25766b6 (Win64)",
           "publishedAt": "2026-12-02T10:52:23Z",
           "prerelease": false,
@@ -7158,11 +7233,13 @@
       "fullName": "awesome-os/wordpress-ecosystem",
       "releaseCount": 1,
       "latestTag": "v11-wp-wasi-latest",
+      "latestTriplet": "0.0.0-t3f7489ff.2aa14ea3.96408d61.0",
       "latestPublishedAt": "2026-11-26T23:05:58Z",
       "releasesMdUrl": "https://github.com/awesome-os/wordpress-ecosystem/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-wp-wasi-latest",
+          "triplet": "0.0.0-t3f7489ff.2aa14ea3.96408d61.0",
           "name": "WordPress Ecosystem Real WASI Runtime Bundle (v11-wp-wasi-latest)",
           "publishedAt": "2026-11-26T23:05:58Z",
           "prerelease": false,

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  computeReleaseTriplet,
   formatBytes,
   renderOrgReleasesMarkdown,
   renderRepoReleasesMarkdown,
@@ -10,24 +11,34 @@ import {
   type ReleaseRecord,
 } from '../scripts/sync-releases.mts';
 
+const TRIPLET_RE = /^0\.0\.0-t[0-9a-f]{8}\.[0-9a-f]{8}\.[0-9a-f]{8}\.0$/;
+
+const sampleAssets = [
+  {
+    name: 'sectium-runtime-win32-x64.tar.gz',
+    sizeBytes: 521433587,
+    sha256: 'b595f4b71770c86877d1aa988448d638ddfd59dcb6701c032c9fe1b35a2fbf4e',
+    downloadUrl:
+      'https://github.com/awesome-os/osmium-browser/releases/download/v0.4.0-runtime/sectium-runtime-win32-x64.tar.gz',
+    contentType: 'application/gzip',
+  },
+];
+
+const sampleTriplet = computeReleaseTriplet('awesome-os/osmium-browser', {
+  tagName: 'v0.4.0-runtime',
+  assets: sampleAssets,
+});
+
 const sampleReleases: ReleaseRecord[] = [
   {
     tagName: 'v0.4.0-runtime',
+    triplet: sampleTriplet,
     name: 'v0.4.0-runtime',
     publishedAt: '2026-12-20T16:00:34Z',
     prerelease: false,
     draft: false,
     htmlUrl: 'https://github.com/awesome-os/osmium-browser/releases/tag/v0.4.0-runtime',
-    assets: [
-      {
-        name: 'sectium-runtime-win32-x64.tar.gz',
-        sizeBytes: 521433587,
-        sha256: 'b595f4b71770c86877d1aa988448d638ddfd59dcb6701c032c9fe1b35a2fbf4e',
-        downloadUrl:
-          'https://github.com/awesome-os/osmium-browser/releases/download/v0.4.0-runtime/sectium-runtime-win32-x64.tar.gz',
-        contentType: 'application/gzip',
-      },
-    ],
+    assets: sampleAssets,
   },
 ];
 
@@ -37,10 +48,48 @@ test('formatBytes formats B, KB, MB, and GB cleanly', () => {
   assert.equal(formatBytes(521433587), '497.28 MB');
 });
 
+test('computeReleaseTriplet preserves existing SemVer-Triplet tags verbatim (lowercased)', () => {
+  const existing = '0.0.0-tDEADBEEF.12345678.ABCDEF01.0';
+  const expected = '0.0.0-tdeadbeef.12345678.abcdef01.0';
+  assert.equal(
+    computeReleaseTriplet('awesome-os/demo', { tagName: existing, assets: [] }),
+    expected,
+  );
+  assert.equal(
+    computeReleaseTriplet('awesome-os/demo', { tagName: `v${existing}`, assets: [] }),
+    expected,
+  );
+});
+
+test('computeReleaseTriplet normalizes raw 3-part hex triplet (win-omarchy) to 0.0.0-t<8>.<8>.<8>.0', () => {
+  const result = computeReleaseTriplet('awesome-os/win-omarchy', {
+    tagName: 'b695c79c6fbc.8d5617aa68d7.76e8b25766b6',
+    assets: [],
+  });
+  assert.equal(result, '0.0.0-tb695c79c.8d5617aa.76e8b257.0');
+  assert.match(result, TRIPLET_RE);
+});
+
+test('computeReleaseTriplet deterministically maps legacy tags to valid SemVer-Triplet', () => {
+  const cases = [
+    { repo: 'awesome-os/osmium-browser', tagName: 'v0.4.0-runtime', assets: sampleAssets },
+    { repo: 'awesome-os/demo', tagName: 'v1.0.0', assets: [] },
+    { repo: 'awesome-os/cas', tagName: 'cas-a8', assets: [] },
+  ];
+  for (const c of cases) {
+    const first = computeReleaseTriplet(c.repo, { tagName: c.tagName, assets: c.assets });
+    const second = computeReleaseTriplet(c.repo, { tagName: c.tagName, assets: c.assets });
+    assert.equal(first, second);
+    assert.match(first, TRIPLET_RE);
+  }
+});
+
 test('renderRepoReleasesMarkdown produces valid self-contained RELEASES.md', () => {
   const md = renderRepoReleasesMarkdown('awesome-os/osmium-browser', sampleReleases);
   assert.deepEqual(validateReleasesMarkdown(md), []);
   assert.ok(md.includes('`v0.4.0-runtime`'));
+  assert.ok(md.includes('| Tag | Triplet | Date | Channel | Assets | Release |'));
+  assert.ok(md.includes(`\`${sampleTriplet}\``));
   assert.ok(md.includes('sectium-runtime-win32-x64.tar.gz'));
   assert.ok(md.includes('497.28 MB'));
   assert.ok(md.includes('b595f4b71770c868'));
@@ -62,6 +111,7 @@ test('renderOrgReleasesMarkdown links every repo RELEASES.md and manifest', () =
         fullName: 'awesome-os/osmium-browser',
         releaseCount: 1,
         latestTag: 'v0.4.0-runtime',
+        latestTriplet: sampleTriplet,
         latestPublishedAt: '2026-12-20T16:00:34Z',
         releasesMdUrl: 'https://github.com/awesome-os/osmium-browser/blob/main/RELEASES.md',
         releases: sampleReleases,
@@ -70,6 +120,8 @@ test('renderOrgReleasesMarkdown links every repo RELEASES.md and manifest', () =
   };
   const md = renderOrgReleasesMarkdown(manifest);
   assert.deepEqual(validateReleasesMarkdown(md), []);
+  assert.ok(md.includes('| Repository | Releases | Latest Tag | Triplet | Latest Date | Assets | Self-Contained Ledger |'));
+  assert.ok(md.includes(`\`${sampleTriplet}\``));
   assert.ok(md.includes('manifests/releases.json'));
   assert.ok(md.includes('[`RELEASES.md`](https://github.com/awesome-os/osmium-browser/blob/main/RELEASES.md)'));
 });

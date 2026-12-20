@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/infra",
-  "version": "0.0.0-t00000000.00000000.00000000.0",
+  "version": "0.0.0-t4a13c4fe.3313f482.d7740035.0",
   "type": "module",
   "description": "Awesome-OS Org Control Plane: Chromium-style DEPS.json, SemVer-Triplet Auto-Roller, Dependency DAG, Audit CLI & Visual Org Dashboard",
   "scripts": {
