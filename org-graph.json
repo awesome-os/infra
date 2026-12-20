@@ -1,6 +1,6 @@
 {
   "org": "awesome-os",
-  "repoCount": 23,
+  "repoCount": 35,
   "buildOrder": [
     ".github",
     "buildchain",
@@ -15,15 +15,27 @@
     "cap-skia",
     "cap-dawn",
     "capability-redirector",
+    "cap-noqtis",
+    "cap-t2-rivr",
+    "cap-rkanary",
+    "cap-labels",
+    "cap-wm",
     "kernel-linux",
     "cap-scheduler",
+    "cap-game-dna",
     "cap-chromium-content",
     "capability-registry",
+    "cap-forensic",
+    "cap-pacwiz",
+    "cap-desktop",
     "cap-installer",
     "cap-recovery",
     "edition-server",
     "edition-handheld",
+    "cap-sectium-browser",
     "cap-oversight",
+    "edition-forensic-lab",
+    "edition-desktop",
     "distro"
   ],
   "edges": [
@@ -314,6 +326,206 @@
     {
       "from": "edition-handheld",
       "to": "distro"
+    },
+    {
+      "from": ".github",
+      "to": "cap-game-dna"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-game-dna"
+    },
+    {
+      "from": "cap-notebook",
+      "to": "cap-game-dna"
+    },
+    {
+      "from": ".github",
+      "to": "cap-noqtis"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-noqtis"
+    },
+    {
+      "from": ".github",
+      "to": "cap-forensic"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-forensic"
+    },
+    {
+      "from": "cap-noqtis",
+      "to": "cap-forensic"
+    },
+    {
+      "from": ".github",
+      "to": "cap-t2-rivr"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-t2-rivr"
+    },
+    {
+      "from": ".github",
+      "to": "cap-rkanary"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-rkanary"
+    },
+    {
+      "from": ".github",
+      "to": "cap-pacwiz"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-pacwiz"
+    },
+    {
+      "from": "cap-noqtis",
+      "to": "cap-pacwiz"
+    },
+    {
+      "from": ".github",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "buildchain",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "kernel-linux",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-noqtis",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-forensic",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-rkanary",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-pacwiz",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-labels",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-scheduler",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-updater",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": "cap-recovery",
+      "to": "edition-forensic-lab"
+    },
+    {
+      "from": ".github",
+      "to": "cap-labels"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-labels"
+    },
+    {
+      "from": ".github",
+      "to": "cap-wm"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-wm"
+    },
+    {
+      "from": ".github",
+      "to": "cap-desktop"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-desktop"
+    },
+    {
+      "from": "cap-wm",
+      "to": "cap-desktop"
+    },
+    {
+      "from": "cap-notebook",
+      "to": "cap-desktop"
+    },
+    {
+      "from": ".github",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "buildchain",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "kernel-linux",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-wm",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-desktop",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-notebook",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-labels",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-noqtis",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-updater",
+      "to": "edition-desktop"
+    },
+    {
+      "from": "cap-recovery",
+      "to": "edition-desktop"
+    },
+    {
+      "from": ".github",
+      "to": "cap-sectium-browser"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-sectium-browser"
+    },
+    {
+      "from": "cap-chromium-content",
+      "to": "cap-sectium-browser"
+    },
+    {
+      "from": "cap-skia",
+      "to": "cap-sectium-browser"
+    },
+    {
+      "from": "cap-dawn",
+      "to": "cap-sectium-browser"
+    },
+    {
+      "from": "cap-wm",
+      "to": "cap-sectium-browser"
     }
   ],
   "dependents": {
@@ -339,7 +551,19 @@
       "capability-registry",
       "edition-server",
       "edition-handheld",
-      "distro"
+      "distro",
+      "cap-game-dna",
+      "cap-noqtis",
+      "cap-forensic",
+      "cap-t2-rivr",
+      "cap-rkanary",
+      "cap-pacwiz",
+      "edition-forensic-lab",
+      "cap-labels",
+      "cap-wm",
+      "cap-desktop",
+      "edition-desktop",
+      "cap-sectium-browser"
     ],
     "buildchain": [
       "ttfx-bootloader",
@@ -362,7 +586,19 @@
       "capability-registry",
       "edition-server",
       "edition-handheld",
-      "distro"
+      "distro",
+      "cap-game-dna",
+      "cap-noqtis",
+      "cap-forensic",
+      "cap-t2-rivr",
+      "cap-rkanary",
+      "cap-pacwiz",
+      "edition-forensic-lab",
+      "cap-labels",
+      "cap-wm",
+      "cap-desktop",
+      "edition-desktop",
+      "cap-sectium-browser"
     ],
     "ttfx-bootloader": [
       "cap-installer",
@@ -379,7 +615,9 @@
       "cap-recovery",
       "edition-server",
       "edition-handheld",
-      "distro"
+      "distro",
+      "edition-forensic-lab",
+      "edition-desktop"
     ],
     "cap-hw-detect": [
       "edition-handheld",
@@ -388,33 +626,45 @@
     "cap-scheduler": [
       "edition-server",
       "edition-handheld",
-      "distro"
+      "distro",
+      "edition-forensic-lab"
     ],
     "cap-updater": [
       "edition-server",
-      "distro"
+      "distro",
+      "edition-forensic-lab",
+      "edition-desktop"
     ],
     "cap-installer": [
       "distro"
     ],
     "cap-recovery": [
-      "distro"
+      "distro",
+      "edition-forensic-lab",
+      "edition-desktop"
     ],
     "cap-benchmarker": [],
     "cap-oversight": [],
-    "cap-notebook": [],
+    "cap-notebook": [
+      "cap-game-dna",
+      "cap-desktop",
+      "edition-desktop"
+    ],
     "cap-studio-3d": [],
     "cap-showcase-games": [],
     "cap-skia": [
       "cap-chromium-content",
-      "distro"
+      "distro",
+      "cap-sectium-browser"
     ],
     "cap-dawn": [
       "cap-chromium-content",
-      "distro"
+      "distro",
+      "cap-sectium-browser"
     ],
     "cap-chromium-content": [
-      "distro"
+      "distro",
+      "cap-sectium-browser"
     ],
     "capability-redirector": [
       "capability-registry"
@@ -428,7 +678,39 @@
     "edition-handheld": [
       "distro"
     ],
-    "distro": []
+    "distro": [],
+    "cap-game-dna": [],
+    "cap-noqtis": [
+      "cap-forensic",
+      "cap-pacwiz",
+      "edition-forensic-lab",
+      "edition-desktop"
+    ],
+    "cap-forensic": [
+      "edition-forensic-lab"
+    ],
+    "cap-t2-rivr": [],
+    "cap-rkanary": [
+      "edition-forensic-lab"
+    ],
+    "cap-pacwiz": [
+      "edition-forensic-lab"
+    ],
+    "edition-forensic-lab": [],
+    "cap-labels": [
+      "edition-forensic-lab",
+      "edition-desktop"
+    ],
+    "cap-wm": [
+      "cap-desktop",
+      "edition-desktop",
+      "cap-sectium-browser"
+    ],
+    "cap-desktop": [
+      "edition-desktop"
+    ],
+    "edition-desktop": [],
+    "cap-sectium-browser": []
   },
-  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> cap_oversight[\"cap-oversight\"]\n  buildchain[\"buildchain\"] --> cap_oversight[\"cap-oversight\"]\n  capability_registry[\"capability-registry\"] --> cap_oversight[\"cap-oversight\"]\n  _github[\".github\"] --> cap_notebook[\"cap-notebook\"]\n  buildchain[\"buildchain\"] --> cap_notebook[\"cap-notebook\"]\n  _github[\".github\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  buildchain[\"buildchain\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  _github[\".github\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  buildchain[\"buildchain\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  _github[\".github\"] --> cap_skia[\"cap-skia\"]\n  buildchain[\"buildchain\"] --> cap_skia[\"cap-skia\"]\n  _github[\".github\"] --> cap_dawn[\"cap-dawn\"]\n  buildchain[\"buildchain\"] --> cap_dawn[\"cap-dawn\"]\n  _github[\".github\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  buildchain[\"buildchain\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_skia[\"cap-skia\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_dawn[\"cap-dawn\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  cap_skia[\"cap-skia\"] --> distro[\"distro\"]\n  cap_dawn[\"cap-dawn\"] --> distro[\"distro\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]"
+  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> cap_oversight[\"cap-oversight\"]\n  buildchain[\"buildchain\"] --> cap_oversight[\"cap-oversight\"]\n  capability_registry[\"capability-registry\"] --> cap_oversight[\"cap-oversight\"]\n  _github[\".github\"] --> cap_notebook[\"cap-notebook\"]\n  buildchain[\"buildchain\"] --> cap_notebook[\"cap-notebook\"]\n  _github[\".github\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  buildchain[\"buildchain\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  _github[\".github\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  buildchain[\"buildchain\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  _github[\".github\"] --> cap_skia[\"cap-skia\"]\n  buildchain[\"buildchain\"] --> cap_skia[\"cap-skia\"]\n  _github[\".github\"] --> cap_dawn[\"cap-dawn\"]\n  buildchain[\"buildchain\"] --> cap_dawn[\"cap-dawn\"]\n  _github[\".github\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  buildchain[\"buildchain\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_skia[\"cap-skia\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_dawn[\"cap-dawn\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  cap_skia[\"cap-skia\"] --> distro[\"distro\"]\n  cap_dawn[\"cap-dawn\"] --> distro[\"distro\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]\n  _github[\".github\"] --> cap_game_dna[\"cap-game-dna\"]\n  buildchain[\"buildchain\"] --> cap_game_dna[\"cap-game-dna\"]\n  cap_notebook[\"cap-notebook\"] --> cap_game_dna[\"cap-game-dna\"]\n  _github[\".github\"] --> cap_noqtis[\"cap-noqtis\"]\n  buildchain[\"buildchain\"] --> cap_noqtis[\"cap-noqtis\"]\n  _github[\".github\"] --> cap_forensic[\"cap-forensic\"]\n  buildchain[\"buildchain\"] --> cap_forensic[\"cap-forensic\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_forensic[\"cap-forensic\"]\n  _github[\".github\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  buildchain[\"buildchain\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  _github[\".github\"] --> cap_rkanary[\"cap-rkanary\"]\n  buildchain[\"buildchain\"] --> cap_rkanary[\"cap-rkanary\"]\n  _github[\".github\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  buildchain[\"buildchain\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  _github[\".github\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  buildchain[\"buildchain\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  kernel_linux[\"kernel-linux\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_forensic[\"cap-forensic\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_rkanary[\"cap-rkanary\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_pacwiz[\"cap-pacwiz\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_labels[\"cap-labels\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_updater[\"cap-updater\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_recovery[\"cap-recovery\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  _github[\".github\"] --> cap_labels[\"cap-labels\"]\n  buildchain[\"buildchain\"] --> cap_labels[\"cap-labels\"]\n  _github[\".github\"] --> cap_wm[\"cap-wm\"]\n  buildchain[\"buildchain\"] --> cap_wm[\"cap-wm\"]\n  _github[\".github\"] --> cap_desktop[\"cap-desktop\"]\n  buildchain[\"buildchain\"] --> cap_desktop[\"cap-desktop\"]\n  cap_wm[\"cap-wm\"] --> cap_desktop[\"cap-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> cap_desktop[\"cap-desktop\"]\n  _github[\".github\"] --> edition_desktop[\"edition-desktop\"]\n  buildchain[\"buildchain\"] --> edition_desktop[\"edition-desktop\"]\n  kernel_linux[\"kernel-linux\"] --> edition_desktop[\"edition-desktop\"]\n  cap_wm[\"cap-wm\"] --> edition_desktop[\"edition-desktop\"]\n  cap_desktop[\"cap-desktop\"] --> edition_desktop[\"edition-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> edition_desktop[\"edition-desktop\"]\n  cap_labels[\"cap-labels\"] --> edition_desktop[\"edition-desktop\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_desktop[\"edition-desktop\"]\n  cap_updater[\"cap-updater\"] --> edition_desktop[\"edition-desktop\"]\n  cap_recovery[\"cap-recovery\"] --> edition_desktop[\"edition-desktop\"]\n  _github[\".github\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  buildchain[\"buildchain\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_skia[\"cap-skia\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_dawn[\"cap-dawn\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_wm[\"cap-wm\"] --> cap_sectium_browser[\"cap-sectium-browser\"]"
 }
