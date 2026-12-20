@@ -474,6 +474,31 @@
       ],
       "commit": "bb01dfc",
       "version": "0.0.0-t776be93c.27ad4658.19f67fea.0"
+    },
+    {
+      "name": "cap-oser-composer",
+      "repo": "awesome-os/cap-oser-composer",
+      "capabilityId": "io.github.awesome-os.cap-oser-composer",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "1e21f87",
+      "version": "0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0"
+    },
+    {
+      "name": "cap-electron",
+      "repo": "awesome-os/cap-electron",
+      "capabilityId": "io.github.awesome-os.cap-electron",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-chromium-content"
+      ],
+      "commit": "110dfed",
+      "version": "0.0.0-t5f698651.a6393564.8aa131ce.0"
     }
   ]
 }
