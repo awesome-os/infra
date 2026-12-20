@@ -15,15 +15,16 @@ import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pag
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 34 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 35 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 34);
+  assert.equal(deps.repos.length, 35);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 34);
+  assert.equal(graph.order.length, 35);
   assert.equal(graph.order[0], '.github');
   assert.ok(graph.order.includes('distro'));
+  assert.ok(graph.order.includes('cap-sectium-browser'));
   assert.ok(graph.order.includes('cap-game-dna'));
   assert.ok(graph.order.includes('cap-noqtis'));
   assert.ok(graph.order.includes('cap-forensic'));
@@ -78,10 +79,10 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 34);
+    assert.equal(depsJson.repos.length, 35);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 34);
+    assert.equal(graphJson.order.length, 35);
   } finally {
     await srv.close();
   }

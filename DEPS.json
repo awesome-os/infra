@@ -458,6 +458,22 @@
       ],
       "commit": "d0ed766",
       "version": "0.0.0-td8692087.88b4612e.0e25daf7.0"
+    },
+    {
+      "name": "cap-sectium-browser",
+      "repo": "awesome-os/cap-sectium-browser",
+      "capabilityId": "io.github.awesome-os.cap-sectium-browser",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-chromium-content",
+        "cap-skia",
+        "cap-dawn",
+        "cap-wm"
+      ],
+      "commit": "bb01dfc",
+      "version": "0.0.0-t776be93c.27ad4658.19f67fea.0"
     }
   ]
 }
