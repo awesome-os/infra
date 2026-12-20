@@ -85,6 +85,58 @@ export const DEFAULT_MIRRORS: MirrorEntry[] = [
   },
 ];
 
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const VALID_MIRROR_STATUSES = new Set(['primary', 'mirror', 'planned']);
+
+function isValidMirrorEntry(value: unknown): value is MirrorEntry {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  return (
+    typeof v.id === 'string' &&
+    v.id.length > 0 &&
+    typeof v.label === 'string' &&
+    v.label.length > 0 &&
+    typeof v.baseUrl === 'string' &&
+    v.baseUrl.length > 0 &&
+    typeof v.status === 'string' &&
+    VALID_MIRROR_STATUSES.has(v.status)
+  );
+}
+
+/**
+ * Loads mirror entries from `manifests/mirrors.json` relative to `baseDir`
+ * (or the repo root when omitted), falling back to `DEFAULT_MIRRORS`.
+ */
+export function loadMirrors(baseDir?: string, fallbackToRepoRoot = true): MirrorEntry[] {
+  const candidates: string[] = [];
+  if (baseDir) {
+    candidates.push(join(resolve(baseDir), 'manifests', 'mirrors.json'));
+  }
+  if (fallbackToRepoRoot) {
+    const rootCandidate = join(REPO_ROOT, 'manifests', 'mirrors.json');
+    if (!candidates.includes(rootCandidate)) candidates.push(rootCandidate);
+  }
+
+  for (const candidate of candidates) {
+    if (!existsSync(candidate)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(candidate, 'utf8')) as unknown;
+      const rawList = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === 'object' && Array.isArray((parsed as { mirrors?: unknown }).mirrors)
+          ? (parsed as { mirrors: unknown[] }).mirrors
+          : null;
+      if (!rawList || rawList.length === 0) continue;
+      const valid = rawList.filter(isValidMirrorEntry);
+      if (valid.length === rawList.length) return valid;
+    } catch {
+      // Fall through to next candidate or DEFAULT_MIRRORS
+    }
+  }
+
+  return DEFAULT_MIRRORS;
+}
+
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -378,7 +430,8 @@ async function main(): Promise<void> {
 
   if (opts.repo) {
     const releases = await fetchRepoReleases(opts.repo);
-    const md = renderRepoReleasesMarkdown(opts.repo, releases);
+    const mirrors = loadMirrors(opts.write ? dirname(resolve(opts.write)) : undefined);
+    const md = renderRepoReleasesMarkdown(opts.repo, releases, mirrors);
     if (opts.write) {
       const out = resolve(opts.write);
       mkdirSync(dirname(out), { recursive: true });
@@ -392,7 +445,8 @@ async function main(): Promise<void> {
 
   if (opts.org) {
     const outDir = resolve(opts.outDir ?? '.');
-    const manifest = await buildOrgManifest(opts.org);
+    const mirrors = loadMirrors(outDir);
+    const manifest = await buildOrgManifest(opts.org, mirrors);
     const mdPath = join(outDir, 'RELEASES.md');
     const jsonPath = join(outDir, 'manifests', 'releases.json');
     mkdirSync(dirname(jsonPath), { recursive: true });

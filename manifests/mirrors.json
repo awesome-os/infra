@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "org": "awesome-os",
+  "mirrors": [
+    {
+      "id": "github",
+      "label": "GitHub Releases (Primary)",
+      "baseUrl": "https://github.com",
+      "status": "primary"
+    },
+    {
+      "id": "gh-pages-registry",
+      "label": "Awesome-OS Pages Index",
+      "baseUrl": "https://awesome-os.github.io",
+      "status": "mirror"
+    },
+    {
+      "id": "oci-cas-mirror",
+      "label": "Future OCI/CAS Mirror",
+      "baseUrl": "TBD",
+      "status": "planned"
+    }
+  ]
+}

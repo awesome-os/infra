@@ -6,11 +6,88 @@
  * & layer filtering, live GitHub Actions badge links, SemVer-Triplet versions,
  * and JSON endpoints (`/`, `/api/deps`, `/api/graph`).
  */
+import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOrgGraph, loadDeps, type DepRepoEntry, type DepsManifest, type OrgGraph, type OrgLayer } from '../../src/deps.mts';
+
+interface LedgerSummary {
+  releases: {
+    present: boolean;
+    repoCount: number;
+    totalReleases: number;
+    totalAssets: number;
+    updatedAt: string | null;
+  };
+  dlls: {
+    present: boolean;
+    entryCount: number;
+    sourceCount: number;
+    platformCount: number;
+    updatedAt: string | null;
+  };
+  mirrors: {
+    present: boolean;
+    items: Array<{ id: string; label: string; baseUrl: string; status: string }>;
+  };
+}
+
+function readJsonFileSafe<T>(filePath: string): T | null {
+  if (!existsSync(filePath)) return null;
+  try {
+    return JSON.parse(readFileSync(filePath, 'utf8')) as T;
+  } catch {
+    return null;
+  }
+}
+
+function loadLedgerSummary(rootDir: string): LedgerSummary {
+  const releasesRaw = readJsonFileSafe<{
+    repoCount?: number;
+    totalReleases?: number;
+    totalAssets?: number;
+    updatedAt?: string;
+    repos?: unknown[];
+  }>(join(rootDir, 'manifests', 'releases.json'));
+
+  const dllsRaw = readJsonFileSafe<{
+    entries?: Array<{ platform?: string }>;
+    sources?: Record<string, unknown>;
+    updatedAt?: string;
+  }>(join(rootDir, 'manifests', 'dll-versions.json'));
+
+  const mirrorsRaw = readJsonFileSafe<{
+    mirrors?: Array<{ id: string; label: string; baseUrl: string; status: string }>;
+  }>(join(rootDir, 'manifests', 'mirrors.json'));
+
+  const platforms = new Set<string>();
+  for (const e of dllsRaw?.entries ?? []) {
+    if (e.platform) platforms.add(e.platform);
+  }
+
+  return {
+    releases: {
+      present: Boolean(releasesRaw),
+      repoCount: releasesRaw?.repoCount ?? releasesRaw?.repos?.length ?? 0,
+      totalReleases: releasesRaw?.totalReleases ?? 0,
+      totalAssets: releasesRaw?.totalAssets ?? 0,
+      updatedAt: releasesRaw?.updatedAt ?? null,
+    },
+    dlls: {
+      present: Boolean(dllsRaw),
+      entryCount: dllsRaw?.entries?.length ?? 0,
+      sourceCount: Object.keys(dllsRaw?.sources ?? {}).length,
+      platformCount: platforms.size,
+      updatedAt: dllsRaw?.updatedAt ?? null,
+    },
+    mirrors: {
+      present: Boolean(mirrorsRaw?.mirrors?.length),
+      items: mirrorsRaw?.mirrors ?? [],
+    },
+  };
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -103,7 +180,11 @@ function computeLayeredDagLayout(deps: DepsManifest): {
   return { nodes, headers, width, height };
 }
 
-export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): string {
+export function renderOrgDashboardHtml(
+  deps: DepsManifest,
+  graph: OrgGraph,
+  ledger: LedgerSummary = loadLedgerSummary(root),
+): string {
   const esc = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -173,6 +254,18 @@ export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): str
     .join('\n');
 
   const layerOptions = LAYER_ORDER.map((l) => `<option value="${l}">${l}</option>`).join('');
+
+  const mirrorPills = ledger.mirrors.items.length
+    ? ledger.mirrors.items
+        .map(
+          (m) =>
+            `<span class="mirror-pill status-${esc(m.status)}" title="${esc(m.label)} (${esc(m.baseUrl)})">${esc(m.id)} · ${esc(m.status)}</span>`,
+        )
+        .join('')
+    : '<span class="sub">No mirror registry loaded</span>';
+
+  const releasesUpdated = ledger.releases.updatedAt ? ledger.releases.updatedAt.slice(0, 10) : '—';
+  const dllsUpdated = ledger.dlls.updatedAt ? ledger.dlls.updatedAt.slice(0, 10) : '—';
 
   const graphClientData = JSON.stringify({
     edges: graph.edges,
@@ -281,8 +374,22 @@ export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): str
   .actions-badge .ab-v { background: #15803d; color: #f0fdf4; padding: 2px 7px; }
   .actions-badge:hover .ab-v { background: #16a34a; }
 
+  .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .ledger-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; }
+  .ledger-card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ledger-card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700; }
+  .ledger-api-link { font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: #38bdf8; }
+  .ledger-metric { font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 3px; }
+  .ledger-meta { font-size: 12px; color: #94a3b8; }
+  .mirror-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .mirror-pill { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; }
+  .mirror-pill.status-primary { border-color: #10b981; color: #6ee7b7; }
+  .mirror-pill.status-mirror { border-color: #0ea5e9; color: #7dd3fc; }
+  .mirror-pill.status-planned { border-color: #64748b; color: #cbd5e1; }
+
   @media (max-width: 820px) {
     .filter-bar { grid-template-columns: 1fr 1fr; }
+    .ledger-grid { grid-template-columns: 1fr; }
     .repo-count { text-align: left; }
   }
 </style>
@@ -301,6 +408,33 @@ export function renderOrgDashboardHtml(deps: DepsManifest, graph: OrgGraph): str
       <a href="./org-graph.json">org-graph.json</a>
     </div>
   </div>
+
+  <section class="ledger-grid" aria-label="Release & DLL Ledger Summary">
+    <div class="ledger-card">
+      <div class="ledger-card-hdr">
+        <span class="ledger-card-title">Release Ledger</span>
+        <a class="ledger-api-link" href="/api/releases">/api/releases</a>
+      </div>
+      <div class="ledger-metric">${ledger.releases.present ? `${ledger.releases.totalReleases} releases` : 'Unavailable'}</div>
+      <div class="ledger-meta">${ledger.releases.present ? `${ledger.releases.repoCount} repos · ${ledger.releases.totalAssets} assets · updated ${esc(releasesUpdated)}` : 'manifests/releases.json not found'}</div>
+    </div>
+    <div class="ledger-card">
+      <div class="ledger-card-hdr">
+        <span class="ledger-card-title">DLL &amp; Layer Ledger</span>
+        <a class="ledger-api-link" href="/api/dlls">/api/dlls</a>
+      </div>
+      <div class="ledger-metric">${ledger.dlls.present ? `${ledger.dlls.entryCount} entries` : 'Unavailable'}</div>
+      <div class="ledger-meta">${ledger.dlls.present ? `${ledger.dlls.sourceCount} sources · ${ledger.dlls.platformCount} platforms · updated ${esc(dllsUpdated)}` : 'manifests/dll-versions.json not found'}</div>
+    </div>
+    <div class="ledger-card">
+      <div class="ledger-card-hdr">
+        <span class="ledger-card-title">Mirror Registry</span>
+        <a class="ledger-api-link" href="/api/mirrors">/api/mirrors</a>
+      </div>
+      <div class="ledger-metric">${ledger.mirrors.items.length} mirrors</div>
+      <div class="mirror-pills">${mirrorPills}</div>
+    </div>
+  </section>
 
   <section class="dag-card" aria-label="Interactive SVG Dependency Graph">
     <div class="dag-toolbar">
@@ -529,6 +663,22 @@ export class OrgDashboardServer {
   constructor(rootDir = root) {
     this.#rootDir = rootDir;
     this.#server = http.createServer((req, res) => {
+      if (req.url === '/api/releases' || req.url === '/api/dlls' || req.url === '/api/mirrors') {
+        const fileMap: Record<string, string> = {
+          '/api/releases': 'releases.json',
+          '/api/dlls': 'dll-versions.json',
+          '/api/mirrors': 'mirrors.json',
+        };
+        const target = join(this.#rootDir, 'manifests', fileMap[req.url]);
+        if (!existsSync(target)) {
+          res.writeHead(404, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ error: `Not found: manifests/${fileMap[req.url]}` }));
+          return;
+        }
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(readFileSync(target, 'utf8'));
+        return;
+      }
       const deps = loadDeps(this.#rootDir);
       const graph = buildOrgGraph(deps);
       if (req.url === '/api/deps') {
@@ -542,7 +692,7 @@ export class OrgDashboardServer {
         return;
       }
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      res.end(renderOrgDashboardHtml(deps, graph));
+      res.end(renderOrgDashboardHtml(deps, graph, loadLedgerSummary(this.#rootDir)));
     });
   }
 
