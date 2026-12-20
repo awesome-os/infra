@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-20T16:56:47.468Z",
+  "updatedAt": "2026-12-20T17:16:10.122Z",
   "mirrors": [
     {
       "id": "github",
@@ -22,9 +22,9 @@
       "status": "planned"
     }
   ],
-  "repoCount": 20,
-  "totalReleases": 55,
-  "totalAssets": 914,
+  "repoCount": 21,
+  "totalReleases": 56,
+  "totalAssets": 916,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -934,6 +934,40 @@
               "sha256": "8f73e3d6eaaec722c1904bb94eab84ec9cb3262a3b469b2df856ff5c64485a4c",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-tbd76ea02.c9a425c5.2a0148d0.0/win32_x86_64-bd76ea02.oci.json",
               "contentType": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "cap-sectium-browser",
+      "fullName": "awesome-os/cap-sectium-browser",
+      "releaseCount": 1,
+      "latestTag": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
+      "latestPublishedAt": "2026-12-20T17:10:25Z",
+      "releasesMdUrl": "https://github.com/awesome-os/cap-sectium-browser/blob/main/RELEASES.md",
+      "releases": [
+        {
+          "tagName": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
+          "name": "v0.0.0-t776be93c.27ad4658.19f67fea.0",
+          "publishedAt": "2026-12-20T17:10:25Z",
+          "prerelease": false,
+          "draft": false,
+          "htmlUrl": "https://github.com/awesome-os/cap-sectium-browser/releases/tag/v0.0.0-t776be93c.27ad4658.19f67fea.0",
+          "assets": [
+            {
+              "name": "manifest",
+              "sizeBytes": 749,
+              "sha256": "c2c6d152aa418c984379a8da27dca08fdf0e2e9136a7ef197139750f3ac634f8",
+              "downloadUrl": "https://github.com/awesome-os/cap-sectium-browser/releases/download/v0.0.0-t776be93c.27ad4658.19f67fea.0/manifest",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "sizeBytes": 157,
+              "sha256": "31eb0304c1e9f7622106e2f685fda135c6fcfe930c8ee2e41118a23fb704f8fe",
+              "downloadUrl": "https://github.com/awesome-os/cap-sectium-browser/releases/download/v0.0.0-t776be93c.27ad4658.19f67fea.0/SHA256SUMS.txt",
+              "contentType": "text/plain; charset=utf-8"
             }
           ]
         }
