@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +14,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { OrgDashboardServer } from '../services/org-dashboard/server.mts';
 import { formatBrokenLinksIssueBody, runPagesWatchdog } from '../tools/check-pages-404.mts';
+import { formatDriftTable, parseRollArgs, runRoll } from '../tools/osmium-sync.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -116,5 +119,109 @@ test('404 Watchdog crawls links, detects 404s, and formats GitHub issue body', a
     assert.ok(md.includes('/missing-demo'));
   } finally {
     await new Promise<void>((resolve) => srv.close(() => resolve()));
+  }
+});
+
+test('osmium-sync roll --dry-run reports drift table without modifying DEPS.json', async () => {
+  assert.deepEqual(parseRollArgs(['--remote', '--dry-run']), {
+    workspaceDir: undefined,
+    remote: true,
+    dryRun: true,
+  });
+  assert.deepEqual(parseRollArgs(['./ws', '--dry-run']), {
+    workspaceDir: './ws',
+    remote: false,
+    dryRun: true,
+  });
+
+  const tempDir = mkdtempSync(join(tmpdir(), 'osmium-sync-dry-run-'));
+  try {
+    const initialDeps = {
+      schemaVersion: 1 as const,
+      org: 'awesome-os',
+      license: 'Apache-2.0',
+      updatedAt: '2026-12-19T00:00:00.000Z',
+      repos: [
+        {
+          name: 'buildchain',
+          repo: 'awesome-os/buildchain',
+          capabilityId: 'io.github.awesome-os.buildchain',
+          layer: 'toolchain' as const,
+          dependsOn: [],
+          commit: '1111111',
+          version: '0.0.0-t11111111.22222222.33333333.0',
+        },
+        {
+          name: 'cap-skia',
+          repo: 'awesome-os/cap-skia',
+          capabilityId: 'io.github.awesome-os.cap-skia',
+          layer: 'capability' as const,
+          dependsOn: ['buildchain'],
+          commit: '2222222',
+          version: '0.0.0-taaaaaaaa.bbbbbbbb.cccccccc.0',
+        },
+        {
+          name: 'cap-dawn',
+          repo: 'awesome-os/cap-dawn',
+          capabilityId: 'io.github.awesome-os.cap-dawn',
+          layer: 'capability' as const,
+          dependsOn: ['buildchain'],
+          commit: '3333333',
+          version: '0.0.0-t12345678.87654321.11112222.0',
+        },
+      ],
+    };
+    const depsPath = join(tempDir, 'DEPS.json');
+    const originalRaw = JSON.stringify(initialDeps, null, 2) + '\n';
+    writeFileSync(depsPath, originalRaw, 'utf8');
+
+    const result = await runRoll(tempDir, {
+      remote: true,
+      dryRun: true,
+      fetchSnapshot: async (r) => {
+        if (r.name === 'buildchain') {
+          return {
+            name: r.name,
+            commit: 'aaaaaaa999999999999999999999999999999999',
+            version: '0.0.0-t99999999.22222222.33333333.0',
+          };
+        }
+        if (r.name === 'cap-skia') {
+          return {
+            name: r.name,
+            commit: 'bbbbbbb999999999999999999999999999999999',
+            version: '0.0.0-taaaaaaaa.bbbbbbbb.cccccccc.0',
+          };
+        }
+        // Prefix match against existing short SHA should report no drift
+        return {
+          name: r.name,
+          commit: '3333333fffffffffffffffffffffffffffffffff',
+          version: '0.0.0-t12345678.87654321.11112222.0',
+        };
+      },
+    });
+
+    assert.equal(result.ok, true);
+    assert.equal(result.mode, 'remote');
+    assert.equal(result.dryRun, true);
+    assert.equal(result.updatedRepos, 2);
+    assert.equal(result.errors.length, 0);
+    assert.equal(result.changes[0].name, 'buildchain');
+    assert.equal(result.changes[0].drift, 'abi-breaking');
+    assert.deepEqual(result.changes[0].impacted, ['cap-dawn', 'cap-skia']);
+    assert.equal(result.changes[1].name, 'cap-skia');
+    assert.equal(result.changes[1].drift, 'commit-only');
+
+    const table = formatDriftTable(result.changes);
+    assert.ok(table.includes('repo | old -> new | driftKind'));
+    assert.ok(table.includes('buildchain |'));
+    assert.ok(table.includes('abi-breaking'));
+    assert.ok(table.includes('cap-skia | 2222222 -> bbbbbbb | commit-only'));
+
+    // DEPS.json must remain byte-for-byte unchanged
+    assert.equal(readFileSync(depsPath, 'utf8'), originalRaw);
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
   }
 });
