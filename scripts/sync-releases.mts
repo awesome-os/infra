@@ -1,0 +1,419 @@
+/**
+ * @file scripts/sync-releases.mts
+ * @description Unified zero-dependency `RELEASES.md` + `manifests/releases.json`
+ * generator and validator for the `awesome-os` org.
+ *
+ * Self-contained release ledger designed to list every GitHub Release with exact
+ * asset byte sizes, SHA-256 digests (when reported by the GitHub API), direct
+ * download links, and extensible mirror slots.
+ *
+ * Usage:
+ *   node scripts/sync-releases.mts --repo awesome-os/<name> --write RELEASES.md
+ *   node scripts/sync-releases.mts --org awesome-os --out-dir .
+ *   node scripts/sync-releases.mts --check RELEASES.md
+ *   node scripts/sync-releases.mts --json
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export interface MirrorEntry {
+  id: string;
+  label: string;
+  baseUrl: string;
+  status: 'primary' | 'mirror' | 'planned';
+}
+
+export interface ReleaseAssetRecord {
+  name: string;
+  sizeBytes: number;
+  sha256: string | null;
+  downloadUrl: string;
+  contentType: string;
+}
+
+export interface ReleaseRecord {
+  tagName: string;
+  name: string;
+  publishedAt: string | null;
+  prerelease: boolean;
+  draft: boolean;
+  htmlUrl: string;
+  assets: ReleaseAssetRecord[];
+}
+
+export interface RepoReleasesIndex {
+  repo: string;
+  fullName: string;
+  releaseCount: number;
+  latestTag: string | null;
+  latestPublishedAt: string | null;
+  releasesMdUrl: string;
+  releases: ReleaseRecord[];
+}
+
+export interface OrgReleasesManifest {
+  schemaVersion: 1;
+  org: string;
+  updatedAt: string;
+  mirrors: MirrorEntry[];
+  repoCount: number;
+  totalReleases: number;
+  totalAssets: number;
+  repos: RepoReleasesIndex[];
+}
+
+export const DEFAULT_MIRRORS: MirrorEntry[] = [
+  {
+    id: 'github',
+    label: 'GitHub Releases (Primary)',
+    baseUrl: 'https://github.com',
+    status: 'primary',
+  },
+  {
+    id: 'gh-pages-registry',
+    label: 'Awesome-OS Pages Index',
+    baseUrl: 'https://awesome-os.github.io',
+    status: 'mirror',
+  },
+  {
+    id: 'oci-cas-mirror',
+    label: 'Future OCI/CAS Mirror',
+    baseUrl: 'TBD',
+    status: 'planned',
+  },
+];
+
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+function normalizeDigest(raw: unknown): string | null {
+  if (typeof raw !== 'string' || raw.length === 0) return null;
+  return raw.startsWith('sha256:') ? raw.slice(7) : raw;
+}
+
+function formatDate(iso: string | null): string {
+  if (!iso) return '—';
+  return iso.slice(0, 10);
+}
+
+/**
+ * Fetches JSON from the GitHub REST API using GITHUB_TOKEN/GH_TOKEN if set,
+ * falling back to `gh api` when running locally.
+ */
+async function ghApiJson<T>(endpoint: string): Promise<T> {
+  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+  if (token) {
+    const res = await fetch(`https://api.github.com${endpoint}`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'User-Agent': 'awesome-os-sync-releases/1.0',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`GitHub API ${res.status} for ${endpoint}: ${await res.text()}`);
+    }
+    return (await res.json()) as T;
+  }
+  const out = execFileSync('gh', ['api', endpoint], {
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  return JSON.parse(out) as T;
+}
+
+interface RawReleaseAsset {
+  name: string;
+  size: number;
+  digest?: string | null;
+  browser_download_url: string;
+  content_type?: string;
+}
+
+interface RawRelease {
+  tag_name: string;
+  name?: string | null;
+  published_at?: string | null;
+  created_at?: string | null;
+  prerelease?: boolean;
+  draft?: boolean;
+  html_url: string;
+  assets?: RawReleaseAsset[];
+}
+
+export async function fetchRepoReleases(fullName: string): Promise<ReleaseRecord[]> {
+  const raw = await ghApiJson<RawRelease[]>(`/repos/${fullName}/releases?per_page=100`);
+  return raw
+    .filter((r) => !r.draft)
+    .map((r) => ({
+      tagName: r.tag_name,
+      name: r.name && r.name.trim().length > 0 ? r.name.trim() : r.tag_name,
+      publishedAt: r.published_at ?? r.created_at ?? null,
+      prerelease: Boolean(r.prerelease),
+      draft: Boolean(r.draft),
+      htmlUrl: r.html_url,
+      assets: (r.assets ?? [])
+        .map((a) => ({
+          name: a.name,
+          sizeBytes: a.size,
+          sha256: normalizeDigest(a.digest),
+          downloadUrl: a.browser_download_url,
+          contentType: a.content_type ?? 'application/octet-stream',
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+}
+
+export async function fetchOrgReposWithReleases(org: string): Promise<string[]> {
+  const candidates: string[] = [];
+  for (let page = 1; page <= 20; page++) {
+    const raw = await ghApiJson<Array<{ full_name: string; archived: boolean }>>(
+      `/orgs/${org}/repos?per_page=100&page=${page}&type=public&sort=full_name`,
+    );
+    for (const r of raw) {
+      if (!r.archived) candidates.push(r.full_name);
+    }
+    if (raw.length < 100) break;
+  }
+  return candidates.sort();
+}
+
+export async function buildOrgManifest(
+  org: string,
+  mirrors: MirrorEntry[] = DEFAULT_MIRRORS,
+): Promise<OrgReleasesManifest> {
+  const fullNames = await fetchOrgReposWithReleases(org);
+  const repos: RepoReleasesIndex[] = [];
+  let totalReleases = 0;
+  let totalAssets = 0;
+
+  for (const fullName of fullNames) {
+    const releases = await fetchRepoReleases(fullName);
+    if (releases.length === 0) continue;
+    const repo = fullName.split('/')[1] ?? fullName;
+    totalReleases += releases.length;
+    totalAssets += releases.reduce((sum, r) => sum + r.assets.length, 0);
+    repos.push({
+      repo,
+      fullName,
+      releaseCount: releases.length,
+      latestTag: releases[0]?.tagName ?? null,
+      latestPublishedAt: releases[0]?.publishedAt ?? null,
+      releasesMdUrl: `https://github.com/${fullName}/blob/main/RELEASES.md`,
+      releases,
+    });
+  }
+
+  repos.sort((a, b) => a.repo.localeCompare(b.repo));
+
+  return {
+    schemaVersion: 1,
+    org,
+    updatedAt: new Date().toISOString(),
+    mirrors,
+    repoCount: repos.length,
+    totalReleases,
+    totalAssets,
+    repos,
+  };
+}
+
+function renderMirrorsSection(mirrors: MirrorEntry[]): string[] {
+  return [
+    '## Mirrors',
+    '',
+    '| ID | Label | Base URL | Status |',
+    '| :--- | :--- | :--- | :--- |',
+    ...mirrors.map((m) => `| \`${m.id}\` | ${m.label} | ${m.baseUrl} | \`${m.status}\` |`),
+    '',
+  ];
+}
+
+export function renderRepoReleasesMarkdown(
+  fullName: string,
+  releases: ReleaseRecord[],
+  mirrors: MirrorEntry[] = DEFAULT_MIRRORS,
+): string {
+  const lines: string[] = [
+    `# Releases — \`${fullName}\``,
+    '',
+    '<!-- AUTO-GENERATED by awesome-os/infra scripts/sync-releases.mts — do not edit manually -->',
+    '',
+    `Self-contained release ledger for [\`${fullName}\`](https://github.com/${fullName}). Auto-updated on every published release via the unified \`awesome-os/maintenance-workflows/.github/workflows/reusable-sync-releases.yml\` workflow.`,
+    '',
+    ...renderMirrorsSection(mirrors),
+    '## Release Summary',
+    '',
+  ];
+
+  if (releases.length === 0) {
+    lines.push('_No published GitHub Releases yet._', '');
+    return `${lines.join('\n')}\n`;
+  }
+
+  lines.push(
+    '| Tag | Date | Channel | Assets | Release |',
+    '| :--- | :--- | :--- | ---: | :--- |',
+  );
+  for (const r of releases) {
+    const channel = r.prerelease ? 'prerelease' : 'stable';
+    lines.push(
+      `| [\`${r.tagName}\`](${r.htmlUrl}) | ${formatDate(r.publishedAt)} | \`${channel}\` | ${r.assets.length} | [View](${r.htmlUrl}) |`,
+    );
+  }
+  lines.push('', '## Assets & Digests', '');
+
+  for (const r of releases) {
+    lines.push(`### [\`${r.tagName}\`](${r.htmlUrl}) (${formatDate(r.publishedAt)})`, '');
+    if (r.assets.length === 0) {
+      lines.push('_No binary assets attached (source archive only)._', '');
+      continue;
+    }
+    lines.push(
+      '| Asset | Size | SHA-256 | Download |',
+      '| :--- | ---: | :--- | :--- |',
+    );
+    for (const a of r.assets) {
+      const digest = a.sha256 ? `\`${a.sha256.slice(0, 16)}…\`` : '`—`';
+      lines.push(
+        `| \`${a.name}\` | ${formatBytes(a.sizeBytes)} | ${digest} | [GitHub](${a.downloadUrl}) |`,
+      );
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n');
+}
+
+export function renderOrgReleasesMarkdown(manifest: OrgReleasesManifest): string {
+  const lines: string[] = [
+    `# Releases Index — \`${manifest.org}\``,
+    '',
+    '<!-- AUTO-GENERATED by awesome-os/infra scripts/sync-releases.mts — do not edit manually -->',
+    '',
+    `Central, self-contained index of all **${manifest.totalReleases}** published releases (**${manifest.totalAssets}** binary assets) across **${manifest.repoCount}** repositories in \`${manifest.org}\`.`,
+    '',
+    'Machine-readable mirror manifest: [`manifests/releases.json`](./manifests/releases.json)',
+    '',
+    ...renderMirrorsSection(manifest.mirrors),
+    '## Repositories With Releases',
+    '',
+    '| Repository | Releases | Latest Tag | Latest Date | Assets | Self-Contained Ledger |',
+    '| :--- | ---: | :--- | :--- | ---: | :--- |',
+  ];
+
+  for (const r of manifest.repos) {
+    const assetTotal = r.releases.reduce((sum, rel) => sum + rel.assets.length, 0);
+    const latestUrl = r.releases[0]?.htmlUrl ?? `https://github.com/${r.fullName}/releases`;
+    const latestTagCell = r.latestTag ? `[\`${r.latestTag}\`](${latestUrl})` : '—';
+    lines.push(
+      `| [\`${r.repo}\`](https://github.com/${r.fullName}) | ${r.releaseCount} | ${latestTagCell} | ${formatDate(r.latestPublishedAt)} | ${assetTotal} | [\`RELEASES.md\`](${r.releasesMdUrl}) |`,
+    );
+  }
+
+  lines.push('');
+  return lines.join('\n');
+}
+
+export function validateReleasesMarkdown(raw: string): string[] {
+  const errors: string[] = [];
+  if (!raw.startsWith('# Releases')) {
+    errors.push('Missing "# Releases" header');
+  }
+  if (!raw.includes('AUTO-GENERATED by awesome-os/infra scripts/sync-releases.mts')) {
+    errors.push('Missing AUTO-GENERATED provenance marker');
+  }
+  if (!raw.includes('## Mirrors')) {
+    errors.push('Missing "## Mirrors" section');
+  }
+  return errors;
+}
+
+function parseArgs(argv: string[]) {
+  const opts = {
+    check: undefined as string | undefined,
+    org: undefined as string | undefined,
+    outDir: undefined as string | undefined,
+    repo: undefined as string | undefined,
+    write: undefined as string | undefined,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--check' && argv[i + 1]) opts.check = argv[++i];
+    else if (a === '--org' && argv[i + 1]) opts.org = argv[++i];
+    else if (a === '--out-dir' && argv[i + 1]) opts.outDir = argv[++i];
+    else if (a === '--repo' && argv[i + 1]) opts.repo = argv[++i];
+    else if (a === '--write' && argv[i + 1]) opts.write = argv[++i];
+  }
+  return opts;
+}
+
+async function main(): Promise<void> {
+  const opts = parseArgs(process.argv.slice(2));
+
+  if (opts.check) {
+    const target = resolve(opts.check);
+    if (!existsSync(target)) {
+      console.error(`File not found: ${target}`);
+      process.exitCode = 1;
+      return;
+    }
+    const errors = validateReleasesMarkdown(readFileSync(target, 'utf8'));
+    if (errors.length > 0) {
+      for (const e of errors) console.error(`ERROR: ${e}`);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`OK: ${target} is valid`);
+    return;
+  }
+
+  if (opts.repo) {
+    const releases = await fetchRepoReleases(opts.repo);
+    const md = renderRepoReleasesMarkdown(opts.repo, releases);
+    if (opts.write) {
+      const out = resolve(opts.write);
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, md, 'utf8');
+      console.log(`Wrote ${out} (${releases.length} releases)`);
+    } else {
+      process.stdout.write(md);
+    }
+    return;
+  }
+
+  if (opts.org) {
+    const outDir = resolve(opts.outDir ?? '.');
+    const manifest = await buildOrgManifest(opts.org);
+    const mdPath = join(outDir, 'RELEASES.md');
+    const jsonPath = join(outDir, 'manifests', 'releases.json');
+    mkdirSync(dirname(jsonPath), { recursive: true });
+    writeFileSync(mdPath, renderOrgReleasesMarkdown(manifest), 'utf8');
+    writeFileSync(jsonPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    console.log(
+      `Wrote ${mdPath} and ${jsonPath} (${manifest.repoCount} repos, ${manifest.totalReleases} releases, ${manifest.totalAssets} assets)`,
+    );
+    return;
+  }
+
+  console.error('Usage: --repo <org/name> [--write RELEASES.md] | --org <org> [--out-dir .] | --check <RELEASES.md>');
+  process.exitCode = 1;
+}
+
+const isMain =
+  Boolean(process.argv[1]) &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+if (isMain) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

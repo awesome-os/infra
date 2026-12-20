@@ -4,9 +4,11 @@
   "type": "module",
   "description": "Awesome-OS Org Control Plane: Chromium-style DEPS.json, SemVer-Triplet Auto-Roller, Dependency DAG, Audit CLI & Visual Org Dashboard",
   "scripts": {
-    "test": "node --test tests/infra.test.mts tests/dll-tracker.test.mts",
+    "test": "node --test tests/infra.test.mts tests/dll-tracker.test.mts tests/sync-releases.test.mts",
     "dll:check": "node scripts/track-dlls.mts --check",
     "dll:diff": "node scripts/track-dlls.mts --diff",
+    "releases:sync": "node scripts/sync-releases.mts --org awesome-os --out-dir .",
+    "releases:check": "node scripts/sync-releases.mts --check RELEASES.md",
     "graph": "node tools/osmium-sync.mts graph",
     "audit": "node tools/osmium-sync.mts audit",
     "roll": "node tools/osmium-sync.mts roll",
