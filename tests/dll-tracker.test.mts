@@ -205,9 +205,11 @@ test('parsePrebuiltManifest extracts SemVer-Triplet and per-platform SHA-256 dig
   assert.equal(parsed.sourceKey, 'cap-skia@0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0');
   assert.equal(parsed.summary.commit, '9b71deb');
   assert.equal(parsed.summary.triplet, '0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0');
-  assert.equal(parsed.entries.length, 3);
+  // Identical host metadata hashes collapse to a single truthful `noarch` entry
+  assert.equal(parsed.entries.length, 2);
   assert.equal(parsed.entries.find((e) => e.platform === 'elf-x64')?.sha256, 'a'.repeat(64));
-  assert.equal(parsed.entries.find((e) => e.platform === 'win32-x64')?.abi, '0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0');
+  assert.equal(parsed.entries.find((e) => e.platform === 'noarch')?.name, 'cap-skia.oci-meta');
+  assert.equal(parsed.entries.find((e) => e.platform === 'noarch')?.abi, '0.0.0-t4beeec2f.fc0c2bc9.ec5913db.0');
 });
 
 test('committed manifests/dll-versions.json is valid and deterministically sorted', () => {

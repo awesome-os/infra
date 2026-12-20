@@ -352,19 +352,53 @@ export function parsePrebuiltManifest(
     : undefined;
   const entries: DllLedgerEntry[] = [];
 
+  const hostEntries: Array<{ plat: string; hash: string }> = [];
   for (const [k, plat] of Object.entries(PREBUILT_PLATFORM_MAP)) {
     const hash = kv[k];
     if (!hash || !SHA256_RE.test(hash.toLowerCase())) continue;
+    const normalized = hash.toLowerCase();
+    if (k === 'elf_x86_64') {
+      entries.push(
+        canonicalizeEntry({
+          abi: TRIPLET_RE.test(version) ? version : kv.abi,
+          name: `${repoName}.oci-layer`,
+          platform: plat,
+          sha256: normalized,
+          sizeBytes: 0,
+          source: sourceKey,
+        }),
+      );
+    } else {
+      hostEntries.push({ plat, hash: normalized });
+    }
+  }
+
+  // Collapse identical cross-platform metadata digests into one truthful `noarch` entry
+  const uniqueHostHashes = new Set(hostEntries.map((h) => h.hash));
+  if (hostEntries.length > 1 && uniqueHostHashes.size === 1) {
     entries.push(
       canonicalizeEntry({
         abi: TRIPLET_RE.test(version) ? version : kv.abi,
-        name: `${repoName}.oci-layer`,
-        platform: plat,
-        sha256: hash.toLowerCase(),
+        name: `${repoName}.oci-meta`,
+        platform: 'noarch',
+        sha256: hostEntries[0].hash,
         sizeBytes: 0,
         source: sourceKey,
       }),
     );
+  } else {
+    for (const h of hostEntries) {
+      entries.push(
+        canonicalizeEntry({
+          abi: TRIPLET_RE.test(version) ? version : kv.abi,
+          name: `${repoName}.oci-layer`,
+          platform: h.plat,
+          sha256: h.hash,
+          sizeBytes: 0,
+          source: sourceKey,
+        }),
+      );
+    }
   }
 
   const summary: DllSourceSummary = {
@@ -585,7 +619,11 @@ async function main(): Promise<void> {
         ledger = {
           ...ledger,
           entries: ledger.entries.filter(
-            (e) => !(e.name === `${name}.oci-layer` && e.source.startsWith(`${name}@`)),
+            (e) =>
+              !(
+                (e.name === `${name}.oci-layer` || e.name === `${name}.oci-meta`) &&
+                e.source.startsWith(`${name}@`)
+              ),
           ),
           sources: Object.fromEntries(
             Object.entries(ledger.sources).filter(
