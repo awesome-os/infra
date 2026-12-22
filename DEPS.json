@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-20T17:15:34.743Z",
+  "updatedAt": "2026-12-22T22:56:00.017Z",
   "repos": [
     {
       "name": ".github",
@@ -45,8 +45,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "38cbe05",
-      "version": "0.0.0-t62762ed1.857b4dc2.1181ff37.0"
+      "commit": "b28e322",
+      "version": "0.0.0-t62762ed1.857b4dc2.99e7e544.0"
     },
     {
       "name": "kernel-linux",
@@ -196,7 +196,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "873ba81",
+      "commit": "94eace2",
       "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0"
     },
     {
@@ -208,8 +208,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "6189094",
-      "version": "0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0"
+      "commit": "0156d44",
+      "version": "0.0.0-t7e364b40.c9a425c5.84b6dba8.0"
     },
     {
       "name": "cap-chromium-content",
@@ -222,7 +222,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "dd6edeb",
+      "commit": "3b96cdf",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0"
     },
     {
