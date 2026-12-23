@@ -395,6 +395,7 @@ export function renderOrgDashboardHtml(
 </style>
 </head>
 <body>
+<awesome-os-nav active="engineering" src="https://awesome-os.github.io/nav.json"></awesome-os-nav>
 <div class="wrap">
   <div class="hdr">
     <div>
@@ -652,6 +653,7 @@ export function renderOrgDashboardHtml(
   };
 })();
 </script>
+<script src="https://awesome-os.github.io/nav.js" defer></script>
 </body>
 </html>`;
 }
