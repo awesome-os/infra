@@ -24,6 +24,13 @@ npm run dashboard
 npm test
 ```
 
+## Design Foundations: Minimalism (MDL) & Verifiable Swarms (SMAT)
+
+Awesome-OS org control plane is grounded in two complementary principles: **Kolmogorov / Minimum Description Length (MDL)** (Shaw et al., Google DeepMind) and **Self-Recruiting Agent Collectives** (SMAT, Microsoft Research, SMT-COMP 2026).
+
+- **Minimal state & drift encoding (MDL)** — `DEPS.json`, `manifests/dll-versions.json`, and **SemVer-Triplets** (`0.0.0-t<abi8>.<sig8>.<impl8>.0`) compress the ABI, signature, and implementation state of 85+ repositories into compact, deterministic digests with zero redundant metadata.
+- **Decentralized, byte-for-byte verification (SMAT)** — `scripts/sync-releases.mts` and the topological DAG (`org-graph.json`) allow self-recruiting agents to independently resolve, sync, and verify binary releases and DLL versions byte-for-byte across the entire fleet with zero central bottleneck.
+
 ## License
 
 Copyright 2027 AwesomeOs contributors — Licensed under the **Apache License 2.0** (`LICENSE`).
