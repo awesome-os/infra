@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-20T17:15:34.743Z",
+  "updatedAt": "2026-12-23T08:26:50.999Z",
   "repos": [
     {
       "name": ".github",
@@ -25,7 +25,7 @@
       "dependsOn": [
         ".github"
       ],
-      "commit": "d9bdb0f",
+      "commit": "e3a1b84",
       "version": "0.0.0-ta352da03.3d8aaa11.1ba41619.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -41,7 +41,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "68f5556",
+      "commit": "b17cbbd",
       "version": "0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
       "zone": "boot",
       "plane": null,
@@ -57,8 +57,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "38cbe05",
-      "version": "0.0.0-t62762ed1.857b4dc2.1181ff37.0",
+      "commit": "717bd2b",
+      "version": "0.0.0-t62762ed1.857b4dc2.99e7e544.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
@@ -74,7 +74,7 @@
         "buildchain",
         "kernel-patches"
       ],
-      "commit": "46ffae3",
+      "commit": "2b72f7b",
       "version": "0.0.0-t20c89123.c67b9e4d.141ea64a.0",
       "zone": "runtime",
       "plane": "core",
@@ -90,7 +90,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "4961bb8",
+      "commit": "5ca2d41",
       "version": "0.0.0-tcff1da81.2f2579f5.13d40b80.0",
       "zone": "runtime",
       "plane": "bus",
@@ -107,7 +107,7 @@
         "buildchain",
         "kernel-patches"
       ],
-      "commit": "c81000f",
+      "commit": "8db17cd",
       "version": "0.0.0-t26618e10.5117e38b.94c15edb.0",
       "zone": "runtime",
       "plane": "core",
@@ -123,7 +123,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "bf27e5e",
+      "commit": "f9732bb",
       "version": "0.0.0-te0f94d9d.bfcbf624.2fce4589.0",
       "zone": "runtime",
       "plane": "policy",
@@ -141,7 +141,7 @@
         "ttfx-bootloader",
         "kernel-linux"
       ],
-      "commit": "ab1710b",
+      "commit": "65da6ee",
       "version": "0.0.0-t0088257f.310b2987.d2f1289b.0",
       "zone": "runtime",
       "plane": "policy",
@@ -159,7 +159,7 @@
         "ttfx-bootloader",
         "kernel-linux"
       ],
-      "commit": "ce286c6",
+      "commit": "c3fcbdf",
       "version": "0.0.0-t0706ebf2.34a8d8fd.a3cdc931.0",
       "zone": "runtime",
       "plane": "policy",
@@ -175,7 +175,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "99d16f7",
+      "commit": "02f29a3",
       "version": "0.0.0-ta7b36672.c81f28ff.b5cc5c46.0",
       "zone": "runtime",
       "plane": "core",
@@ -192,7 +192,7 @@
         "buildchain",
         "capability-registry"
       ],
-      "commit": "1897b04",
+      "commit": "0ac723d",
       "version": "0.0.0-t95b29554.7c3aad85.81462a7a.0",
       "zone": "runtime",
       "plane": "policy",
@@ -208,7 +208,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "8240e55",
+      "commit": "e08d31f",
       "version": "0.0.0-t96c57573.ab099717.08f9fe88.0",
       "zone": "runtime",
       "plane": "core",
@@ -224,7 +224,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "80ef0b5",
+      "commit": "fd8dc55",
       "version": "0.0.0-t5506441d.a7c98b67.7cf22ace.0",
       "zone": "runtime",
       "plane": "core",
@@ -240,7 +240,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "29e9fa9",
+      "commit": "73a4b3c",
       "version": "0.0.0-t0515e7aa.221f1fbf.ff98ddc1.0",
       "zone": "runtime",
       "plane": "core",
@@ -256,7 +256,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "873ba81",
+      "commit": "10f9cd0",
       "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -272,8 +272,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "6189094",
-      "version": "0.0.0-tc87a3dd4.c9a425c5.84b6dba8.0",
+      "commit": "86f638d",
+      "version": "0.0.0-t7e364b40.c9a425c5.84b6dba8.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -290,7 +290,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "dd6edeb",
+      "commit": "dc976ef",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -306,7 +306,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "a3b464a",
+      "commit": "99914e6",
       "version": "0.0.0-t60b6a375.abe9f12a.541cf484.0",
       "zone": "runtime",
       "plane": "policy",
@@ -323,7 +323,7 @@
         "buildchain",
         "capability-redirector"
       ],
-      "commit": "7f1a46b",
+      "commit": "22843c8",
       "version": "0.0.0-t0ec0c7a2.d252e317.d14128b5.0",
       "zone": "runtime",
       "plane": "policy",
@@ -342,7 +342,7 @@
         "cap-scheduler",
         "cap-updater"
       ],
-      "commit": "ed343c0",
+      "commit": "4cc7190",
       "version": "0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0",
       "zone": "product",
       "plane": null,
@@ -361,7 +361,7 @@
         "cap-hw-detect",
         "cap-scheduler"
       ],
-      "commit": "270fc6f",
+      "commit": "81b9518",
       "version": "0.0.0-te2bf44f2.5b09ab82.1809669e.0",
       "zone": "product",
       "plane": null,
@@ -390,7 +390,7 @@
         "edition-server",
         "edition-handheld"
       ],
-      "commit": "2634140",
+      "commit": "5f583dc",
       "version": "0.0.0-t015a690a.c97e3a2d.d8bbe14c.0",
       "zone": "product",
       "plane": null,
@@ -407,7 +407,7 @@
         "buildchain",
         "cap-notebook"
       ],
-      "commit": "d499317",
+      "commit": "07f2274",
       "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0",
       "zone": "runtime",
       "plane": "core",
@@ -423,7 +423,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "3131945",
+      "commit": "1a9854b",
       "version": "0.0.0-t4ebb4d5f.079d6fda.ce8705da.0",
       "zone": "runtime",
       "plane": "core",
@@ -440,7 +440,7 @@
         "buildchain",
         "cap-noqtis"
       ],
-      "commit": "da0142d",
+      "commit": "864144b",
       "version": "0.0.0-ta9454a9c.dd301cc4.059fd9e1.0",
       "zone": "runtime",
       "plane": "core",
@@ -456,7 +456,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "1c4220f",
+      "commit": "b0bb56b",
       "version": "0.0.0-t4b3d8075.1d88f6a7.e4f59ecf.0",
       "zone": "runtime",
       "plane": "core",
@@ -472,7 +472,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "fbfc439",
+      "commit": "02877a1",
       "version": "0.0.0-tde2fd965.8ec1d5f0.5f8bd495.0",
       "zone": "runtime",
       "plane": "core",
@@ -489,7 +489,7 @@
         "buildchain",
         "cap-noqtis"
       ],
-      "commit": "b997df2",
+      "commit": "e269810",
       "version": "0.0.0-t913b469f.fd30bfc2.31c18694.0",
       "zone": "runtime",
       "plane": "core",
@@ -514,7 +514,7 @@
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "29aae05",
+      "commit": "18a2e54",
       "version": "0.0.0-t85cc9193.4e678c01.f9a723b1.0",
       "zone": "product",
       "plane": null,
@@ -530,7 +530,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "bd446b0",
+      "commit": "3dcf436",
       "version": "0.0.0-tb7f70b98.88375604.c96c9824.0",
       "zone": "runtime",
       "plane": "core",
@@ -546,7 +546,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "33cff5a",
+      "commit": "fdeb7a4",
       "version": "0.0.0-tabc37910.fe3f58dc.af29b046.0",
       "zone": "runtime",
       "plane": "core",
@@ -564,7 +564,7 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "4416448",
+      "commit": "081155b",
       "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
       "zone": "runtime",
       "plane": "core",
@@ -588,7 +588,7 @@
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "85535e5",
+      "commit": "9d49fdd",
       "version": "0.0.0-td8692087.88b4612e.0e25daf7.0",
       "zone": "product",
       "plane": null,
@@ -608,7 +608,7 @@
         "cap-dawn",
         "cap-wm"
       ],
-      "commit": "26b3ffd",
+      "commit": "c2b8702",
       "version": "0.0.0-t776be93c.27ad4658.19f67fea.0",
       "zone": "runtime",
       "plane": "core",
@@ -624,7 +624,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "ab60703",
+      "commit": "241f961",
       "version": "0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0",
       "zone": "runtime",
       "plane": "core",
@@ -641,7 +641,7 @@
         "buildchain",
         "cap-chromium-content"
       ],
-      "commit": "aece276",
+      "commit": "97263ff",
       "version": "0.0.0-t5f698651.a6393564.8aa131ce.0",
       "zone": "runtime",
       "plane": "core",
