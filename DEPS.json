@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-23T08:26:50.999Z",
+  "updatedAt": "2026-12-23T22:48:08.340Z",
   "repos": [
     {
       "name": ".github",
@@ -25,7 +25,7 @@
       "dependsOn": [
         ".github"
       ],
-      "commit": "e3a1b84",
+      "commit": "369d721",
       "version": "0.0.0-ta352da03.3d8aaa11.1ba41619.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -41,8 +41,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "b17cbbd",
-      "version": "0.0.0-t867ba3d5.672d7d3d.94347ca9.0",
+      "commit": "be53f9d",
+      "version": "0.0.0-t867ba3d5.672d7d3d.3b87e223.0",
       "zone": "boot",
       "plane": null,
       "specialize": false,
@@ -192,7 +192,7 @@
         "buildchain",
         "capability-registry"
       ],
-      "commit": "0ac723d",
+      "commit": "2c8e62e",
       "version": "0.0.0-t95b29554.7c3aad85.81462a7a.0",
       "zone": "runtime",
       "plane": "policy",
@@ -208,7 +208,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "e08d31f",
+      "commit": "b6973be",
       "version": "0.0.0-t96c57573.ab099717.08f9fe88.0",
       "zone": "runtime",
       "plane": "core",
@@ -224,7 +224,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "fd8dc55",
+      "commit": "82e8c1a",
       "version": "0.0.0-t5506441d.a7c98b67.7cf22ace.0",
       "zone": "runtime",
       "plane": "core",
@@ -240,7 +240,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "73a4b3c",
+      "commit": "bcce28a",
       "version": "0.0.0-t0515e7aa.221f1fbf.ff98ddc1.0",
       "zone": "runtime",
       "plane": "core",
@@ -256,7 +256,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "10f9cd0",
+      "commit": "309d4e0",
       "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -272,8 +272,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "86f638d",
-      "version": "0.0.0-t7e364b40.c9a425c5.84b6dba8.0",
+      "commit": "8484464",
+      "version": "0.0.0-te776803f.c9a425c5.84b6dba8.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -290,7 +290,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "dc976ef",
+      "commit": "a9ddbda",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -323,7 +323,7 @@
         "buildchain",
         "capability-redirector"
       ],
-      "commit": "22843c8",
+      "commit": "d08720b",
       "version": "0.0.0-t0ec0c7a2.d252e317.d14128b5.0",
       "zone": "runtime",
       "plane": "policy",
@@ -407,7 +407,7 @@
         "buildchain",
         "cap-notebook"
       ],
-      "commit": "07f2274",
+      "commit": "2dc4294",
       "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0",
       "zone": "runtime",
       "plane": "core",
@@ -564,7 +564,7 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "081155b",
+      "commit": "95bc4d8",
       "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
       "zone": "runtime",
       "plane": "core",
@@ -608,7 +608,7 @@
         "cap-dawn",
         "cap-wm"
       ],
-      "commit": "c2b8702",
+      "commit": "5f56aad",
       "version": "0.0.0-t776be93c.27ad4658.19f67fea.0",
       "zone": "runtime",
       "plane": "core",
@@ -624,7 +624,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "241f961",
+      "commit": "7285376",
       "version": "0.0.0-te0ee0c6e.c3ba6973.e8c7d89e.0",
       "zone": "runtime",
       "plane": "core",
