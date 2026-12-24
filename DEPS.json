@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-24T05:37:26.375Z",
+  "updatedAt": "2026-12-24T13:39:54.114Z",
   "repos": [
     {
       "name": ".github",
@@ -256,7 +256,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "309d4e0",
+      "commit": "64696ff",
       "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -272,8 +272,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "8484464",
-      "version": "0.0.0-te776803f.c9a425c5.84b6dba8.0",
+      "commit": "8a03eb0",
+      "version": "0.0.0-tc91abcd5.c9a425c5.84b6dba8.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -290,7 +290,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "a9ddbda",
+      "commit": "2da877a",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -564,7 +564,7 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "95bc4d8",
+      "commit": "3d4a43a",
       "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
       "zone": "runtime",
       "plane": "core",
