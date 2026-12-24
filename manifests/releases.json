@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-24T13:36:03.573Z",
+  "updatedAt": "2026-12-24T22:39:04.896Z",
   "mirrors": [
     {
       "id": "github",
@@ -22,9 +22,9 @@
       "status": "planned"
     }
   ],
-  "repoCount": 21,
-  "totalReleases": 57,
-  "totalAssets": 925,
+  "repoCount": 22,
+  "totalReleases": 58,
+  "totalAssets": 932,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -955,6 +955,77 @@
               "sizeBytes": 23271,
               "sha256": "8f73e3d6eaaec722c1904bb94eab84ec9cb3262a3b469b2df856ff5c64485a4c",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-tbd76ea02.c9a425c5.2a0148d0.0/win32_x86_64-bd76ea02.oci.json",
+              "contentType": "application/json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "cap-electron",
+      "fullName": "awesome-os/cap-electron",
+      "releaseCount": 1,
+      "latestTag": "v0.0.0-t5f698651.a6393564.8aa131ce.0",
+      "latestTriplet": "0.0.0-t5f698651.a6393564.8aa131ce.0",
+      "latestPublishedAt": "2026-12-24T15:38:22Z",
+      "releasesMdUrl": "https://github.com/awesome-os/cap-electron/blob/main/RELEASES.md",
+      "releases": [
+        {
+          "tagName": "v0.0.0-t5f698651.a6393564.8aa131ce.0",
+          "triplet": "0.0.0-t5f698651.a6393564.8aa131ce.0",
+          "name": "awesome-os/cap-electron v0.0.0-t5f698651.a6393564.8aa131ce.0",
+          "publishedAt": "2026-12-24T15:38:22Z",
+          "prerelease": false,
+          "draft": false,
+          "htmlUrl": "https://github.com/awesome-os/cap-electron/releases/tag/v0.0.0-t5f698651.a6393564.8aa131ce.0",
+          "assets": [
+            {
+              "name": "darwin_arm64-5f698651.oci.json",
+              "sizeBytes": 96565,
+              "sha256": "607ade59d784c035e7f367818ec0d6386e3c60a60489857f9ef983796583af1e",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/darwin_arm64-5f698651.oci.json",
+              "contentType": "application/json"
+            },
+            {
+              "name": "linux_aarch64-5f698651.oci.json",
+              "sizeBytes": 96565,
+              "sha256": "607ade59d784c035e7f367818ec0d6386e3c60a60489857f9ef983796583af1e",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/linux_aarch64-5f698651.oci.json",
+              "contentType": "application/json"
+            },
+            {
+              "name": "linux_x86_64-5f698651.oci.json",
+              "sizeBytes": 96565,
+              "sha256": "607ade59d784c035e7f367818ec0d6386e3c60a60489857f9ef983796583af1e",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/linux_x86_64-5f698651.oci.json",
+              "contentType": "application/json"
+            },
+            {
+              "name": "manifest",
+              "sizeBytes": 723,
+              "sha256": "6298a140fcb87f2ab6f65dda70b84cedff60d49b8af6c6ebfc044025fe91f694",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/manifest",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "oci-image-manifest.json",
+              "sizeBytes": 1764,
+              "sha256": "57393f3ef9633de74494b38c09bc1a104cb9c720176c78bfd3d425dcaf6f477d",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/oci-image-manifest.json",
+              "contentType": "application/json"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "sizeBytes": 389,
+              "sha256": "ff1dab3bfe860cb95083058d25fcc82de4bd811a26ff196f39f72f65a06e4d87",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/SHA256SUMS.txt",
+              "contentType": "text/plain; charset=utf-8"
+            },
+            {
+              "name": "win32_x86_64-5f698651.oci.json",
+              "sizeBytes": 96565,
+              "sha256": "607ade59d784c035e7f367818ec0d6386e3c60a60489857f9ef983796583af1e",
+              "downloadUrl": "https://github.com/awesome-os/cap-electron/releases/download/v0.0.0-t5f698651.a6393564.8aa131ce.0/win32_x86_64-5f698651.oci.json",
               "contentType": "application/json"
             }
           ]
