@@ -9,6 +9,10 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: roll-deps
+  cancel-in-progress: false
+
 jobs:
   roll-deps:
     runs-on: ubuntu-latest
@@ -111,6 +115,10 @@ jobs:
                 ].join("\n");
                 fs.writeFileSync("/tmp/roll-pr-body.md", body + "\n", "utf8");
               '
+
+              gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("auto-roll/drift-")) | .number' | while read -r pr_num; do
+                [ -n "$pr_num" ] && gh pr close "$pr_num" --comment "Superseded by $BRANCH."
+              done
 
               gh pr create \
                 --base main \
