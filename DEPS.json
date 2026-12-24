@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-24T05:37:26.375Z",
+  "updatedAt": "2026-12-24T19:54:01.246Z",
   "repos": [
     {
       "name": ".github",
@@ -646,6 +646,22 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "cap-nt",
+      "repo": "awesome-os/cap-nt",
+      "capabilityId": "io.github.awesome-os.cap-nt",
+      "layer": "runtime",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "5f28d13",
+      "version": "0.0.0-t39da0e87.840afaf9.2e02e0e6.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
     }
   ]
