@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T00:46:38.078Z",
+  "updatedAt": "2026-12-25T00:48:29.973Z",
   "repos": [
     {
       "name": ".github",
@@ -652,7 +652,7 @@
       "name": "cap-nt",
       "repo": "awesome-os/cap-nt",
       "capabilityId": "io.github.awesome-os.cap-nt",
-      "layer": "runtime",
+      "layer": "kernel",
       "dependsOn": [
         ".github",
         "buildchain"
@@ -668,7 +668,7 @@
       "name": "cap-vm-primitives",
       "repo": "awesome-os/cap-vm-primitives",
       "capabilityId": "io.github.awesome-os.cap-vm-primitives",
-      "layer": "runtime",
+      "layer": "capability",
       "dependsOn": [
         ".github",
         "buildchain"
@@ -700,7 +700,7 @@
       "name": "cap-stealify-rings",
       "repo": "awesome-os/cap-stealify-rings",
       "capabilityId": "io.github.awesome-os.cap-stealify-rings",
-      "layer": "runtime",
+      "layer": "capability",
       "dependsOn": [
         ".github",
         "buildchain"
