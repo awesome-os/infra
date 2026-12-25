@@ -20,12 +20,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - run: node scripts/build-pages.mts
+      - name: Build GitHub Pages
+        run: |
+          T0=$(node -e "console.log(Date.now())")
+          node scripts/build-pages.mts
+          T1=$(node -e "console.log(Date.now())")
+          echo "[timing] build-pages: $((T1 - T0))ms"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

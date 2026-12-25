@@ -13,9 +13,10 @@ jobs:
   check-404:
     name: Puppeteer Crawl awesome-os.github.io (Pages + Assets) & Raise Issue
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
 
@@ -26,7 +27,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.ORG_ISSUES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
+          T0=$(node -e "console.log(Date.now())")
           node tools/crawl-puppeteer-404.mts > watchdog-report.json
+          T1=$(node -e "console.log(Date.now())")
+          echo "[timing] crawl-puppeteer-404: $((T1 - T0))ms"
           cat watchdog-report.json
           BROKEN=$(node -e "const r=require('./watchdog-report.json'); console.log(r.broken.length);")
           TARGET_REPO="awesome-os/awesome-os.github.io"
