@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T00:54:46.530Z",
+  "updatedAt": "2026-12-25T10:44:52.918Z",
   "repos": [
     {
       "name": ".github",
@@ -1148,6 +1148,23 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "cap-uv-arena",
+      "repo": "awesome-os/cap-uv-arena",
+      "capabilityId": "io.github.awesome-os.cap-uv-arena",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-stealify-rings"
+      ],
+      "commit": "7f4f6db",
+      "version": "0.0.0-t83251743.3d690ff6.517cde99.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
     }
   ]

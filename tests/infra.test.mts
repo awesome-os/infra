@@ -18,13 +18,14 @@ import { formatDriftTable, parseRollArgs, runRoll } from '../tools/osmium-sync.m
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 68 awesome-os repos', () => {
+test('DEPS.json forms a valid acyclic DAG across all 69 awesome-os repos', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 68);
+  assert.equal(deps.repos.length, 69);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 68);
+  assert.equal(graph.order.length, 69);
+  assert.ok(graph.order.includes('cap-uv-arena'));
   assert.ok(graph.order.includes('agent-platform'));
   assert.ok(graph.order.includes('osmium-browser'));
   assert.ok(graph.order.includes('rolling-base'));
@@ -96,10 +97,10 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 68);
+    assert.equal(depsJson.repos.length, 69);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 68);
+    assert.equal(graphJson.order.length, 69);
   } finally {
     await srv.close();
   }
