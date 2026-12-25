@@ -2,9 +2,10 @@
 /**
  * @file scripts/build-pages.mts
  * @description Exports the static GitHub Pages bundle for
- * `https://awesome-os.github.io/infra/` (`index.html`, `DEPS.json`, `org-graph.json`).
+ * `https://awesome-os.github.io/infra/` (`index.html`, `DEPS.json`, `org-graph.json`,
+ * `identity.json`, `history.json`, `examples/org-health.stealify.md`).
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOrgGraph, loadDeps } from '../src/deps.mts';
@@ -25,5 +26,23 @@ writeFileSync(
   JSON.stringify({ org: deps.org, repoCount: deps.repos.length, buildOrder: graph.order, edges: graph.edges, dependents: graph.dependents, mermaid: graph.mermaid }, null, 2) + '\n',
   'utf8',
 );
+
+const staticManifests: Array<[string, string]> = [
+  ['manifests/identity-registry.json', 'identity.json'],
+  ['manifests/org-history-graph.json', 'history.json'],
+];
+for (const [srcRel, destRel] of staticManifests) {
+  const srcPath = join(root, srcRel);
+  if (existsSync(srcPath)) {
+    writeFileSync(join(outDir, destRel), readFileSync(srcPath, 'utf8'), 'utf8');
+  }
+}
+
+const notebookSrc = join(root, 'examples', 'org-health.stealify.md');
+if (existsSync(notebookSrc)) {
+  const examplesOut = join(outDir, 'examples');
+  mkdirSync(examplesOut, { recursive: true });
+  writeFileSync(join(examplesOut, 'org-health.stealify.md'), readFileSync(notebookSrc, 'utf8'), 'utf8');
+}
 
 console.log(JSON.stringify({ ok: true, outDir, repos: deps.repos.length }));

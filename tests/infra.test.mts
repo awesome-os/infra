@@ -105,6 +105,30 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
     assert.equal(graphJson.order.length, 80);
+
+    const identityJson = (await (await fetch(`${url}/api/identity`)).json()) as {
+      totals: { repos: number; averageScore: number; byGrade: Record<string, number>; byOrg: Record<string, number> };
+      entries: Array<{ urn: string; grade: string }>;
+    };
+    assert.equal(identityJson.totals.repos, 80);
+    assert.equal(identityJson.entries.length, 80);
+
+    const historyJson = (await (await fetch(`${url}/api/history`)).json()) as {
+      totals: { awesomeOs: { total: number; active: number; archived: number }; stealify: { sampled: number; active2026: number; legacyPre2026: number } };
+    };
+    assert.equal(historyJson.totals.awesomeOs.total, 223);
+    assert.equal(historyJson.totals.stealify.sampled, 200);
+
+    const nbRes = await fetch(`${url}/examples/org-health.stealify.md`);
+    assert.equal(nbRes.status, 200);
+
+    assert.ok(html.includes('Unified Identity &amp; Quality Registry'));
+    assert.ok(html.includes('Org History &amp; Sovereign Notebooks'));
+    assert.ok(html.includes('/api/identity'));
+    assert.ok(html.includes('/api/history'));
+    assert.ok(html.includes('grade-badge'));
+    assert.ok(html.includes('urn:b8g:cap:awesome-os/'));
+    assert.ok(html.includes('./examples/org-health.stealify.md'));
   } finally {
     await srv.close();
   }

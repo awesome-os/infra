@@ -13,6 +13,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOrgGraph, loadDeps, type DepRepoEntry, type DepsManifest, type OrgGraph, type OrgLayer } from '../../src/deps.mts';
 
+interface IdentityEntrySummary {
+  name: string;
+  repo: string;
+  urn: string;
+  grade: string;
+  qualityScore: number;
+}
+
 interface LedgerSummary {
   releases: {
     present: boolean;
@@ -31,6 +39,20 @@ interface LedgerSummary {
   mirrors: {
     present: boolean;
     items: Array<{ id: string; label: string; baseUrl: string; status: string }>;
+  };
+  identity: {
+    present: boolean;
+    repoCount: number;
+    averageScore: number;
+    byGrade: Record<string, number>;
+    byOrg: Record<string, number>;
+    byName: Record<string, IdentityEntrySummary>;
+  };
+  history: {
+    present: boolean;
+    awesomeOs: { total: number; active: number; archived: number };
+    stealify: { sampled: number; active2026: number; legacyPre2026: number; archived: number };
+    dockerimages: { tracked: number; baseImages: number; stacks: number };
   };
 }
 
@@ -62,9 +84,47 @@ function loadLedgerSummary(rootDir: string): LedgerSummary {
     mirrors?: Array<{ id: string; label: string; baseUrl: string; status: string }>;
   }>(join(rootDir, 'manifests', 'mirrors.json'));
 
+  const identityRaw = readJsonFileSafe<{
+    totals?: {
+      repos?: number;
+      averageScore?: number;
+      byOrg?: Record<string, number>;
+      byGrade?: Record<string, number>;
+    };
+    entries?: Array<{
+      name?: string;
+      repo?: string;
+      urn?: string;
+      grade?: string;
+      qualityScore?: number;
+    }>;
+  }>(join(rootDir, 'manifests', 'identity-registry.json'));
+
+  const historyRaw = readJsonFileSafe<{
+    totals?: {
+      awesomeOs?: { total?: number; active?: number; archived?: number };
+      stealify?: { sampled?: number; active2026?: number; legacyPre2026?: number; archived?: number };
+      dockerimages?: { tracked?: number; baseImages?: number; stacks?: number };
+    };
+  }>(join(rootDir, 'manifests', 'org-history-graph.json'));
+
   const platforms = new Set<string>();
   for (const e of dllsRaw?.entries ?? []) {
     if (e.platform) platforms.add(e.platform);
+  }
+
+  const identityByName: Record<string, IdentityEntrySummary> = {};
+  for (const e of identityRaw?.entries ?? []) {
+    if (!e.name || !e.urn) continue;
+    const summary: IdentityEntrySummary = {
+      name: e.name,
+      repo: e.repo ?? e.name,
+      urn: e.urn,
+      grade: e.grade ?? '?',
+      qualityScore: e.qualityScore ?? 0,
+    };
+    identityByName[e.name] = summary;
+    if (e.repo) identityByName[e.repo] = summary;
   }
 
   return {
@@ -85,6 +145,33 @@ function loadLedgerSummary(rootDir: string): LedgerSummary {
     mirrors: {
       present: Boolean(mirrorsRaw?.mirrors?.length),
       items: mirrorsRaw?.mirrors ?? [],
+    },
+    identity: {
+      present: Boolean(identityRaw),
+      repoCount: identityRaw?.totals?.repos ?? identityRaw?.entries?.length ?? 0,
+      averageScore: identityRaw?.totals?.averageScore ?? 0,
+      byGrade: identityRaw?.totals?.byGrade ?? {},
+      byOrg: identityRaw?.totals?.byOrg ?? {},
+      byName: identityByName,
+    },
+    history: {
+      present: Boolean(historyRaw),
+      awesomeOs: {
+        total: historyRaw?.totals?.awesomeOs?.total ?? 0,
+        active: historyRaw?.totals?.awesomeOs?.active ?? 0,
+        archived: historyRaw?.totals?.awesomeOs?.archived ?? 0,
+      },
+      stealify: {
+        sampled: historyRaw?.totals?.stealify?.sampled ?? 0,
+        active2026: historyRaw?.totals?.stealify?.active2026 ?? 0,
+        legacyPre2026: historyRaw?.totals?.stealify?.legacyPre2026 ?? 0,
+        archived: historyRaw?.totals?.stealify?.archived ?? 0,
+      },
+      dockerimages: {
+        tracked: historyRaw?.totals?.dockerimages?.tracked ?? 0,
+        baseImages: historyRaw?.totals?.dockerimages?.baseImages ?? 0,
+        stacks: historyRaw?.totals?.dockerimages?.stacks ?? 0,
+      },
     },
   };
 }
@@ -305,12 +392,14 @@ export function renderOrgDashboardHtml(
       const orgPill = external
         ? `\n        <rect class="org-pill-bg" x="${n.w - pillW - 6}" y="6" width="${pillW}" height="15" rx="7" ry="7" />\n        <text x="${n.w - pillW / 2 - 6}" y="16.5" text-anchor="middle" class="org-pill-txt">${esc(orgPillLabel)}</text>`
         : '';
+      const idEntry = ledger.identity.byName[n.repo.name] ?? ledger.identity.byName[n.repo.repo];
+      const idTooltip = idEntry ? ` | grade ${idEntry.grade} (${idEntry.qualityScore}/100) | ${idEntry.urn}` : '';
       return `<g class="dag-node${external ? ' external-org' : ''}" data-repo="${esc(n.repo.name)}" data-layer="${esc(n.repo.layer)}" data-org="${esc(org)}" data-depth="${n.depth}" transform="translate(${n.x},${n.y})">
         <rect class="node-bg" width="${n.w}" height="${n.h}" rx="7" ry="7" />
         <rect class="node-accent" width="5" height="${n.h}" rx="2" fill="${color}" />${orgPill}
         <text x="13" y="18" class="node-title">${esc(label)}</text>
         <text x="13" y="34" class="node-sub">${esc(n.repo.layer)} · d${n.depth} · ${esc(n.repo.commit)}</text>
-        <title>${esc(n.repo.repo)} (${esc(n.repo.layer)}, depth ${n.depth}) — ${esc(n.repo.version)}${n.repo.notes ? ` | ${esc(n.repo.notes)}` : ''}</title>
+        <title>${esc(n.repo.repo)} (${esc(n.repo.layer)}, depth ${n.depth}) — ${esc(n.repo.version)}${esc(idTooltip)}${n.repo.notes ? ` | ${esc(n.repo.notes)}` : ''}</title>
       </g>`;
     })
     .join('\n      ');
@@ -320,13 +409,32 @@ export function renderOrgDashboardHtml(
       const downstream = graph.dependents[r.name] ?? [];
       const org = getRepoOrg(r, deps.org);
       const external = isExternalOrg(r, deps.org);
-      const searchBlob = [r.name, r.repo, org, r.capabilityId, r.layer, r.commit, r.version, ...r.dependsOn, ...downstream]
+      const idEntry = ledger.identity.byName[r.name] ?? ledger.identity.byName[r.repo];
+      const gradeBadge = idEntry
+        ? ` <span class="grade-badge grade-${esc(idEntry.grade)}" title="Quality Score: ${idEntry.qualityScore}/100 · URN: ${esc(idEntry.urn)}">${esc(idEntry.grade)}</span>`
+        : '';
+      const urnLine = idEntry
+        ? `\n          <div class="urn-id" title="Unified Identity URN (Quality ${idEntry.qualityScore}/100)">${esc(idEntry.urn)}</div>`
+        : '';
+      const searchBlob = [
+        r.name,
+        r.repo,
+        org,
+        r.capabilityId,
+        r.layer,
+        r.commit,
+        r.version,
+        idEntry?.urn ?? '',
+        idEntry ? `grade:${idEntry.grade}` : '',
+        ...r.dependsOn,
+        ...downstream,
+      ]
         .join(' ')
         .toLowerCase();
       return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-org="${esc(org)}" data-search="${esc(searchBlob)}">
         <td>
-          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>${external ? ` <span class="org-badge" title="Cross-org repository: ${esc(org)}">${esc(org)}</span>` : ''}
-          <div class="cap-id">${esc(r.capabilityId)}</div>${r.notes ? `\n          <div class="cap-id" title="${esc(r.notes)}">${esc(r.notes)}</div>` : ''}
+          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>${external ? ` <span class="org-badge" title="Cross-org repository: ${esc(org)}">${esc(org)}</span>` : ''}${gradeBadge}
+          <div class="cap-id">${esc(r.capabilityId)}</div>${urnLine}${r.notes ? `\n          <div class="cap-id" title="${esc(r.notes)}">${esc(r.notes)}</div>` : ''}
         </td>
         <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
         <td>
@@ -355,6 +463,21 @@ export function renderOrgDashboardHtml(
 
   const releasesUpdated = ledger.releases.updatedAt ? ledger.releases.updatedAt.slice(0, 10) : '—';
   const dllsUpdated = ledger.dlls.updatedAt ? ledger.dlls.updatedAt.slice(0, 10) : '—';
+
+  const gradeOrder = ['S', 'A', 'B', 'C', 'F'];
+  const gradePills = ledger.identity.present
+    ? gradeOrder
+        .map(
+          (g) =>
+            `<span class="grade-pill grade-${g}" title="Repositories with grade ${g}">${g}:${ledger.identity.byGrade[g] ?? 0}</span>`,
+        )
+        .join('')
+    : '<span class="sub">No identity registry loaded</span>';
+  const orgCountsText = ledger.identity.present
+    ? Object.entries(ledger.identity.byOrg)
+        .map(([org, count]) => `${org}: ${count}`)
+        .join(' · ')
+    : 'manifests/identity-registry.json not found';
 
   const graphClientData = JSON.stringify({
     edges: graph.edges,
@@ -469,22 +592,30 @@ export function renderOrgDashboardHtml(
   .actions-badge .ab-v { background: #15803d; color: #f0fdf4; padding: 2px 7px; }
   .actions-badge:hover .ab-v { background: #16a34a; }
 
-  .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .ledger-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
   .ledger-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 16px; min-width: 0; }
   .ledger-card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; min-width: 0; flex-wrap: nowrap; }
   .ledger-card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ledger-api-link { font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: #38bdf8; flex-shrink: 0; white-space: nowrap; }
   .ledger-metric { font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 3px; }
   .ledger-meta { font-size: 12px; color: #94a3b8; }
-  .mirror-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .mirror-pill { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; }
+  .mirror-pills, .grade-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; margin-bottom: 4px; }
+  .mirror-pill, .grade-pill { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; }
   .mirror-pill.status-primary { border-color: #10b981; color: #6ee7b7; }
   .mirror-pill.status-mirror { border-color: #0ea5e9; color: #7dd3fc; }
   .mirror-pill.status-planned { border-color: #64748b; color: #cbd5e1; }
+  .grade-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 99px; font-size: 10px; font-weight: 800; font-family: ui-monospace, Consolas, monospace; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; vertical-align: middle; }
+  .grade-S { border-color: #a855f7; color: #e9d5ff; background: rgba(168, 85, 247, 0.18); }
+  .grade-A { border-color: #10b981; color: #6ee7b7; background: rgba(16, 185, 129, 0.16); }
+  .grade-B { border-color: #0ea5e9; color: #7dd3fc; background: rgba(14, 165, 233, 0.16); }
+  .grade-C { border-color: #f59e0b; color: #fcd34d; background: rgba(245, 158, 11, 0.16); }
+  .grade-F { border-color: #ef4444; color: #fca5a5; background: rgba(239, 68, 68, 0.16); }
+  .urn-id { font-size: 10.5px; color: #7dd3fc; opacity: 0.8; font-family: ui-monospace, Consolas, monospace; margin-top: 2px; word-break: break-all; }
 
   @media (max-width: 820px) {
     .filter-bar { grid-template-columns: 1fr 1fr; }
-    .ledger-grid { grid-template-columns: 1fr; }
+    .ledger-grid, .ledger-grid-2 { grid-template-columns: 1fr; }
     .repo-count { text-align: left; }
   }
 </style>
@@ -529,6 +660,26 @@ export function renderOrgDashboardHtml(
       </div>
       <div class="ledger-metric">${ledger.mirrors.items.length} mirrors</div>
       <div class="mirror-pills">${mirrorPills}</div>
+    </div>
+  </section>
+
+  <section class="ledger-grid-2" aria-label="Unified Identity & Org History Summary">
+    <div class="ledger-card">
+      <div class="ledger-card-hdr">
+        <span class="ledger-card-title">Unified Identity &amp; Quality Registry</span>
+        <a class="ledger-api-link" href="/api/identity">/api/identity</a>
+      </div>
+      <div class="ledger-metric">${ledger.identity.present ? `${ledger.identity.repoCount} repos · Avg ${ledger.identity.averageScore}/100` : 'Unavailable'}</div>
+      <div class="grade-pills">${gradePills}</div>
+      <div class="ledger-meta">${esc(orgCountsText)}</div>
+    </div>
+    <div class="ledger-card">
+      <div class="ledger-card-hdr">
+        <span class="ledger-card-title">Org History &amp; Sovereign Notebooks</span>
+        <a class="ledger-api-link" href="/api/history">/api/history</a>
+      </div>
+      <div class="ledger-metric">${ledger.history.present ? `awesome-os: ${ledger.history.awesomeOs.total} (${ledger.history.awesomeOs.active} active / ${ledger.history.awesomeOs.archived} archived)` : 'Unavailable'}</div>
+      <div class="ledger-meta">${ledger.history.present ? `stealify: ${ledger.history.stealify.sampled}+ (${ledger.history.stealify.active2026} active 2026 / ${ledger.history.stealify.legacyPre2026} legacy) · ` : 'manifests/org-history-graph.json not found · '}<a href="./examples/org-health.stealify.md">examples/org-health.stealify.md</a></div>
     </div>
   </section>
 
@@ -769,11 +920,19 @@ export class OrgDashboardServer {
   constructor(rootDir = root) {
     this.#rootDir = rootDir;
     this.#server = http.createServer((req, res) => {
-      if (req.url === '/api/releases' || req.url === '/api/dlls' || req.url === '/api/mirrors') {
+      if (
+        req.url === '/api/releases' ||
+        req.url === '/api/dlls' ||
+        req.url === '/api/mirrors' ||
+        req.url === '/api/identity' ||
+        req.url === '/api/history'
+      ) {
         const fileMap: Record<string, string> = {
           '/api/releases': 'releases.json',
           '/api/dlls': 'dll-versions.json',
           '/api/mirrors': 'mirrors.json',
+          '/api/identity': 'identity-registry.json',
+          '/api/history': 'org-history-graph.json',
         };
         const target = join(this.#rootDir, 'manifests', fileMap[req.url]);
         if (!existsSync(target)) {
@@ -782,6 +941,17 @@ export class OrgDashboardServer {
           return;
         }
         res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(readFileSync(target, 'utf8'));
+        return;
+      }
+      if (req.url === '/examples/org-health.stealify.md') {
+        const target = join(this.#rootDir, 'examples', 'org-health.stealify.md');
+        if (!existsSync(target)) {
+          res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+          res.end('Not found: examples/org-health.stealify.md');
+          return;
+        }
+        res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8' });
         res.end(readFileSync(target, 'utf8'));
         return;
       }
