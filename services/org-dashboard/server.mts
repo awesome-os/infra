@@ -97,6 +97,7 @@ const LAYER_ORDER: OrgLayer[] = [
   'boot',
   'kernel',
   'capability',
+  'service',
   'edition',
   'distro',
 ];
@@ -107,6 +108,7 @@ const LAYER_COLORS: Record<OrgLayer, string> = {
   boot: '#f59e0b',
   kernel: '#ef4444',
   capability: '#0ea5e9',
+  service: '#14b8a6',
   edition: '#10b981',
   distro: '#ec4899',
 };
@@ -438,6 +440,14 @@ export function renderOrgDashboardHtml(
   </section>
 
   <section class="dag-card" aria-label="Interactive SVG Dependency Graph">
+    <div class="arch-matrix" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin-bottom:10px;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(15,23,42,0.55);font-size:12px;">
+      <strong style="color:#e2e8f0;margin-right:4px;">Target Matrix:</strong>
+      <span style="padding:3px 9px;border-radius:999px;background:rgba(14,165,233,0.16);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-family:monospace;">x86_64-v3-b8g_v1@dispatch</span>
+      <span style="padding:3px 9px;border-radius:999px;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;font-family:monospace;">x86_64-znver4-b8g_v1@static</span>
+      <span style="padding:3px 9px;border-radius:999px;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;font-family:monospace;">x86_64-znver5-b8g_v1@static</span>
+      <span style="padding:3px 9px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-family:monospace;">aarch64-v9a-b8g_v1@dispatch</span>
+      <span style="padding:3px 9px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-family:monospace;">riscv64-rva23-b8g_v1@static</span>
+    </div>
     <div class="dag-toolbar">
       <div class="dag-title">Interactive Layered SVG Dependency DAG (${deps.repos.length} repos · ${graph.edges.length} edges)</div>
       <div class="dag-controls">
