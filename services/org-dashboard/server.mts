@@ -225,7 +225,7 @@ export function renderOrgDashboardHtml(
         <rect class="node-accent" width="5" height="${n.h}" rx="2" fill="${color}" />
         <text x="13" y="17" class="node-title">${esc(label)}</text>
         <text x="13" y="31" class="node-sub">${esc(n.repo.layer)} · ${esc(n.repo.commit)}</text>
-        <title>${esc(n.repo.name)} (${esc(n.repo.layer)}) — ${esc(n.repo.version)}</title>
+        <title>${esc(n.repo.name)} (${esc(n.repo.layer)}) — ${esc(n.repo.version)}${n.repo.notes ? ` | ${esc(n.repo.notes)}` : ''}</title>
       </g>`;
     })
     .join('\n      ');
@@ -239,7 +239,7 @@ export function renderOrgDashboardHtml(
       return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-search="${esc(searchBlob)}">
         <td>
           <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>
-          <div class="cap-id">${esc(r.capabilityId)}</div>
+          <div class="cap-id">${esc(r.capabilityId)}</div>${r.notes ? `\n          <div class="cap-id" title="${esc(r.notes)}">${esc(r.notes)}</div>` : ''}
         </td>
         <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
         <td>
@@ -447,6 +447,7 @@ export function renderOrgDashboardHtml(
       <span style="padding:3px 9px;border-radius:999px;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;font-family:monospace;">x86_64-znver5-b8g_v1@static</span>
       <span style="padding:3px 9px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-family:monospace;">aarch64-v9a-b8g_v1@dispatch</span>
       <span style="padding:3px 9px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-family:monospace;">riscv64-rva23-b8g_v1@static</span>
+      <span style="margin-left:auto;color:#94a3b8;font-family:monospace;font-size:11px;">Tuple: platform(compileroptimizertarget)-os-arch</span>
     </div>
     <div class="dag-toolbar">
       <div class="dag-title">Interactive Layered SVG Dependency DAG (${deps.repos.length} repos · ${graph.edges.length} edges)</div>

@@ -24,6 +24,9 @@ export interface DepRepoEntry {
   dependsOn: string[];
   commit: string;
   version: string;
+  status?: string;
+  notes?: string;
+  plannedDependents?: string[];
 }
 
 export interface DepsManifest {

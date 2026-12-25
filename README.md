@@ -31,6 +31,12 @@ Awesome-OS org control plane is grounded in two complementary principles: **Kolm
 - **Minimal state & drift encoding (MDL)** — `DEPS.json`, `manifests/dll-versions.json`, and **SemVer-Triplets** (`0.0.0-t<abi8>.<sig8>.<impl8>.0`) compress the ABI, signature, and implementation state of 85+ repositories into compact, deterministic digests with zero redundant metadata.
 - **Decentralized, byte-for-byte verification (SMAT)** — `scripts/sync-releases.mts` and the topological DAG (`org-graph.json`) allow self-recruiting agents to independently resolve, sync, and verify binary releases and DLL versions byte-for-byte across the entire fleet with zero central bottleneck.
 
+## Unified WASI / B8G Entrypoint Architecture
+
+- **`cap-uv-arena`** (active, `773c409`) — Completed WASI Preview 1 unified entrypoint, standalone C11 shim, and capability-gated `stealify-b8g.node` loader interface (native OS `io_uring`/IOCP addon compilation is Phase 2).
+- **`cap-b8g-wasi-web`** (planned downstream consumer of `cap-uv-arena`) — Not yet registered as a live `DEPS.json` `repos[]` node until the GitHub repository and Pages portal exist (to avoid breaking `check:404`, `osmium-sync roll/sync`, and dashboard GitHub links).
+- **Target Tuple Schema** — `platform(compileroptimizertarget)-os-arch` (aligned with `defaultProfile` entries such as `x86_64-v3-b8g_v1@dispatch`).
+
 ## License
 
 Copyright 2027 AwesomeOs contributors — Licensed under the **Apache License 2.0** (`LICENSE`).

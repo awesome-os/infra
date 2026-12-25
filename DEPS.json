@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T10:44:52.918Z",
+  "updatedAt": "2026-12-25T10:52:00.000Z",
   "repos": [
     {
       "name": ".github",
@@ -1160,12 +1160,17 @@
         "buildchain",
         "cap-stealify-rings"
       ],
-      "commit": "7f4f6db",
+      "commit": "773c409",
       "version": "0.0.0-t83251743.3d690ff6.517cde99.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "active",
+      "notes": "WASI Preview 1 unified entrypoint complete (6d0129c/773c409); standalone C11 shim & stealify-b8g.node loader interface ready; target-tuple/triplet schema platform(compileroptimizertarget)-os-arch aligned. Native OS io_uring/IOCP addon compilation is Phase 2.",
+      "plannedDependents": [
+        "cap-b8g-wasi-web"
+      ]
     }
   ]
 }
