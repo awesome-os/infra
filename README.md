@@ -37,6 +37,25 @@ Awesome-OS org control plane is grounded in two complementary principles: **Kolm
 - **`cap-b8g-wasi-web`** (planned downstream consumer of `cap-uv-arena`) — Not yet registered as a live `DEPS.json` `repos[]` node until the GitHub repository and Pages portal exist (to avoid breaking `check:404`, `osmium-sync roll/sync`, and dashboard GitHub links).
 - **Target Tuple Schema** — `platform(compileroptimizertarget)-os-arch` (aligned with `defaultProfile` entries such as `x86_64-v3-b8g_v1@dispatch`).
 
+## Osmium Content Shell Stack
+
+Chromium-analog layering for rendering and hosting surfaces inside Awesome-OS:
+
+| Layer | Awesome-OS Component | Chromium Analog |
+| --- | --- | --- |
+| Shell host | `Osmium` | `content_shell` |
+| UI framework & registry | `react-native-ugdf` + `UI_ELEMENT_REGISTRY` + portable `customElements` | Views / Aura / React |
+| Graphics & layout | `cap-skia` / `cap-dawn` / `dom-css` | Skia / Dawn / Viz |
+| Embedded legacy browser | `sectium-shell` (`SectiumSurface`, `osmium-sectium-surface`, `urn:b8g:ui:sectium-surface`, `b8g-sectium-v1`) | Legacy browser mounted *as an Osmium element* |
+
+## Continuous Alignment Loop
+
+1. **Audit** — Inspect repo state, manifests, triplets, and live CI status across the fleet.
+2. **Identify Honest Gaps** — Surface real drift, missing wiring, unverified claims, or broken links without padding.
+3. **Execute Small Wave** — Land focused, minimal changes that close one coherent set of gaps.
+4. **Verify Live CI & Static Graph** — Run tests, `check-graph-integrity.mts`, and confirm green checks after push.
+5. **Self-Review & Tooling Optimization** — Review diffs and tighten scripts/checks so the next wave is faster and safer.
+
 ## License
 
 Copyright 2027 AwesomeOs contributors — Licensed under the **Apache License 2.0** (`LICENSE`).
