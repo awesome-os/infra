@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T00:54:46.530Z",
+  "updatedAt": "2026-12-25T05:41:16.126Z",
   "repos": [
     {
       "name": ".github",
@@ -737,7 +737,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "4913f35",
+      "commit": "e796d25",
       "version": "0.0.0-te2175b1c.b554130c.b7f46f92.0",
       "zone": "toolchain",
       "plane": "core",
@@ -754,7 +754,7 @@
         "buildchain"
       ],
       "commit": "5678afe",
-      "version": "0.0.0-tfe905f79.0e00e006.19fb5c24.0",
+      "version": "0.1.0",
       "zone": "boot",
       "plane": null,
       "specialize": false,
@@ -866,7 +866,7 @@
         "buildchain"
       ],
       "commit": "eed953c",
-      "version": "0.0.0-t99b52f35.32393d2f.fcefb4e8.0",
+      "version": "0.0.0-tbb46ca98.8e8188ed.d27a4746.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
@@ -881,7 +881,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "c5ab3d0",
+      "commit": "3ce516b",
       "version": "0.0.0-tf9f317a0.cc3956f4.ef493568.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -981,7 +981,7 @@
         "buildchain"
       ],
       "commit": "ec14701",
-      "version": "0.0.0-t0104276d.311c59c7.2fcc0cc8.0",
+      "version": "0.4.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
@@ -1013,7 +1013,7 @@
         "buildchain"
       ],
       "commit": "49c27fb",
-      "version": "0.0.0-ta49364f6.826f9fc3.b96788bf.0",
+      "version": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
