@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-24T22:43:21.162Z",
+  "updatedAt": "2026-12-25T00:42:39.021Z",
   "repos": [
     {
       "name": ".github",
@@ -659,6 +659,54 @@
       ],
       "commit": "5f28d13",
       "version": "0.0.0-t39da0e87.840afaf9.2e02e0e6.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "cap-vm-primitives",
+      "repo": "awesome-os/cap-vm-primitives",
+      "capabilityId": "io.github.awesome-os.cap-vm-primitives",
+      "layer": "runtime",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "6f4f651",
+      "version": "0.0.0-t69d7a6d1.3c841ca9.fad95197.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "cap-npm-debloat",
+      "repo": "awesome-os/cap-npm-debloat",
+      "capabilityId": "io.github.awesome-os.cap-npm-debloat",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "5bf107a",
+      "version": "0.0.0-taf89e21a.6676b9a9.18c1ffb6.0",
+      "zone": "toolchain",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "cap-stealify-rings",
+      "repo": "awesome-os/cap-stealify-rings",
+      "capabilityId": "io.github.awesome-os.cap-stealify-rings",
+      "layer": "runtime",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "1e32b5a",
+      "version": "0.0.0-t07fc4f81.32d7776e.3931d97c.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
