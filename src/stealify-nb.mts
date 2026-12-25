@@ -229,8 +229,94 @@ export interface StaticCodeGraph {
 }
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'out', 'coverage']);
-const IMPORT_RE = /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g;
-const EXPORT_SYM_RE = /export\s+(?:async\s+)?(?:function|const|let|var|class|interface|type|enum)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g;
+const IMPORT_RE =
+  /^[ \t]*(?:import|export)\s+(?:type\s+)?(?:(?:[^;'"]*?\s+from\s+)?['"]([^'"]+)['"])/gm;
+const EXPORT_SYM_RE =
+  /^[ \t]*export\s+(?:async\s+)?(?:function|const|let|var|class|interface|type|enum)\s+([A-Za-z_$][A-Za-z0-9_$]*)/gm;
+
+/**
+ * Strips line comments (`//...`), block comments (`/*...*\/`), and template literal
+ * bodies (`` `...` ``) while preserving single/double-quoted strings (needed for real
+ * `import`/`export` specifiers) and newlines so statement anchors remain accurate.
+ */
+function stripCommentsAndTemplateBodies(src: string): string {
+  let out = '';
+  let i = 0;
+  const len = src.length;
+  while (i < len) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (ch === '/' && next === '/') {
+      i += 2;
+      while (i < len && src[i] !== '\n') i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < len && !(src[i] === '*' && src[i + 1] === '/')) {
+        if (src[i] === '\n') out += '\n';
+        i++;
+      }
+      i += 2;
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < len) {
+        const c = src[i];
+        out += c;
+        i++;
+        if (c === '\\' && i < len) {
+          out += src[i];
+          i++;
+          continue;
+        }
+        if (c === quote) break;
+      }
+      continue;
+    }
+    if (ch === '`') {
+      out += '``';
+      i++;
+      let depth = 0;
+      while (i < len) {
+        const c = src[i];
+        if (c === '\\' && i + 1 < len) {
+          if (src[i + 1] === '\n') out += '\n';
+          i += 2;
+          continue;
+        }
+        if (depth === 0 && c === '`') {
+          i++;
+          break;
+        }
+        if (c === '$' && src[i + 1] === '{') {
+          depth++;
+          i += 2;
+          continue;
+        }
+        if (depth > 0 && c === '{') {
+          depth++;
+          i++;
+          continue;
+        }
+        if (depth > 0 && c === '}') {
+          depth--;
+          i++;
+          continue;
+        }
+        if (c === '\n') out += '\n';
+        i++;
+      }
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
 
 function walkTsFiles(dir: string, out: string[]): void {
   if (!existsSync(dir)) return;
@@ -260,13 +346,14 @@ export function extractStaticGraph(rootDir: string): StaticCodeGraph {
 
   for (const absFile of absFiles) {
     const src = readFileSync(absFile, 'utf8');
+    const cleanSrc = stripCommentsAndTemplateBodies(src);
     const rel = relative(absRoot, absFile).replace(/\\/g, '/');
     const importSpecs = new Set<string>();
     const exportSyms = new Set<string>();
 
     IMPORT_RE.lastIndex = 0;
     let m: RegExpExecArray | null;
-    while ((m = IMPORT_RE.exec(src)) !== null) {
+    while ((m = IMPORT_RE.exec(cleanSrc)) !== null) {
       const spec = m[1];
       if (!spec) continue;
       importSpecs.add(spec);
@@ -282,6 +369,12 @@ export function extractStaticGraph(rootDir: string): StaticCodeGraph {
             to: relative(absRoot, resolvedTarget).replace(/\\/g, '/'),
             specifier: spec,
           });
+        } else if (spec.endsWith('.json') && existsSync(candidate)) {
+          edges.push({
+            from: rel,
+            to: relative(absRoot, candidate).replace(/\\/g, '/'),
+            specifier: spec,
+          });
         } else {
           unresolved.push({ from: rel, specifier: spec });
         }
@@ -289,7 +382,7 @@ export function extractStaticGraph(rootDir: string): StaticCodeGraph {
     }
 
     EXPORT_SYM_RE.lastIndex = 0;
-    while ((m = EXPORT_SYM_RE.exec(src)) !== null) {
+    while ((m = EXPORT_SYM_RE.exec(cleanSrc)) !== null) {
       exportSyms.add(m[1]);
     }
     symbolCount += exportSyms.size;

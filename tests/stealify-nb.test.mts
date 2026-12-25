@@ -80,3 +80,30 @@ test('extractStaticGraph resolves real ES imports, exports, and flags unresolved
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('extractStaticGraph ignores comments and template literals and resolves .json imports', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'stealify-graph-fp-'));
+  try {
+    writeFileSync(join(dir, 'meta.json'), '{"ok":true}\n');
+    writeFileSync(
+      join(dir, 'sample.mts'),
+      [
+        "import data from './meta.json' with { type: 'json' };",
+        "// import { fake } from './nope.mts'",
+        "/* export { fake } from './nope-block.mts' */",
+        'const tpl = `import { fake } from \'./nope.mts\'`;',
+        'export const result = { data, tpl };',
+        '',
+      ].join('\n'),
+    );
+    const graph = extractStaticGraph(dir);
+    assert.equal(graph.fileCount, 1);
+    assert.equal(graph.edgeCount, 1);
+    assert.equal(graph.edges[0].from, 'sample.mts');
+    assert.equal(graph.edges[0].to, 'meta.json');
+    assert.equal(graph.edges[0].specifier, './meta.json');
+    assert.equal(graph.unresolved.length, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
