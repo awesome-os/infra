@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-25T11:20:00Z",
+  "totals": {
+    "awesomeOs": { "total": 223, "active": 95, "archived": 128 },
+    "stealify": { "sampled": 200, "active2026": 9, "legacyPre2026": 191, "archived": 3 },
+    "dockerimages": { "tracked": 1, "baseImages": 9, "stacks": 16 }
+  },
+  "awesomeOsArchivedEras": {
+    "pre-2026-origin": ["nodeman", "x402-BaaS-mcp", "ws", "modern-picomatch", "rollup", "pouchdb", "ory-polis", "ts-morph", "universal-git", "repository", "quaternion", "googlelabs-carlo", "dependencys", "experiments"],
+    "just-js-lo-runtime-era": ["lo", "smol", "lo-bench", "lo-types", "just-js-docs", "just-js", "techempower", "pgbench", "modules", "just", "joos", "ffast-experimental", "ffast", "demo-iouring", "benchy", "benchmarks", "apps", "just.billywhizz.io", "libs", "examples", "justify"],
+    "early-kernel-silicon-era": ["noctalia", "desktop-omarchy", "firecracker", "t2xnu", "posix", "coreutils", "bootloader", "t2linux", "t2desktop-noctalia", "siliconforest-m1n1", "siliconforest", "omarchy-m1-video", "omarchy-ane", "maclab", "chonkstep"],
+    "sectium-browser-era": ["sectium-browser", "sectium-jvm", "sectium-es", "sectium-benchmarks", "brave", "electron", "blink", "ladybird", "sectium", "webui", "wry", "sectium-platform-source", "sectium-maintenance", "sectium-electron", "sectium-docs", "sectium-display", "sectium-distributions", "sectium-devops", "sectium-devtools", "chromium.googlesource.com"],
+    "holo-ghost-cas-era": ["holo-sdk", "holo-pm", "holo-compiler", "b8g-app-dedup", "b8g-micro-moe", "b8g-ide", "b8g-production-rack", "holo-ffi", "b8g-ghost", "uv", "pnpm", "ghost-cpp", "ghost-py", "ghost-jvm", "ghost-100", "cargo"],
+    "hardfork-mirror-consolidation": ["explorer", "libuv", "host-manager", "dart", "typescript", "vllm", "ts-sema", "colibri", "stealifylang-vscode", "obs-vscode", "unreal-vscode", "unity-vscode", "llama.cpp", "blender-vscode", "godot-vscode", "blender", "godot", "wasi-host", "obs", "qt", "powershell", "dotnet", "node", "bun-neon", "dawn", "skia", "libv8_monolith", "binder", "pinokio", "models", "docker", "theia", "code-oss", "test-build2", "go-lang", "gitlab-foss", "gitlab-runner", "gitlab-pages", "gitlab-shell", "gitaly"],
+    "misc-archived": ["documentation", "docs"]
+  },
+  "stealifyOldestSample": [
+    { "name": "n", "pushedAt": "2020-09-08", "language": "Shell", "archived": false },
+    { "name": "vnext.js", "pushedAt": "2020-09-15", "language": "JavaScript", "archived": false },
+    { "name": "java-tooling", "pushedAt": "2020-09-18", "language": null, "archived": false },
+    { "name": "jbnc", "pushedAt": "2020-10-05", "language": "JavaScript", "archived": false },
+    { "name": "languages", "pushedAt": "2020-10-05", "language": null, "archived": false },
+    { "name": "nodejs-jvm", "pushedAt": "2020-10-10", "language": null, "archived": true },
+    { "name": "jfx", "pushedAt": "2020-10-14", "language": null, "archived": false },
+    { "name": "graaljs-bindings-vertx", "pushedAt": "2020-10-20", "language": null, "archived": true },
+    { "name": "fs-readdir-stream", "pushedAt": "2020-10-27", "language": "JavaScript", "archived": false },
+    { "name": "clusterfuzz", "pushedAt": "2020-11-27", "language": "Python", "archived": false },
+    { "name": "db_tutorial", "pushedAt": "2021-01-31", "language": "C", "archived": false },
+    { "name": "sbffi", "pushedAt": "2021-02-10", "language": "C", "archived": false },
+    { "name": "graalvm-nodejs-context", "pushedAt": "2021-02-19", "language": null, "archived": false },
+    { "name": "rust-interop", "pushedAt": "2021-02-19", "language": null, "archived": false },
+    { "name": "ecmascript-tooling", "pushedAt": "2021-02-19", "language": null, "archived": false }
+  ]
+}

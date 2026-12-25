@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "urn": "urn:b8g:nb:awesome-os/org-health",
+  "title": "Awesome-OS Unified Org & Capability Graph",
+  "triplet": "0.0.0-t83251743.3d690ff6.517cde99.0",
+  "git": {
+    "repo": "awesome-os/infra",
+    "commit": "98a51f4"
+  },
+  "hash": "sha256:987881a8860f0e4c7b8c10973767b0d8a96565e289d936c223575cee98d4a572",
+  "forkedFrom": null,
+  "depth": 1,
+  "cells": [
+    {
+      "id": "overview",
+      "kernel": "md",
+      "hash": "sha256:e9b0b45542922d7fd574d0da296c2398c3016f526ea0f8017d029ed7d5a09b1d",
+      "target": null,
+      "capabilities": [],
+      "elapsedMs": null
+    },
+    {
+      "id": "audit-identity",
+      "kernel": "node",
+      "hash": "sha256:906b2606d7e827c8a5fc565860db29fe7d7b050deb5d6e2bab4135f81d45b9a6",
+      "target": null,
+      "capabilities": [
+        "fs",
+        "clock"
+      ],
+      "elapsedMs": 8.04
+    },
+    {
+      "id": "graph-integrity",
+      "kernel": "node",
+      "hash": "sha256:c5adf052c8f053737b9987e166144d477301d0783e841bc053509c947bbafbae",
+      "target": null,
+      "capabilities": [
+        "fs"
+      ],
+      "elapsedMs": 5.89
+    },
+    {
+      "id": "wasi-web-parity",
+      "kernel": "b8g-web",
+      "hash": "sha256:e6e79b498e73a698be9f366c82d250b0bdac9172fb0cff7f4d4dac9f8218ca3d",
+      "target": "web(wasm32-simd)-wasi-wasm32",
+      "capabilities": [
+        "clock",
+        "fs",
+        "arena"
+      ],
+      "elapsedMs": null
+    }
+  ],
+  "artifacts": [
+    "org-health.stealify.83251743.3d690ff6.517cde99.md",
+    "org-health.stealify.83251743.3d690ff6.517cde99.manifest.json"
+  ]
+}
