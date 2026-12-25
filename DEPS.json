@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T11:06:28.572Z",
+  "updatedAt": "2026-12-25T11:49:05.945Z",
   "repos": [
     {
       "name": ".github",
@@ -1331,6 +1331,24 @@
       "version": "0.0.0",
       "status": "active",
       "notes": "Legacy Docker/OCI build & GitHub runner containers (9 base images + 16 stacks) keeping awesome-os org Docker-free."
+    },
+    {
+      "name": "universal-git",
+      "repo": "awesome-os/universal-git",
+      "capabilityId": "io.github.awesome-os.universal-git",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "e67bd6c",
+      "version": "0.0.0-t00000001.00000001.00000001.0",
+      "zone": "toolchain",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "node(v24-sqlite)-host-universal",
+      "status": "active",
+      "notes": "Unarchived sovereign Git <-> B8P1 CAS <-> SQLite (node:sqlite) server with nested orgs, issues/labels, *.stealify.md notebook previews, osmium-git-graph SVG, and Smart HTTP info/refs."
     }
   ]
 }

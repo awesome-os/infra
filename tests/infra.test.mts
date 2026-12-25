@@ -18,13 +18,13 @@ import { formatDriftTable, parseRollArgs, runRoll } from '../tools/osmium-sync.m
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('DEPS.json forms a valid acyclic DAG across all 80 repos (awesome-os + stealify + dockerimages)', () => {
+test('DEPS.json forms a valid acyclic DAG across all 81 repos (awesome-os + stealify + dockerimages)', () => {
   const deps = loadDeps(root);
   assert.equal(deps.org, 'awesome-os');
-  assert.equal(deps.repos.length, 80);
+  assert.equal(deps.repos.length, 81);
 
   const graph = buildOrgGraph(deps);
-  assert.equal(graph.order.length, 80);
+  assert.equal(graph.order.length, 81);
   assert.ok(graph.order.includes('cap-uv-arena'));
   assert.ok(graph.order.includes('cap-b8g-wasi-web'));
   assert.ok(graph.order.includes('stealify/b8g'));
@@ -101,17 +101,17 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('class="dag-edge"'));
 
     const depsJson = (await (await fetch(`${url}/api/deps`)).json()) as { repos: unknown[] };
-    assert.equal(depsJson.repos.length, 80);
+    assert.equal(depsJson.repos.length, 81);
 
     const graphJson = (await (await fetch(`${url}/api/graph`)).json()) as { order: string[] };
-    assert.equal(graphJson.order.length, 80);
+    assert.equal(graphJson.order.length, 81);
 
     const identityJson = (await (await fetch(`${url}/api/identity`)).json()) as {
       totals: { repos: number; averageScore: number; byGrade: Record<string, number>; byOrg: Record<string, number> };
       entries: Array<{ urn: string; grade: string }>;
     };
-    assert.equal(identityJson.totals.repos, 80);
-    assert.equal(identityJson.entries.length, 80);
+    assert.equal(identityJson.totals.repos, 81);
+    assert.equal(identityJson.entries.length, 81);
 
     const historyJson = (await (await fetch(`${url}/api/history`)).json()) as {
       totals: { awesomeOs: { total: number; active: number; archived: number }; stealify: { sampled: number; active2026: number; legacyPre2026: number } };

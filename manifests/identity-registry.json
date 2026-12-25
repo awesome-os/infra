@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T11:07:53.488Z",
+  "generatedAt": "2026-12-25T11:49:06.001Z",
   "totals": {
-    "repos": 80,
-    "averageScore": 83.8,
+    "repos": 81,
+    "averageScore": 83.7,
     "byOrg": {
-      "awesome-os": 70,
+      "awesome-os": 71,
       "stealify": 9,
       "dockerimages": 1
     },
     "byGrade": {
       "S": 9,
       "A": 40,
-      "B": 28,
+      "B": 29,
       "C": 3,
       "F": 0
     },
     "byKind": {
       "org": 3,
-      "toolchain": 15,
+      "toolchain": 16,
       "boot": 3,
       "kernel": 4,
       "capability": 24,
@@ -45,7 +45,7 @@
       "abi": null,
       "targetTuple": "x86_64-v3-b8g_v1@dispatch",
       "dependsOnCount": 0,
-      "downstreamCount": 70,
+      "downstreamCount": 71,
       "labels": [
         "org:awesome-os",
         "kind:org",
@@ -364,7 +364,7 @@
       "abi": "a352da03",
       "targetTuple": "x86_64-v3-b8g_v1@dispatch",
       "dependsOnCount": 1,
-      "downstreamCount": 67,
+      "downstreamCount": 68,
       "labels": [
         "org:awesome-os",
         "kind:toolchain",
@@ -2238,6 +2238,38 @@
       "qualityScore": 100,
       "grade": "S",
       "gaps": []
+    },
+    {
+      "name": "universal-git",
+      "repo": "awesome-os/universal-git",
+      "org": "awesome-os",
+      "urn": "urn:b8g:cap:awesome-os/universal-git@t00000001",
+      "capabilityId": "io.github.awesome-os.universal-git",
+      "kind": "toolchain",
+      "status": "active",
+      "commit": "e67bd6c",
+      "version": "0.0.0-t00000001.00000001.00000001.0",
+      "hasTriplet": true,
+      "abi": "00000001",
+      "targetTuple": "node(v24-sqlite)-host-universal",
+      "dependsOnCount": 2,
+      "downstreamCount": 0,
+      "labels": [
+        "org:awesome-os",
+        "kind:toolchain",
+        "status:active",
+        "grade:B",
+        "release:triplet",
+        "graph:island",
+        "zone:toolchain",
+        "plane:core",
+        "profile:node(v24-sqlite)-host-universal"
+      ],
+      "qualityScore": 80,
+      "grade": "B",
+      "gaps": [
+        "graph-island"
+      ]
     },
     {
       "name": "win-omarchy",

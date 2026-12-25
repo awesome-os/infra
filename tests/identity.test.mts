@@ -7,13 +7,13 @@ import { buildUnifiedIdentityRegistry } from '../src/identity.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('buildUnifiedIdentityRegistry assigns deterministic URNs, labels, and grades across all 80 repos', () => {
+test('buildUnifiedIdentityRegistry assigns deterministic URNs, labels, and grades across all 81 repos', () => {
   const deps = loadDeps(root);
   const reg = buildUnifiedIdentityRegistry(deps, '2026-12-25T12:00:00.000Z');
 
   assert.equal(reg.schemaVersion, 1);
-  assert.equal(reg.totals.repos, 80);
-  assert.equal(reg.totals.byOrg['awesome-os'], 70);
+  assert.equal(reg.totals.repos, 81);
+  assert.equal(reg.totals.byOrg['awesome-os'], 71);
   assert.equal(reg.totals.byOrg['stealify'], 9);
   assert.equal(reg.totals.byOrg['dockerimages'], 1);
 
