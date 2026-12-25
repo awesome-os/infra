@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T10:58:13.214Z",
+  "updatedAt": "2026-12-25T11:06:28.572Z",
   "repos": [
     {
       "name": ".github",
@@ -569,7 +569,8 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "notes": "Requires cap-wm + cap-notebook. Known audit items: 6 CAPABILITY_STORE_CATALOG URLs point to repos with has_pages=false (cap-labels, cap-noqtis, cap-forensic, cap-rkanary, cap-pacwiz, cap-t2-rivr); shellMode drift vs edition-desktop (modern-glass vs liquid-glass)."
     },
     {
       "name": "edition-desktop",
@@ -806,7 +807,9 @@
       "zone": "toolchain",
       "plane": "abi",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "spec-placeholder",
+      "notes": "Spec/SVG repo only (no package.json/manifest.json/source code)."
     },
     {
       "name": "Osmium",
@@ -822,7 +825,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "spec-placeholder",
+      "notes": "Spec/README repo only; conceptually references ugdf-b8g / shell-b8g / node-b8g / b8g.wasm."
     },
     {
       "name": "UGDF",
@@ -838,7 +843,9 @@
       "zone": "runtime",
       "plane": "abi",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "spec-placeholder",
+      "notes": "Spec/SVG repo only (ugdf_v1.svg, README.md)."
     },
     {
       "name": "react-native-ugdf",
@@ -854,7 +861,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "upstream-fork",
+      "notes": "Public fork of wcandillon/react-native-skia (distinct from local awesome-os-display-kit/intersections/react-native-ugdf)."
     },
     {
       "name": "cap-interactiv-presentation-stream-integration",
@@ -881,12 +890,14 @@
         ".github",
         "buildchain"
       ],
-      "commit": "c5ab3d0",
-      "version": "0.0.0-tf9f317a0.cc3956f4.ef493568.0",
+      "commit": "3ce516b",
+      "version": "11.0.0",
       "zone": "toolchain",
       "plane": "abi",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "active",
+      "notes": "Zero-dep auditable Holo v11 CAS registry (B8G_ABI_MAGIC_V3=0x33564742). v11-scope-catalog.json indexes dockerimages/awesome-os (oci-container) and awesome-oci (terminal-app)."
     },
     {
       "name": "github-runner",
@@ -1130,7 +1141,9 @@
       "zone": "toolchain",
       "plane": "abi",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "mirror",
+      "notes": "GitHub Releases/CAS binary mirror (legacyTag=cas-a8), auto-synced by maintenance-workflows/reusable-sync-releases.yml. Separate from dockerimages/awesome-os."
     },
     {
       "name": "rolling-base",
@@ -1186,6 +1199,138 @@
       "defaultProfile": "web(wasm32-simd)-wasi-wasm32",
       "status": "active",
       "notes": "Zero node:* browser/WebWorker host closing the circle with cap-uv-arena WASI Preview 1 unified entrypoint and /b8g VFS."
+    },
+    {
+      "name": "stealify/.github",
+      "repo": "stealify/.github",
+      "capabilityId": "com.github.stealify.org",
+      "layer": "org",
+      "dependsOn": [],
+      "commit": "c4a8ce3",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Stealify org workflows & component metasystem docs."
+    },
+    {
+      "name": "stealify/b8g",
+      "repo": "stealify/b8g",
+      "capabilityId": "com.github.stealify.b8g",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/.github"
+      ],
+      "commit": "6a9e2c6",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Universal Compiler Feedback Interface for LLVM/GCC/V8/GRAALVM."
+    },
+    {
+      "name": "stealify/modules",
+      "repo": "stealify/modules",
+      "capabilityId": "com.github.stealify.modules",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/b8g"
+      ],
+      "commit": "2eef13d",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "@stealify/modules core stdlib modules."
+    },
+    {
+      "name": "stealify/stealify",
+      "repo": "stealify/stealify",
+      "capabilityId": "com.github.stealify.stealify",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/b8g",
+        "stealify/modules"
+      ],
+      "commit": "e35a94a",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Stealify compiler stack distribution."
+    },
+    {
+      "name": "stealify/browser-sdk",
+      "repo": "stealify/browser-sdk",
+      "capabilityId": "com.github.stealify.browser-sdk",
+      "layer": "capability",
+      "dependsOn": [
+        "stealify/b8g",
+        "stealify/stealify"
+      ],
+      "commit": "8fb6544",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "C11 ecma-script-vm-eval & 4-symbol b8g-stealify-abi.h contract."
+    },
+    {
+      "name": "stealify/lang",
+      "repo": "stealify/lang",
+      "capabilityId": "com.github.stealify.lang",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/stealify"
+      ],
+      "commit": "8abffe0",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Stealify Lang reference implementation."
+    },
+    {
+      "name": "stealify/node",
+      "repo": "stealify/node",
+      "capabilityId": "com.github.stealify.node",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/b8g",
+        "stealify/stealify",
+        "stealify/lang"
+      ],
+      "commit": "ef4e666",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Node.js Stealify integration (defineBuild, runMain, b8g-cc, b8g-stealify-abi.h)."
+    },
+    {
+      "name": "stealify/com.github.stealify.b8p.releases",
+      "repo": "stealify/com.github.stealify.b8p.releases",
+      "capabilityId": "com.github.stealify.b8p.releases",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/b8g"
+      ],
+      "commit": "79ff32b",
+      "version": "0.0.0",
+      "status": "mirror",
+      "notes": "Public curated B8P release mirror."
+    },
+    {
+      "name": "stealify/stealify-get",
+      "repo": "stealify/stealify-get",
+      "capabilityId": "com.github.stealify.stealify-get",
+      "layer": "toolchain",
+      "dependsOn": [
+        "stealify/.github"
+      ],
+      "commit": "14489ed",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Stealify deployment pull utility."
+    },
+    {
+      "name": "dockerimages/awesome-os",
+      "repo": "dockerimages/awesome-os",
+      "capabilityId": "io.github.dockerimages.awesome-os",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github"
+      ],
+      "commit": "b960ca4",
+      "version": "0.0.0",
+      "status": "active",
+      "notes": "Legacy Docker/OCI build & GitHub runner containers (9 base images + 16 stacks) keeping awesome-os org Docker-free."
     }
   ]
 }

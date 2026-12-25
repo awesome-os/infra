@@ -119,6 +119,16 @@ interface DagNodePos {
   y: number;
   w: number;
   h: number;
+  depth: number;
+}
+
+function getRepoOrg(repo: DepRepoEntry, defaultOrg: string): string {
+  return repo.repo.includes('/') ? repo.repo.split('/')[0] : defaultOrg;
+}
+
+function isExternalOrg(repo: DepRepoEntry, defaultOrg: string): boolean {
+  const org = getRepoOrg(repo, defaultOrg);
+  return org !== 'awesome-os' && org !== defaultOrg;
 }
 
 function computeLayeredDagLayout(deps: DepsManifest): {
@@ -127,37 +137,103 @@ function computeLayeredDagLayout(deps: DepsManifest): {
   width: number;
   height: number;
 } {
-  const nodeW = 166;
-  const nodeH = 40;
-  const colGap = 54;
+  const nodeW = 224;
+  const nodeH = 44;
+  const colGap = 58;
   const rowGap = 14;
-  const padX = 28;
-  const padTop = 52;
-  const padBottom = 28;
+  const padX = 36;
+  const padTop = 60;
+  const padBottom = 40;
+  const maxNodesPerCol = 11;
 
-  const byLayer = new Map<OrgLayer, DepRepoEntry[]>();
-  for (const layer of LAYER_ORDER) byLayer.set(layer, []);
-  for (const r of deps.repos) {
-    byLayer.get(r.layer)?.push(r);
+  const byName = new Map(deps.repos.map((r) => [r.name, r]));
+  const depthMemo = new Map<string, number>();
+  const visiting = new Set<string>();
+
+  function getDepth(name: string): number {
+    if (depthMemo.has(name)) return depthMemo.get(name)!;
+    if (visiting.has(name)) return 0; // Cycle guard
+    visiting.add(name);
+    const repo = byName.get(name);
+    const validDeps = repo ? repo.dependsOn.filter((d) => byName.has(d)) : [];
+    const d = validDeps.length === 0 ? 0 : 1 + Math.max(...validDeps.map(getDepth));
+    visiting.delete(name);
+    depthMemo.set(name, d);
+    return d;
   }
 
-  // Split large layers (e.g. capability with 15 repos) into 2 balanced columns
-  const columns: Array<{ layer: OrgLayer; label: string; items: DepRepoEntry[] }> = [];
-  for (const layer of LAYER_ORDER) {
-    const items = byLayer.get(layer) ?? [];
+  const byDepth = new Map<number, DepRepoEntry[]>();
+  for (const r of deps.repos) {
+    const d = getDepth(r.name);
+    let bucket = byDepth.get(d);
+    if (!bucket) {
+      bucket = [];
+      byDepth.set(d, bucket);
+    }
+    bucket.push(r);
+  }
+
+  const layerRank = (l: OrgLayer) => {
+    const idx = LAYER_ORDER.indexOf(l);
+    return idx === -1 ? LAYER_ORDER.length : idx;
+  };
+
+  const dominantLayer = (items: DepRepoEntry[]): OrgLayer => {
+    const counts = new Map<OrgLayer, number>();
+    for (const r of items) counts.set(r.layer, (counts.get(r.layer) ?? 0) + 1);
+    let best: OrgLayer = items[0]?.layer ?? 'capability';
+    let bestCount = -1;
+    for (const [l, c] of counts) {
+      if (c > bestCount) {
+        best = l;
+        bestCount = c;
+      }
+    }
+    return best;
+  };
+
+  // True left-to-right topological columns: every upstream dep strictly sits left of every dependent.
+  // Large depth buckets are split into balanced consecutive sub-columns (no intra-depth edges exist).
+  const sortedDepths = Array.from(byDepth.keys()).sort((a, b) => a - b);
+  const columns: Array<{ depth: number; layer: OrgLayer; label: string; items: DepRepoEntry[] }> = [];
+
+  for (const d of sortedDepths) {
+    const items = (byDepth.get(d) ?? []).sort((a, b) => {
+      const lr = layerRank(a.layer) - layerRank(b.layer);
+      if (lr !== 0) return lr;
+      const ea = isExternalOrg(a, deps.org) ? 1 : 0;
+      const eb = isExternalOrg(b, deps.org) ? 1 : 0;
+      if (ea !== eb) return ea - eb;
+      return a.name.localeCompare(b.name);
+    });
     if (items.length === 0) continue;
-    if (items.length > 8) {
-      const mid = Math.ceil(items.length / 2);
-      columns.push({ layer, label: `${layer} (1/2)`, items: items.slice(0, mid) });
-      columns.push({ layer, label: `${layer} (2/2)`, items: items.slice(mid) });
+
+    if (items.length > maxNodesPerCol) {
+      const numSubCols = Math.ceil(items.length / maxNodesPerCol);
+      const chunkSize = Math.ceil(items.length / numSubCols);
+      for (let si = 0; si < numSubCols; si++) {
+        const chunk = items.slice(si * chunkSize, (si + 1) * chunkSize);
+        if (chunk.length === 0) continue;
+        columns.push({
+          depth: d,
+          layer: dominantLayer(chunk),
+          label: `DEPTH ${d} (${si + 1}/${numSubCols})`,
+          items: chunk,
+        });
+      }
     } else {
-      columns.push({ layer, label: layer, items });
+      columns.push({
+        depth: d,
+        layer: dominantLayer(items),
+        label: `DEPTH ${d}`,
+        items,
+      });
     }
   }
 
   const maxRows = Math.max(1, ...columns.map((c) => c.items.length));
   const contentH = maxRows * nodeH + (maxRows - 1) * rowGap;
-  const width = padX * 2 + columns.length * nodeW + (columns.length - 1) * colGap;
+  const width = padX * 2 + columns.length * nodeW + Math.max(0, columns.length - 1) * colGap;
   const height = padTop + contentH + padBottom;
 
   const nodes: DagNodePos[] = [];
@@ -165,7 +241,7 @@ function computeLayeredDagLayout(deps: DepsManifest): {
 
   columns.forEach((col, ci) => {
     const x = padX + ci * (nodeW + colGap);
-    headers.push({ label: col.label.toUpperCase(), x: x + nodeW / 2, layer: col.layer });
+    headers.push({ label: col.label, x: x + nodeW / 2, layer: col.layer });
     const colH = col.items.length * nodeH + (col.items.length - 1) * rowGap;
     const startY = padTop + Math.round((contentH - colH) / 2);
     col.items.forEach((repo, ri) => {
@@ -175,6 +251,7 @@ function computeLayeredDagLayout(deps: DepsManifest): {
         y: startY + ri * (nodeH + rowGap),
         w: nodeW,
         h: nodeH,
+        depth: col.depth,
       });
     });
   });
@@ -209,7 +286,7 @@ export function renderOrgDashboardHtml(
       const y1 = a.y + a.h / 2;
       const x2 = b.x;
       const y2 = b.y + b.h / 2;
-      const dx = Math.max(28, Math.abs(x2 - x1) * 0.45);
+      const dx = Math.max(24, (x2 - x1) * 0.45);
       const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
       return `<path class="dag-edge" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="${d}" />`;
     })
@@ -219,13 +296,21 @@ export function renderOrgDashboardHtml(
   const svgNodes = layout.nodes
     .map((n) => {
       const color = LAYER_COLORS[n.repo.layer];
-      const label = n.repo.name.length > 21 ? `${n.repo.name.slice(0, 20)}…` : n.repo.name;
-      return `<g class="dag-node" data-repo="${esc(n.repo.name)}" data-layer="${esc(n.repo.layer)}" transform="translate(${n.x},${n.y})">
+      const org = getRepoOrg(n.repo, deps.org);
+      const external = isExternalOrg(n.repo, deps.org);
+      const orgPillLabel = org.length > 12 ? `${org.slice(0, 11)}…` : org;
+      const pillW = Math.min(88, orgPillLabel.length * 5.6 + 12);
+      const maxChars = external ? Math.max(12, Math.floor((n.w - pillW - 24) / 7.0)) : 28;
+      const label = n.repo.name.length > maxChars ? `${n.repo.name.slice(0, maxChars - 1)}…` : n.repo.name;
+      const orgPill = external
+        ? `\n        <rect class="org-pill-bg" x="${n.w - pillW - 6}" y="6" width="${pillW}" height="15" rx="7" ry="7" />\n        <text x="${n.w - pillW / 2 - 6}" y="16.5" text-anchor="middle" class="org-pill-txt">${esc(orgPillLabel)}</text>`
+        : '';
+      return `<g class="dag-node${external ? ' external-org' : ''}" data-repo="${esc(n.repo.name)}" data-layer="${esc(n.repo.layer)}" data-org="${esc(org)}" data-depth="${n.depth}" transform="translate(${n.x},${n.y})">
         <rect class="node-bg" width="${n.w}" height="${n.h}" rx="7" ry="7" />
-        <rect class="node-accent" width="5" height="${n.h}" rx="2" fill="${color}" />
-        <text x="13" y="17" class="node-title">${esc(label)}</text>
-        <text x="13" y="31" class="node-sub">${esc(n.repo.layer)} · ${esc(n.repo.commit)}</text>
-        <title>${esc(n.repo.name)} (${esc(n.repo.layer)}) — ${esc(n.repo.version)}${n.repo.notes ? ` | ${esc(n.repo.notes)}` : ''}</title>
+        <rect class="node-accent" width="5" height="${n.h}" rx="2" fill="${color}" />${orgPill}
+        <text x="13" y="18" class="node-title">${esc(label)}</text>
+        <text x="13" y="34" class="node-sub">${esc(n.repo.layer)} · d${n.depth} · ${esc(n.repo.commit)}</text>
+        <title>${esc(n.repo.repo)} (${esc(n.repo.layer)}, depth ${n.depth}) — ${esc(n.repo.version)}${n.repo.notes ? ` | ${esc(n.repo.notes)}` : ''}</title>
       </g>`;
     })
     .join('\n      ');
@@ -233,12 +318,14 @@ export function renderOrgDashboardHtml(
   const rows = deps.repos
     .map((r) => {
       const downstream = graph.dependents[r.name] ?? [];
-      const searchBlob = [r.name, r.repo, r.capabilityId, r.layer, r.commit, r.version, ...r.dependsOn, ...downstream]
+      const org = getRepoOrg(r, deps.org);
+      const external = isExternalOrg(r, deps.org);
+      const searchBlob = [r.name, r.repo, org, r.capabilityId, r.layer, r.commit, r.version, ...r.dependsOn, ...downstream]
         .join(' ')
         .toLowerCase();
-      return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-search="${esc(searchBlob)}">
+      return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-org="${esc(org)}" data-search="${esc(searchBlob)}">
         <td>
-          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>${external ? ` <span class="org-badge" title="Cross-org repository: ${esc(org)}">${esc(org)}</span>` : ''}
           <div class="cap-id">${esc(r.capabilityId)}</div>${r.notes ? `\n          <div class="cap-id" title="${esc(r.notes)}">${esc(r.notes)}</div>` : ''}
         </td>
         <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
@@ -274,6 +361,8 @@ export function renderOrgDashboardHtml(
     repos: deps.repos.map((r) => ({
       name: r.name,
       repo: r.repo,
+      org: getRepoOrg(r, deps.org),
+      external: isExternalOrg(r, deps.org),
       layer: r.layer,
       version: r.version,
       commit: r.commit,
@@ -317,7 +406,7 @@ export function renderOrgDashboardHtml(
   }
   .dag-info strong { color: #f8fafc; }
   .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 99px; margin-right: 4px; vertical-align: middle; }
-  .dag-stage { position: relative; width: 100%; height: 470px; overflow: hidden; cursor: grab; background: radial-gradient(circle at 50% 0%, #162238 0%, #0b1220 100%); }
+  .dag-stage { position: relative; width: 100%; height: 540px; overflow: hidden; cursor: grab; background: radial-gradient(circle at 50% 0%, #162238 0%, #0b1220 100%); }
   .dag-stage.dragging { cursor: grabbing; }
   #dag-svg { width: 100%; height: 100%; display: block; user-select: none; }
   .dag-col-hdr { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
@@ -327,13 +416,17 @@ export function renderOrgDashboardHtml(
   .dag-edge.down { stroke: #10b981; stroke-width: 2.3; stroke-opacity: 0.95; }
   .dag-node { cursor: pointer; transition: opacity 0.15s; }
   .dag-node .node-bg { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
+  .dag-node.external-org .node-bg { stroke: #a78bfa; stroke-width: 1.5; stroke-dasharray: 4 2; }
   .dag-node:hover .node-bg { stroke: #38bdf8; fill: #24344d; }
   .dag-node.dim { opacity: 0.18; }
-  .dag-node.selected .node-bg { stroke: #38bdf8; stroke-width: 2.4; fill: #16324f; }
-  .dag-node.up .node-bg { stroke: #f59e0b; stroke-width: 1.8; }
-  .dag-node.down .node-bg { stroke: #10b981; stroke-width: 1.8; }
+  .dag-node.selected .node-bg { stroke: #38bdf8; stroke-width: 2.4; fill: #16324f; stroke-dasharray: none; }
+  .dag-node.up .node-bg { stroke: #f59e0b; stroke-width: 1.8; stroke-dasharray: none; }
+  .dag-node.down .node-bg { stroke: #10b981; stroke-width: 1.8; stroke-dasharray: none; }
   .node-title { fill: #f8fafc; font-size: 11.5px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
   .node-sub { fill: #94a3b8; font-size: 9.5px; font-family: ui-monospace, Consolas, monospace; }
+  .org-pill-bg { fill: rgba(139, 92, 246, 0.22); stroke: #a78bfa; stroke-width: 0.8; }
+  .org-pill-txt { fill: #ddd6fe; font-size: 8.5px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+  .org-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 99px; font-size: 10px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; background: rgba(139, 92, 246, 0.18); border: 1px solid #a78bfa; color: #ddd6fe; vertical-align: middle; }
 
   .filter-bar {
     display: grid; grid-template-columns: 1.6fr 200px auto auto; gap: 10px; align-items: center;
@@ -377,10 +470,10 @@ export function renderOrgDashboardHtml(
   .actions-badge:hover .ab-v { background: #16a34a; }
 
   .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .ledger-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; }
-  .ledger-card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .ledger-card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700; }
-  .ledger-api-link { font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: #38bdf8; }
+  .ledger-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 16px; min-width: 0; }
+  .ledger-card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; min-width: 0; flex-wrap: nowrap; }
+  .ledger-card-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ledger-api-link { font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: #38bdf8; flex-shrink: 0; white-space: nowrap; }
   .ledger-metric { font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 3px; }
   .ledger-meta { font-size: 12px; color: #94a3b8; }
   .mirror-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -620,7 +713,7 @@ export function renderOrgDashboardHtml(
     const info = repoMap.get(selectedRepo);
     if (info) {
       infoBar.innerHTML =
-        '<span><strong>' + info.name + '</strong> (' + info.layer + ')</span>' +
+        '<span><strong>' + info.name + '</strong>' + (info.external ? ' <span class="org-badge">' + info.org + '</span>' : '') + ' (' + info.layer + ')</span>' +
         '<span><span class="legend-dot" style="background:#f59e0b"></span>Upstream: <strong>' + upSet.size + '</strong></span>' +
         '<span><span class="legend-dot" style="background:#10b981"></span>Downstream: <strong>' + downSet.size + '</strong></span>' +
         '<a href="https://github.com/' + info.repo + '" target="_blank" rel="noopener">GitHub ↗</a>' +
