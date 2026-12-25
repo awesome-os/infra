@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T00:53:02.342Z",
+  "updatedAt": "2026-12-25T00:54:46.530Z",
   "repos": [
     {
       "name": ".github",
@@ -931,6 +931,220 @@
       ],
       "commit": "6182e10",
       "version": "0.0.0-td82dfa40.0de0e462.5a561340.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "osmium-browser",
+      "repo": "awesome-os/osmium-browser",
+      "capabilityId": "io.github.awesome-os.osmium-browser",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-sectium-browser",
+        "cap-electron"
+      ],
+      "commit": "c500f1f",
+      "version": "0.0.0-tb7a1a9e8.54e7e420.c5df1031.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "win-omarchy",
+      "repo": "awesome-os/win-omarchy",
+      "capabilityId": "io.github.awesome-os.win-omarchy",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "cap-wm"
+      ],
+      "commit": "57bcb9f",
+      "version": "0.0.0-te03b1daf.a281178e.f2f0741a.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "omarchy-task-manager",
+      "repo": "awesome-os/omarchy-task-manager",
+      "capabilityId": "io.github.awesome-os.omarchy-task-manager",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "ec14701",
+      "version": "0.0.0-t0104276d.311c59c7.2fcc0cc8.0",
+      "zone": "runtime",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "chromium-baseline",
+      "repo": "awesome-os/chromium-baseline",
+      "capabilityId": "io.github.awesome-os.chromium-baseline",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "ea906d5",
+      "version": "0.0.0-t32388650.9c38a7c7.2f03f4be.0",
+      "zone": "toolchain",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "agent-platform",
+      "repo": "awesome-os/agent-platform",
+      "capabilityId": "io.github.awesome-os.agent-platform",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "49c27fb",
+      "version": "0.0.0-ta49364f6.826f9fc3.b96788bf.0",
+      "zone": "runtime",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "ai-colibri",
+      "repo": "awesome-os/ai-colibri",
+      "capabilityId": "io.github.awesome-os.ai-colibri",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "c223690",
+      "version": "0.0.0-t2d5f0567.100b3ca8.0147fc8c.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "ai-llama-cpp",
+      "repo": "awesome-os/ai-llama-cpp",
+      "capabilityId": "io.github.awesome-os.ai-llama-cpp",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "ff05912",
+      "version": "0.0.0-tcbdd1eb7.9be033d3.d6c617bb.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "ai-vllm",
+      "repo": "awesome-os/ai-vllm",
+      "capabilityId": "io.github.awesome-os.ai-vllm",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "a408480",
+      "version": "0.0.0-tb5b23305.595621e1.ff6169ca.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "aos-vm-demos",
+      "repo": "awesome-os/aos-vm-demos",
+      "capabilityId": "io.github.awesome-os.aos-vm-demos",
+      "layer": "edition",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "aos-vm"
+      ],
+      "commit": "09525f5",
+      "version": "0.0.0-t78eebe34.9338ca67.5073c962.0",
+      "zone": "runtime",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "aos-inceptum",
+      "repo": "awesome-os/aos-inceptum",
+      "capabilityId": "io.github.awesome-os.aos-inceptum",
+      "layer": "edition",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "3f43a21",
+      "version": "0.0.0-tcb235f08.7b5c849c.86b960ee.0",
+      "zone": "runtime",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "e2e-tests",
+      "repo": "awesome-os/e2e-tests",
+      "capabilityId": "io.github.awesome-os.e2e-tests",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "8a3a3c0",
+      "version": "0.0.0-t816f25ab.3c200d3b.3c4e0342.0",
+      "zone": "toolchain",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "awesome-oci",
+      "repo": "awesome-os/awesome-oci",
+      "capabilityId": "io.github.awesome-os.awesome-oci",
+      "layer": "toolchain",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "6a734e2",
+      "version": "0.0.0-t3066e38f.380ff48c.a191bf6e.0",
+      "zone": "toolchain",
+      "plane": "abi",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+    },
+    {
+      "name": "rolling-base",
+      "repo": "awesome-os/rolling-base",
+      "capabilityId": "io.github.awesome-os.rolling-base",
+      "layer": "distro",
+      "dependsOn": [
+        ".github",
+        "buildchain",
+        "kernel-linux",
+        "ttfx-bootloader"
+      ],
+      "commit": "ce1df6b",
+      "version": "0.0.0-t665935d8.267808bd.bc578049.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
