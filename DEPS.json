@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T10:52:00.000Z",
+  "updatedAt": "2026-12-25T10:58:13.214Z",
   "repos": [
     {
       "name": ".github",
@@ -1160,17 +1160,32 @@
         "buildchain",
         "cap-stealify-rings"
       ],
-      "commit": "773c409",
+      "commit": "3b42757",
       "version": "0.0.0-t83251743.3d690ff6.517cde99.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
       "status": "active",
-      "notes": "WASI Preview 1 unified entrypoint complete (6d0129c/773c409); standalone C11 shim & stealify-b8g.node loader interface ready; target-tuple/triplet schema platform(compileroptimizertarget)-os-arch aligned. Native OS io_uring/IOCP addon compilation is Phase 2.",
-      "plannedDependents": [
-        "cap-b8g-wasi-web"
-      ]
+      "notes": "WASI Preview 1 unified entrypoint complete (6d0129c/773c409) + Phase 2 C11 atomic ring, headerless N-API wrapper & pure Clang loader (3b42757). Platform queue hooks are labeled stubs (nativeKernelQueue: false)."
+    },
+    {
+      "name": "cap-b8g-wasi-web",
+      "repo": "awesome-os/cap-b8g-wasi-web",
+      "capabilityId": "io.github.awesome-os.cap-b8g-wasi-web",
+      "layer": "capability",
+      "dependsOn": [
+        ".github",
+        "cap-uv-arena"
+      ],
+      "commit": "8546ec5",
+      "version": "0.0.0-tf2cde25e.1d0a2863.bbbe22f2.0",
+      "zone": "runtime",
+      "plane": "core",
+      "specialize": true,
+      "defaultProfile": "web(wasm32-simd)-wasi-wasm32",
+      "status": "active",
+      "notes": "Zero node:* browser/WebWorker host closing the circle with cap-uv-arena WASI Preview 1 unified entrypoint and /b8g VFS."
     }
   ]
 }
