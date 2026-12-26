@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T11:49:06.001Z",
+  "generatedAt": "2026-12-26T07:37:54.501Z",
   "totals": {
     "repos": 81,
-    "averageScore": 83.7,
+    "averageScore": 84.7,
     "byOrg": {
       "awesome-os": 71,
       "stealify": 9,
       "dockerimages": 1
     },
     "byGrade": {
-      "S": 9,
+      "S": 10,
       "A": 40,
-      "B": 29,
-      "C": 3,
+      "B": 31,
+      "C": 0,
       "F": 0
     },
     "byKind": {
       "org": 3,
-      "toolchain": 16,
+      "toolchain": 15,
       "boot": 3,
       "kernel": 4,
       "capability": 24,
       "edition": 6,
       "distro": 2,
       "service": 17,
-      "spec-placeholder": 3,
+      "spec-placeholder": 4,
       "upstream-fork": 1,
       "mirror": 2
     }
@@ -1841,23 +1841,22 @@
       "abi": null,
       "targetTuple": "x86_64-v3-b8g_v1@dispatch",
       "dependsOnCount": 2,
-      "downstreamCount": 0,
+      "downstreamCount": 1,
       "labels": [
         "org:awesome-os",
         "kind:toolchain",
         "status:active",
-        "grade:C",
+        "grade:B",
         "release:legacy",
-        "graph:island",
+        "graph:connected",
         "zone:toolchain",
         "plane:abi",
         "profile:x86_64-v3-b8g_v1@dispatch"
       ],
-      "qualityScore": 60,
-      "grade": "C",
+      "qualityScore": 80,
+      "grade": "B",
       "gaps": [
-        "missing-semver-triplet",
-        "graph-island"
+        "missing-semver-triplet"
       ]
     },
     {
@@ -2316,21 +2315,20 @@
       "hasTriplet": false,
       "abi": null,
       "targetTuple": null,
-      "dependsOnCount": 1,
+      "dependsOnCount": 2,
       "downstreamCount": 0,
       "labels": [
         "org:dockerimages",
         "kind:toolchain",
         "status:active",
-        "grade:C",
+        "grade:B",
         "release:legacy",
-        "graph:island"
+        "graph:connected"
       ],
-      "qualityScore": 60,
-      "grade": "C",
+      "qualityScore": 80,
+      "grade": "B",
       "gaps": [
-        "missing-semver-triplet",
-        "graph-island"
+        "missing-semver-triplet"
       ]
     },
     {
@@ -2567,8 +2565,8 @@
       "org": "stealify",
       "urn": "urn:b8g:cap:stealify/stealify-get@14489ed",
       "capabilityId": "com.github.stealify.stealify-get",
-      "kind": "toolchain",
-      "status": "active",
+      "kind": "spec-placeholder",
+      "status": "spec-placeholder",
       "commit": "14489ed",
       "version": "0.0.0",
       "hasTriplet": false,
@@ -2578,18 +2576,15 @@
       "downstreamCount": 0,
       "labels": [
         "org:stealify",
-        "kind:toolchain",
-        "status:active",
-        "grade:C",
+        "kind:spec-placeholder",
+        "status:spec-placeholder",
+        "grade:S",
         "release:legacy",
-        "graph:island"
+        "graph:connected"
       ],
-      "qualityScore": 60,
-      "grade": "C",
-      "gaps": [
-        "missing-semver-triplet",
-        "graph-island"
-      ]
+      "qualityScore": 100,
+      "grade": "S",
+      "gaps": []
     }
   ]
 }

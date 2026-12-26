@@ -1316,8 +1316,8 @@
       ],
       "commit": "14489ed",
       "version": "0.0.0",
-      "status": "active",
-      "notes": "Stealify deployment pull utility."
+      "status": "spec-placeholder",
+      "notes": "Placeholder repo only (.github, LICENSE, README.md); no package.json/manifest.json/source code."
     },
     {
       "name": "dockerimages/awesome-os",
@@ -1325,12 +1325,13 @@
       "capabilityId": "io.github.dockerimages.awesome-os",
       "layer": "toolchain",
       "dependsOn": [
-        ".github"
+        ".github",
+        "holo-v11"
       ],
       "commit": "b960ca4",
       "version": "0.0.0",
       "status": "active",
-      "notes": "Legacy Docker/OCI build & GitHub runner containers (9 base images + 16 stacks) keeping awesome-os org Docker-free."
+      "notes": "Legacy Docker/OCI build & GitHub runner containers (9 base images + 16 stacks) keeping awesome-os org Docker-free. README maps all 25 images 1:1 from awesome-os/holo-v11/index/holo-compiler-lockfile.json; release tag v11-oci-latest (no package.json/manifest.json SemVer-Triplet)."
     },
     {
       "name": "universal-git",
