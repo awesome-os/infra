@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T11:49:05.945Z",
+  "updatedAt": "2026-12-26T12:50:37.544Z",
   "repos": [
     {
       "name": ".github",
@@ -10,7 +10,7 @@
       "capabilityId": "io.github.awesome-os.org-workflows",
       "layer": "org",
       "dependsOn": [],
-      "commit": "611580f",
+      "commit": "9d24b60",
       "version": "0.0.0",
       "zone": "org",
       "plane": null,
@@ -256,7 +256,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "64696ff",
+      "commit": "1113707",
       "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -272,8 +272,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "8a03eb0",
-      "version": "0.0.0-tc91abcd5.c9a425c5.84b6dba8.0",
+      "commit": "459811b",
+      "version": "0.0.0-t58da78f5.c9a425c5.84b6dba8.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -290,7 +290,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "2da877a",
+      "commit": "0a2aa17",
       "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -323,7 +323,7 @@
         "buildchain",
         "capability-redirector"
       ],
-      "commit": "d08720b",
+      "commit": "62b8629",
       "version": "0.0.0-t0ec0c7a2.d252e317.d14128b5.0",
       "zone": "runtime",
       "plane": "policy",
@@ -564,7 +564,7 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "152da8d",
+      "commit": "d2f0f69",
       "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
       "zone": "runtime",
       "plane": "core",
@@ -589,7 +589,7 @@
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "9d49fdd",
+      "commit": "4fc5194",
       "version": "0.0.0-td8692087.88b4612e.0e25daf7.0",
       "zone": "product",
       "plane": null,
@@ -674,7 +674,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "6f4f651",
+      "commit": "fb36d4f",
       "version": "0.0.0-t69d7a6d1.3c841ca9.fad95197.0",
       "zone": "runtime",
       "plane": "core",
@@ -690,7 +690,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "5bf107a",
+      "commit": "d2f2478",
       "version": "0.0.0-taf89e21a.6676b9a9.18c1ffb6.0",
       "zone": "toolchain",
       "plane": "core",
@@ -706,7 +706,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "1e32b5a",
+      "commit": "a2cd5ce",
       "version": "0.0.0-t07fc4f81.32d7776e.3931d97c.0",
       "zone": "runtime",
       "plane": "core",
@@ -722,7 +722,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "62df625",
+      "commit": "83a1cc2",
       "version": "0.0.0-ta0c9fb67.1535e45a.b249c323.0",
       "zone": "toolchain",
       "plane": "core",
@@ -738,7 +738,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "4913f35",
+      "commit": "c770704",
       "version": "0.0.0-te2175b1c.b554130c.b7f46f92.0",
       "zone": "toolchain",
       "plane": "core",
@@ -755,7 +755,7 @@
         "buildchain"
       ],
       "commit": "5678afe",
-      "version": "0.0.0-tfe905f79.0e00e006.19fb5c24.0",
+      "version": "0.1.0",
       "zone": "boot",
       "plane": null,
       "specialize": false,
@@ -874,8 +874,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "eed953c",
-      "version": "0.0.0-t99b52f35.32393d2f.fcefb4e8.0",
+      "commit": "a6062ff",
+      "version": "0.0.0-tbb46ca98.8e8188ed.d27a4746.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
@@ -890,7 +890,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "3ce516b",
+      "commit": "0ca32a6",
       "version": "11.0.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -924,7 +924,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "e2419c3",
+      "commit": "ad00809",
       "version": "0.0.0-t7d80337a.f0d5669e.97975ab0.0",
       "zone": "toolchain",
       "plane": "policy",
@@ -992,7 +992,7 @@
         "buildchain"
       ],
       "commit": "ec14701",
-      "version": "0.0.0-t0104276d.311c59c7.2fcc0cc8.0",
+      "version": "0.4.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
@@ -1024,7 +1024,7 @@
         "buildchain"
       ],
       "commit": "49c27fb",
-      "version": "0.0.0-ta49364f6.826f9fc3.b96788bf.0",
+      "version": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
@@ -1173,7 +1173,7 @@
         "buildchain",
         "cap-stealify-rings"
       ],
-      "commit": "3b42757",
+      "commit": "3860050",
       "version": "0.0.0-t83251743.3d690ff6.517cde99.0",
       "zone": "runtime",
       "plane": "core",
@@ -1191,7 +1191,7 @@
         ".github",
         "cap-uv-arena"
       ],
-      "commit": "8546ec5",
+      "commit": "79d1591",
       "version": "0.0.0-tf2cde25e.1d0a2863.bbbe22f2.0",
       "zone": "runtime",
       "plane": "core",
@@ -1301,7 +1301,7 @@
       "dependsOn": [
         "stealify/b8g"
       ],
-      "commit": "79ff32b",
+      "commit": "5723c3b",
       "version": "0.0.0",
       "status": "mirror",
       "notes": "Public curated B8P release mirror."
@@ -1314,7 +1314,7 @@
       "dependsOn": [
         "stealify/.github"
       ],
-      "commit": "14489ed",
+      "commit": "121f90b",
       "version": "0.0.0",
       "status": "spec-placeholder",
       "notes": "Placeholder repo only (.github, LICENSE, README.md); no package.json/manifest.json/source code."
@@ -1342,7 +1342,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "e67bd6c",
+      "commit": "30af326",
       "version": "0.0.0-t00000001.00000001.00000001.0",
       "zone": "toolchain",
       "plane": "core",

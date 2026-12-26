@@ -1,9 +1,12 @@
 {
   "org": "awesome-os",
-  "repoCount": 38,
+  "repoCount": 81,
   "buildOrder": [
     ".github",
+    "stealify/.github",
     "buildchain",
+    "stealify/b8g",
+    "stealify/stealify-get",
     "ttfx-bootloader",
     "kernel-patches",
     "cap-hw-detect",
@@ -22,6 +25,35 @@
     "cap-wm",
     "cap-oser-composer",
     "cap-nt",
+    "cap-vm-primitives",
+    "cap-npm-debloat",
+    "cap-stealify-rings",
+    "cap-stealify-lint",
+    "cap-holo-compiler",
+    "cas-netboot",
+    "init",
+    "t2linux-baseline",
+    "B8G",
+    "Osmium",
+    "UGDF",
+    "react-native-ugdf",
+    "cap-interactiv-presentation-stream-integration",
+    "holo-v11",
+    "github-runner",
+    "maintenance-workflows",
+    "aos-vm",
+    "omarchy-task-manager",
+    "chromium-baseline",
+    "agent-platform",
+    "ai-colibri",
+    "ai-llama-cpp",
+    "ai-vllm",
+    "aos-inceptum",
+    "e2e-tests",
+    "awesome-oci",
+    "universal-git",
+    "stealify/modules",
+    "stealify/com.github.stealify.b8p.releases",
     "kernel-linux",
     "cap-scheduler",
     "cap-game-dna",
@@ -30,16 +62,27 @@
     "cap-forensic",
     "cap-pacwiz",
     "cap-desktop",
+    "win-omarchy",
+    "cap-uv-arena",
+    "dockerimages/awesome-os",
+    "aos-vm-demos",
+    "stealify/stealify",
     "cap-installer",
     "cap-recovery",
+    "rolling-base",
     "edition-server",
     "edition-handheld",
     "cap-sectium-browser",
     "cap-electron",
     "cap-oversight",
+    "cap-b8g-wasi-web",
+    "stealify/browser-sdk",
+    "stealify/lang",
     "edition-forensic-lab",
     "edition-desktop",
-    "distro"
+    "distro",
+    "osmium-browser",
+    "stealify/node"
   ],
   "edges": [
     {
@@ -557,6 +600,354 @@
     {
       "from": "buildchain",
       "to": "cap-nt"
+    },
+    {
+      "from": ".github",
+      "to": "cap-vm-primitives"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-vm-primitives"
+    },
+    {
+      "from": ".github",
+      "to": "cap-npm-debloat"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-npm-debloat"
+    },
+    {
+      "from": ".github",
+      "to": "cap-stealify-rings"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-stealify-rings"
+    },
+    {
+      "from": ".github",
+      "to": "cap-stealify-lint"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-stealify-lint"
+    },
+    {
+      "from": ".github",
+      "to": "cap-holo-compiler"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-holo-compiler"
+    },
+    {
+      "from": ".github",
+      "to": "cas-netboot"
+    },
+    {
+      "from": "buildchain",
+      "to": "cas-netboot"
+    },
+    {
+      "from": ".github",
+      "to": "init"
+    },
+    {
+      "from": "buildchain",
+      "to": "init"
+    },
+    {
+      "from": ".github",
+      "to": "t2linux-baseline"
+    },
+    {
+      "from": "buildchain",
+      "to": "t2linux-baseline"
+    },
+    {
+      "from": ".github",
+      "to": "B8G"
+    },
+    {
+      "from": "buildchain",
+      "to": "B8G"
+    },
+    {
+      "from": ".github",
+      "to": "Osmium"
+    },
+    {
+      "from": "buildchain",
+      "to": "Osmium"
+    },
+    {
+      "from": ".github",
+      "to": "UGDF"
+    },
+    {
+      "from": "buildchain",
+      "to": "UGDF"
+    },
+    {
+      "from": ".github",
+      "to": "react-native-ugdf"
+    },
+    {
+      "from": "buildchain",
+      "to": "react-native-ugdf"
+    },
+    {
+      "from": ".github",
+      "to": "cap-interactiv-presentation-stream-integration"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-interactiv-presentation-stream-integration"
+    },
+    {
+      "from": ".github",
+      "to": "holo-v11"
+    },
+    {
+      "from": "buildchain",
+      "to": "holo-v11"
+    },
+    {
+      "from": ".github",
+      "to": "github-runner"
+    },
+    {
+      "from": "buildchain",
+      "to": "github-runner"
+    },
+    {
+      "from": ".github",
+      "to": "maintenance-workflows"
+    },
+    {
+      "from": "buildchain",
+      "to": "maintenance-workflows"
+    },
+    {
+      "from": ".github",
+      "to": "aos-vm"
+    },
+    {
+      "from": "buildchain",
+      "to": "aos-vm"
+    },
+    {
+      "from": ".github",
+      "to": "osmium-browser"
+    },
+    {
+      "from": "buildchain",
+      "to": "osmium-browser"
+    },
+    {
+      "from": "cap-sectium-browser",
+      "to": "osmium-browser"
+    },
+    {
+      "from": "cap-electron",
+      "to": "osmium-browser"
+    },
+    {
+      "from": ".github",
+      "to": "win-omarchy"
+    },
+    {
+      "from": "buildchain",
+      "to": "win-omarchy"
+    },
+    {
+      "from": "cap-wm",
+      "to": "win-omarchy"
+    },
+    {
+      "from": ".github",
+      "to": "omarchy-task-manager"
+    },
+    {
+      "from": "buildchain",
+      "to": "omarchy-task-manager"
+    },
+    {
+      "from": ".github",
+      "to": "chromium-baseline"
+    },
+    {
+      "from": "buildchain",
+      "to": "chromium-baseline"
+    },
+    {
+      "from": ".github",
+      "to": "agent-platform"
+    },
+    {
+      "from": "buildchain",
+      "to": "agent-platform"
+    },
+    {
+      "from": ".github",
+      "to": "ai-colibri"
+    },
+    {
+      "from": "buildchain",
+      "to": "ai-colibri"
+    },
+    {
+      "from": ".github",
+      "to": "ai-llama-cpp"
+    },
+    {
+      "from": "buildchain",
+      "to": "ai-llama-cpp"
+    },
+    {
+      "from": ".github",
+      "to": "ai-vllm"
+    },
+    {
+      "from": "buildchain",
+      "to": "ai-vllm"
+    },
+    {
+      "from": ".github",
+      "to": "aos-vm-demos"
+    },
+    {
+      "from": "buildchain",
+      "to": "aos-vm-demos"
+    },
+    {
+      "from": "aos-vm",
+      "to": "aos-vm-demos"
+    },
+    {
+      "from": ".github",
+      "to": "aos-inceptum"
+    },
+    {
+      "from": "buildchain",
+      "to": "aos-inceptum"
+    },
+    {
+      "from": ".github",
+      "to": "e2e-tests"
+    },
+    {
+      "from": "buildchain",
+      "to": "e2e-tests"
+    },
+    {
+      "from": ".github",
+      "to": "awesome-oci"
+    },
+    {
+      "from": "buildchain",
+      "to": "awesome-oci"
+    },
+    {
+      "from": ".github",
+      "to": "rolling-base"
+    },
+    {
+      "from": "buildchain",
+      "to": "rolling-base"
+    },
+    {
+      "from": "kernel-linux",
+      "to": "rolling-base"
+    },
+    {
+      "from": "ttfx-bootloader",
+      "to": "rolling-base"
+    },
+    {
+      "from": ".github",
+      "to": "cap-uv-arena"
+    },
+    {
+      "from": "buildchain",
+      "to": "cap-uv-arena"
+    },
+    {
+      "from": "cap-stealify-rings",
+      "to": "cap-uv-arena"
+    },
+    {
+      "from": ".github",
+      "to": "cap-b8g-wasi-web"
+    },
+    {
+      "from": "cap-uv-arena",
+      "to": "cap-b8g-wasi-web"
+    },
+    {
+      "from": "stealify/.github",
+      "to": "stealify/b8g"
+    },
+    {
+      "from": "stealify/b8g",
+      "to": "stealify/modules"
+    },
+    {
+      "from": "stealify/b8g",
+      "to": "stealify/stealify"
+    },
+    {
+      "from": "stealify/modules",
+      "to": "stealify/stealify"
+    },
+    {
+      "from": "stealify/b8g",
+      "to": "stealify/browser-sdk"
+    },
+    {
+      "from": "stealify/stealify",
+      "to": "stealify/browser-sdk"
+    },
+    {
+      "from": "stealify/stealify",
+      "to": "stealify/lang"
+    },
+    {
+      "from": "stealify/b8g",
+      "to": "stealify/node"
+    },
+    {
+      "from": "stealify/stealify",
+      "to": "stealify/node"
+    },
+    {
+      "from": "stealify/lang",
+      "to": "stealify/node"
+    },
+    {
+      "from": "stealify/b8g",
+      "to": "stealify/com.github.stealify.b8p.releases"
+    },
+    {
+      "from": "stealify/.github",
+      "to": "stealify/stealify-get"
+    },
+    {
+      "from": ".github",
+      "to": "dockerimages/awesome-os"
+    },
+    {
+      "from": "holo-v11",
+      "to": "dockerimages/awesome-os"
+    },
+    {
+      "from": ".github",
+      "to": "universal-git"
+    },
+    {
+      "from": "buildchain",
+      "to": "universal-git"
     }
   ],
   "dependents": {
@@ -597,7 +988,41 @@
       "cap-sectium-browser",
       "cap-oser-composer",
       "cap-electron",
-      "cap-nt"
+      "cap-nt",
+      "cap-vm-primitives",
+      "cap-npm-debloat",
+      "cap-stealify-rings",
+      "cap-stealify-lint",
+      "cap-holo-compiler",
+      "cas-netboot",
+      "init",
+      "t2linux-baseline",
+      "B8G",
+      "Osmium",
+      "UGDF",
+      "react-native-ugdf",
+      "cap-interactiv-presentation-stream-integration",
+      "holo-v11",
+      "github-runner",
+      "maintenance-workflows",
+      "aos-vm",
+      "osmium-browser",
+      "win-omarchy",
+      "omarchy-task-manager",
+      "chromium-baseline",
+      "agent-platform",
+      "ai-colibri",
+      "ai-llama-cpp",
+      "ai-vllm",
+      "aos-vm-demos",
+      "aos-inceptum",
+      "e2e-tests",
+      "awesome-oci",
+      "rolling-base",
+      "cap-uv-arena",
+      "cap-b8g-wasi-web",
+      "dockerimages/awesome-os",
+      "universal-git"
     ],
     "buildchain": [
       "ttfx-bootloader",
@@ -635,12 +1060,45 @@
       "cap-sectium-browser",
       "cap-oser-composer",
       "cap-electron",
-      "cap-nt"
+      "cap-nt",
+      "cap-vm-primitives",
+      "cap-npm-debloat",
+      "cap-stealify-rings",
+      "cap-stealify-lint",
+      "cap-holo-compiler",
+      "cas-netboot",
+      "init",
+      "t2linux-baseline",
+      "B8G",
+      "Osmium",
+      "UGDF",
+      "react-native-ugdf",
+      "cap-interactiv-presentation-stream-integration",
+      "holo-v11",
+      "github-runner",
+      "maintenance-workflows",
+      "aos-vm",
+      "osmium-browser",
+      "win-omarchy",
+      "omarchy-task-manager",
+      "chromium-baseline",
+      "agent-platform",
+      "ai-colibri",
+      "ai-llama-cpp",
+      "ai-vllm",
+      "aos-vm-demos",
+      "aos-inceptum",
+      "e2e-tests",
+      "awesome-oci",
+      "rolling-base",
+      "cap-uv-arena",
+      "universal-git"
     ],
     "ttfx-bootloader": [
       "cap-installer",
       "cap-recovery",
-      "distro"
+      "distro",
+      "rolling-base"
     ],
     "kernel-patches": [
       "kernel-linux",
@@ -654,7 +1112,8 @@
       "edition-handheld",
       "distro",
       "edition-forensic-lab",
-      "edition-desktop"
+      "edition-desktop",
+      "rolling-base"
     ],
     "cap-hw-detect": [
       "edition-handheld",
@@ -742,16 +1201,89 @@
     "cap-wm": [
       "cap-desktop",
       "edition-desktop",
-      "cap-sectium-browser"
+      "cap-sectium-browser",
+      "win-omarchy"
     ],
     "cap-desktop": [
       "edition-desktop"
     ],
     "edition-desktop": [],
-    "cap-sectium-browser": [],
+    "cap-sectium-browser": [
+      "osmium-browser"
+    ],
     "cap-oser-composer": [],
-    "cap-electron": [],
-    "cap-nt": []
+    "cap-electron": [
+      "osmium-browser"
+    ],
+    "cap-nt": [],
+    "cap-vm-primitives": [],
+    "cap-npm-debloat": [],
+    "cap-stealify-rings": [
+      "cap-uv-arena"
+    ],
+    "cap-stealify-lint": [],
+    "cap-holo-compiler": [],
+    "cas-netboot": [],
+    "init": [],
+    "t2linux-baseline": [],
+    "B8G": [],
+    "Osmium": [],
+    "UGDF": [],
+    "react-native-ugdf": [],
+    "cap-interactiv-presentation-stream-integration": [],
+    "holo-v11": [
+      "dockerimages/awesome-os"
+    ],
+    "github-runner": [],
+    "maintenance-workflows": [],
+    "aos-vm": [
+      "aos-vm-demos"
+    ],
+    "osmium-browser": [],
+    "win-omarchy": [],
+    "omarchy-task-manager": [],
+    "chromium-baseline": [],
+    "agent-platform": [],
+    "ai-colibri": [],
+    "ai-llama-cpp": [],
+    "ai-vllm": [],
+    "aos-vm-demos": [],
+    "aos-inceptum": [],
+    "e2e-tests": [],
+    "awesome-oci": [],
+    "rolling-base": [],
+    "cap-uv-arena": [
+      "cap-b8g-wasi-web"
+    ],
+    "cap-b8g-wasi-web": [],
+    "stealify/.github": [
+      "stealify/b8g",
+      "stealify/stealify-get"
+    ],
+    "stealify/b8g": [
+      "stealify/modules",
+      "stealify/stealify",
+      "stealify/browser-sdk",
+      "stealify/node",
+      "stealify/com.github.stealify.b8p.releases"
+    ],
+    "stealify/modules": [
+      "stealify/stealify"
+    ],
+    "stealify/stealify": [
+      "stealify/browser-sdk",
+      "stealify/lang",
+      "stealify/node"
+    ],
+    "stealify/browser-sdk": [],
+    "stealify/lang": [
+      "stealify/node"
+    ],
+    "stealify/node": [],
+    "stealify/com.github.stealify.b8p.releases": [],
+    "stealify/stealify-get": [],
+    "dockerimages/awesome-os": [],
+    "universal-git": []
   },
-  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> cap_oversight[\"cap-oversight\"]\n  buildchain[\"buildchain\"] --> cap_oversight[\"cap-oversight\"]\n  capability_registry[\"capability-registry\"] --> cap_oversight[\"cap-oversight\"]\n  _github[\".github\"] --> cap_notebook[\"cap-notebook\"]\n  buildchain[\"buildchain\"] --> cap_notebook[\"cap-notebook\"]\n  _github[\".github\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  buildchain[\"buildchain\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  _github[\".github\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  buildchain[\"buildchain\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  _github[\".github\"] --> cap_skia[\"cap-skia\"]\n  buildchain[\"buildchain\"] --> cap_skia[\"cap-skia\"]\n  _github[\".github\"] --> cap_dawn[\"cap-dawn\"]\n  buildchain[\"buildchain\"] --> cap_dawn[\"cap-dawn\"]\n  _github[\".github\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  buildchain[\"buildchain\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_skia[\"cap-skia\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_dawn[\"cap-dawn\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  cap_skia[\"cap-skia\"] --> distro[\"distro\"]\n  cap_dawn[\"cap-dawn\"] --> distro[\"distro\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]\n  _github[\".github\"] --> cap_game_dna[\"cap-game-dna\"]\n  buildchain[\"buildchain\"] --> cap_game_dna[\"cap-game-dna\"]\n  cap_notebook[\"cap-notebook\"] --> cap_game_dna[\"cap-game-dna\"]\n  _github[\".github\"] --> cap_noqtis[\"cap-noqtis\"]\n  buildchain[\"buildchain\"] --> cap_noqtis[\"cap-noqtis\"]\n  _github[\".github\"] --> cap_forensic[\"cap-forensic\"]\n  buildchain[\"buildchain\"] --> cap_forensic[\"cap-forensic\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_forensic[\"cap-forensic\"]\n  _github[\".github\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  buildchain[\"buildchain\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  _github[\".github\"] --> cap_rkanary[\"cap-rkanary\"]\n  buildchain[\"buildchain\"] --> cap_rkanary[\"cap-rkanary\"]\n  _github[\".github\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  buildchain[\"buildchain\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  _github[\".github\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  buildchain[\"buildchain\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  kernel_linux[\"kernel-linux\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_forensic[\"cap-forensic\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_rkanary[\"cap-rkanary\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_pacwiz[\"cap-pacwiz\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_labels[\"cap-labels\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_updater[\"cap-updater\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_recovery[\"cap-recovery\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  _github[\".github\"] --> cap_labels[\"cap-labels\"]\n  buildchain[\"buildchain\"] --> cap_labels[\"cap-labels\"]\n  _github[\".github\"] --> cap_wm[\"cap-wm\"]\n  buildchain[\"buildchain\"] --> cap_wm[\"cap-wm\"]\n  _github[\".github\"] --> cap_desktop[\"cap-desktop\"]\n  buildchain[\"buildchain\"] --> cap_desktop[\"cap-desktop\"]\n  cap_wm[\"cap-wm\"] --> cap_desktop[\"cap-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> cap_desktop[\"cap-desktop\"]\n  _github[\".github\"] --> edition_desktop[\"edition-desktop\"]\n  buildchain[\"buildchain\"] --> edition_desktop[\"edition-desktop\"]\n  kernel_linux[\"kernel-linux\"] --> edition_desktop[\"edition-desktop\"]\n  cap_wm[\"cap-wm\"] --> edition_desktop[\"edition-desktop\"]\n  cap_desktop[\"cap-desktop\"] --> edition_desktop[\"edition-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> edition_desktop[\"edition-desktop\"]\n  cap_labels[\"cap-labels\"] --> edition_desktop[\"edition-desktop\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_desktop[\"edition-desktop\"]\n  cap_updater[\"cap-updater\"] --> edition_desktop[\"edition-desktop\"]\n  cap_recovery[\"cap-recovery\"] --> edition_desktop[\"edition-desktop\"]\n  _github[\".github\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  buildchain[\"buildchain\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_skia[\"cap-skia\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_dawn[\"cap-dawn\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_wm[\"cap-wm\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  _github[\".github\"] --> cap_oser_composer[\"cap-oser-composer\"]\n  buildchain[\"buildchain\"] --> cap_oser_composer[\"cap-oser-composer\"]\n  _github[\".github\"] --> cap_electron[\"cap-electron\"]\n  buildchain[\"buildchain\"] --> cap_electron[\"cap-electron\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> cap_electron[\"cap-electron\"]\n  _github[\".github\"] --> cap_nt[\"cap-nt\"]\n  buildchain[\"buildchain\"] --> cap_nt[\"cap-nt\"]"
+  "mermaid": "flowchart LR\n  _github[\".github\"] --> buildchain[\"buildchain\"]\n  _github[\".github\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  buildchain[\"buildchain\"] --> ttfx_bootloader[\"ttfx-bootloader\"]\n  _github[\".github\"] --> kernel_patches[\"kernel-patches\"]\n  buildchain[\"buildchain\"] --> kernel_patches[\"kernel-patches\"]\n  _github[\".github\"] --> kernel_linux[\"kernel-linux\"]\n  buildchain[\"buildchain\"] --> kernel_linux[\"kernel-linux\"]\n  kernel_patches[\"kernel-patches\"] --> kernel_linux[\"kernel-linux\"]\n  _github[\".github\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  buildchain[\"buildchain\"] --> cap_hw_detect[\"cap-hw-detect\"]\n  _github[\".github\"] --> cap_scheduler[\"cap-scheduler\"]\n  buildchain[\"buildchain\"] --> cap_scheduler[\"cap-scheduler\"]\n  kernel_patches[\"kernel-patches\"] --> cap_scheduler[\"cap-scheduler\"]\n  _github[\".github\"] --> cap_updater[\"cap-updater\"]\n  buildchain[\"buildchain\"] --> cap_updater[\"cap-updater\"]\n  _github[\".github\"] --> cap_installer[\"cap-installer\"]\n  buildchain[\"buildchain\"] --> cap_installer[\"cap-installer\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_installer[\"cap-installer\"]\n  kernel_linux[\"kernel-linux\"] --> cap_installer[\"cap-installer\"]\n  _github[\".github\"] --> cap_recovery[\"cap-recovery\"]\n  buildchain[\"buildchain\"] --> cap_recovery[\"cap-recovery\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> cap_recovery[\"cap-recovery\"]\n  kernel_linux[\"kernel-linux\"] --> cap_recovery[\"cap-recovery\"]\n  _github[\".github\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  buildchain[\"buildchain\"] --> cap_benchmarker[\"cap-benchmarker\"]\n  _github[\".github\"] --> cap_oversight[\"cap-oversight\"]\n  buildchain[\"buildchain\"] --> cap_oversight[\"cap-oversight\"]\n  capability_registry[\"capability-registry\"] --> cap_oversight[\"cap-oversight\"]\n  _github[\".github\"] --> cap_notebook[\"cap-notebook\"]\n  buildchain[\"buildchain\"] --> cap_notebook[\"cap-notebook\"]\n  _github[\".github\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  buildchain[\"buildchain\"] --> cap_studio_3d[\"cap-studio-3d\"]\n  _github[\".github\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  buildchain[\"buildchain\"] --> cap_showcase_games[\"cap-showcase-games\"]\n  _github[\".github\"] --> cap_skia[\"cap-skia\"]\n  buildchain[\"buildchain\"] --> cap_skia[\"cap-skia\"]\n  _github[\".github\"] --> cap_dawn[\"cap-dawn\"]\n  buildchain[\"buildchain\"] --> cap_dawn[\"cap-dawn\"]\n  _github[\".github\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  buildchain[\"buildchain\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_skia[\"cap-skia\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  cap_dawn[\"cap-dawn\"] --> cap_chromium_content[\"cap-chromium-content\"]\n  _github[\".github\"] --> capability_redirector[\"capability-redirector\"]\n  buildchain[\"buildchain\"] --> capability_redirector[\"capability-redirector\"]\n  _github[\".github\"] --> capability_registry[\"capability-registry\"]\n  buildchain[\"buildchain\"] --> capability_registry[\"capability-registry\"]\n  capability_redirector[\"capability-redirector\"] --> capability_registry[\"capability-registry\"]\n  _github[\".github\"] --> edition_server[\"edition-server\"]\n  buildchain[\"buildchain\"] --> edition_server[\"edition-server\"]\n  kernel_linux[\"kernel-linux\"] --> edition_server[\"edition-server\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_server[\"edition-server\"]\n  cap_updater[\"cap-updater\"] --> edition_server[\"edition-server\"]\n  _github[\".github\"] --> edition_handheld[\"edition-handheld\"]\n  buildchain[\"buildchain\"] --> edition_handheld[\"edition-handheld\"]\n  kernel_linux[\"kernel-linux\"] --> edition_handheld[\"edition-handheld\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> edition_handheld[\"edition-handheld\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_handheld[\"edition-handheld\"]\n  _github[\".github\"] --> distro[\"distro\"]\n  buildchain[\"buildchain\"] --> distro[\"distro\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> distro[\"distro\"]\n  kernel_linux[\"kernel-linux\"] --> distro[\"distro\"]\n  kernel_patches[\"kernel-patches\"] --> distro[\"distro\"]\n  cap_hw_detect[\"cap-hw-detect\"] --> distro[\"distro\"]\n  cap_scheduler[\"cap-scheduler\"] --> distro[\"distro\"]\n  cap_updater[\"cap-updater\"] --> distro[\"distro\"]\n  cap_installer[\"cap-installer\"] --> distro[\"distro\"]\n  cap_recovery[\"cap-recovery\"] --> distro[\"distro\"]\n  cap_skia[\"cap-skia\"] --> distro[\"distro\"]\n  cap_dawn[\"cap-dawn\"] --> distro[\"distro\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> distro[\"distro\"]\n  edition_server[\"edition-server\"] --> distro[\"distro\"]\n  edition_handheld[\"edition-handheld\"] --> distro[\"distro\"]\n  _github[\".github\"] --> cap_game_dna[\"cap-game-dna\"]\n  buildchain[\"buildchain\"] --> cap_game_dna[\"cap-game-dna\"]\n  cap_notebook[\"cap-notebook\"] --> cap_game_dna[\"cap-game-dna\"]\n  _github[\".github\"] --> cap_noqtis[\"cap-noqtis\"]\n  buildchain[\"buildchain\"] --> cap_noqtis[\"cap-noqtis\"]\n  _github[\".github\"] --> cap_forensic[\"cap-forensic\"]\n  buildchain[\"buildchain\"] --> cap_forensic[\"cap-forensic\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_forensic[\"cap-forensic\"]\n  _github[\".github\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  buildchain[\"buildchain\"] --> cap_t2_rivr[\"cap-t2-rivr\"]\n  _github[\".github\"] --> cap_rkanary[\"cap-rkanary\"]\n  buildchain[\"buildchain\"] --> cap_rkanary[\"cap-rkanary\"]\n  _github[\".github\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  buildchain[\"buildchain\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  cap_noqtis[\"cap-noqtis\"] --> cap_pacwiz[\"cap-pacwiz\"]\n  _github[\".github\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  buildchain[\"buildchain\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  kernel_linux[\"kernel-linux\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_forensic[\"cap-forensic\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_rkanary[\"cap-rkanary\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_pacwiz[\"cap-pacwiz\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_labels[\"cap-labels\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_scheduler[\"cap-scheduler\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_updater[\"cap-updater\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  cap_recovery[\"cap-recovery\"] --> edition_forensic_lab[\"edition-forensic-lab\"]\n  _github[\".github\"] --> cap_labels[\"cap-labels\"]\n  buildchain[\"buildchain\"] --> cap_labels[\"cap-labels\"]\n  _github[\".github\"] --> cap_wm[\"cap-wm\"]\n  buildchain[\"buildchain\"] --> cap_wm[\"cap-wm\"]\n  _github[\".github\"] --> cap_desktop[\"cap-desktop\"]\n  buildchain[\"buildchain\"] --> cap_desktop[\"cap-desktop\"]\n  cap_wm[\"cap-wm\"] --> cap_desktop[\"cap-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> cap_desktop[\"cap-desktop\"]\n  _github[\".github\"] --> edition_desktop[\"edition-desktop\"]\n  buildchain[\"buildchain\"] --> edition_desktop[\"edition-desktop\"]\n  kernel_linux[\"kernel-linux\"] --> edition_desktop[\"edition-desktop\"]\n  cap_wm[\"cap-wm\"] --> edition_desktop[\"edition-desktop\"]\n  cap_desktop[\"cap-desktop\"] --> edition_desktop[\"edition-desktop\"]\n  cap_notebook[\"cap-notebook\"] --> edition_desktop[\"edition-desktop\"]\n  cap_labels[\"cap-labels\"] --> edition_desktop[\"edition-desktop\"]\n  cap_noqtis[\"cap-noqtis\"] --> edition_desktop[\"edition-desktop\"]\n  cap_updater[\"cap-updater\"] --> edition_desktop[\"edition-desktop\"]\n  cap_recovery[\"cap-recovery\"] --> edition_desktop[\"edition-desktop\"]\n  _github[\".github\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  buildchain[\"buildchain\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_skia[\"cap-skia\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_dawn[\"cap-dawn\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  cap_wm[\"cap-wm\"] --> cap_sectium_browser[\"cap-sectium-browser\"]\n  _github[\".github\"] --> cap_oser_composer[\"cap-oser-composer\"]\n  buildchain[\"buildchain\"] --> cap_oser_composer[\"cap-oser-composer\"]\n  _github[\".github\"] --> cap_electron[\"cap-electron\"]\n  buildchain[\"buildchain\"] --> cap_electron[\"cap-electron\"]\n  cap_chromium_content[\"cap-chromium-content\"] --> cap_electron[\"cap-electron\"]\n  _github[\".github\"] --> cap_nt[\"cap-nt\"]\n  buildchain[\"buildchain\"] --> cap_nt[\"cap-nt\"]\n  _github[\".github\"] --> cap_vm_primitives[\"cap-vm-primitives\"]\n  buildchain[\"buildchain\"] --> cap_vm_primitives[\"cap-vm-primitives\"]\n  _github[\".github\"] --> cap_npm_debloat[\"cap-npm-debloat\"]\n  buildchain[\"buildchain\"] --> cap_npm_debloat[\"cap-npm-debloat\"]\n  _github[\".github\"] --> cap_stealify_rings[\"cap-stealify-rings\"]\n  buildchain[\"buildchain\"] --> cap_stealify_rings[\"cap-stealify-rings\"]\n  _github[\".github\"] --> cap_stealify_lint[\"cap-stealify-lint\"]\n  buildchain[\"buildchain\"] --> cap_stealify_lint[\"cap-stealify-lint\"]\n  _github[\".github\"] --> cap_holo_compiler[\"cap-holo-compiler\"]\n  buildchain[\"buildchain\"] --> cap_holo_compiler[\"cap-holo-compiler\"]\n  _github[\".github\"] --> cas_netboot[\"cas-netboot\"]\n  buildchain[\"buildchain\"] --> cas_netboot[\"cas-netboot\"]\n  _github[\".github\"] --> init[\"init\"]\n  buildchain[\"buildchain\"] --> init[\"init\"]\n  _github[\".github\"] --> t2linux_baseline[\"t2linux-baseline\"]\n  buildchain[\"buildchain\"] --> t2linux_baseline[\"t2linux-baseline\"]\n  _github[\".github\"] --> B8G[\"B8G\"]\n  buildchain[\"buildchain\"] --> B8G[\"B8G\"]\n  _github[\".github\"] --> Osmium[\"Osmium\"]\n  buildchain[\"buildchain\"] --> Osmium[\"Osmium\"]\n  _github[\".github\"] --> UGDF[\"UGDF\"]\n  buildchain[\"buildchain\"] --> UGDF[\"UGDF\"]\n  _github[\".github\"] --> react_native_ugdf[\"react-native-ugdf\"]\n  buildchain[\"buildchain\"] --> react_native_ugdf[\"react-native-ugdf\"]\n  _github[\".github\"] --> cap_interactiv_presentation_stream_integration[\"cap-interactiv-presentation-stream-integration\"]\n  buildchain[\"buildchain\"] --> cap_interactiv_presentation_stream_integration[\"cap-interactiv-presentation-stream-integration\"]\n  _github[\".github\"] --> holo_v11[\"holo-v11\"]\n  buildchain[\"buildchain\"] --> holo_v11[\"holo-v11\"]\n  _github[\".github\"] --> github_runner[\"github-runner\"]\n  buildchain[\"buildchain\"] --> github_runner[\"github-runner\"]\n  _github[\".github\"] --> maintenance_workflows[\"maintenance-workflows\"]\n  buildchain[\"buildchain\"] --> maintenance_workflows[\"maintenance-workflows\"]\n  _github[\".github\"] --> aos_vm[\"aos-vm\"]\n  buildchain[\"buildchain\"] --> aos_vm[\"aos-vm\"]\n  _github[\".github\"] --> osmium_browser[\"osmium-browser\"]\n  buildchain[\"buildchain\"] --> osmium_browser[\"osmium-browser\"]\n  cap_sectium_browser[\"cap-sectium-browser\"] --> osmium_browser[\"osmium-browser\"]\n  cap_electron[\"cap-electron\"] --> osmium_browser[\"osmium-browser\"]\n  _github[\".github\"] --> win_omarchy[\"win-omarchy\"]\n  buildchain[\"buildchain\"] --> win_omarchy[\"win-omarchy\"]\n  cap_wm[\"cap-wm\"] --> win_omarchy[\"win-omarchy\"]\n  _github[\".github\"] --> omarchy_task_manager[\"omarchy-task-manager\"]\n  buildchain[\"buildchain\"] --> omarchy_task_manager[\"omarchy-task-manager\"]\n  _github[\".github\"] --> chromium_baseline[\"chromium-baseline\"]\n  buildchain[\"buildchain\"] --> chromium_baseline[\"chromium-baseline\"]\n  _github[\".github\"] --> agent_platform[\"agent-platform\"]\n  buildchain[\"buildchain\"] --> agent_platform[\"agent-platform\"]\n  _github[\".github\"] --> ai_colibri[\"ai-colibri\"]\n  buildchain[\"buildchain\"] --> ai_colibri[\"ai-colibri\"]\n  _github[\".github\"] --> ai_llama_cpp[\"ai-llama-cpp\"]\n  buildchain[\"buildchain\"] --> ai_llama_cpp[\"ai-llama-cpp\"]\n  _github[\".github\"] --> ai_vllm[\"ai-vllm\"]\n  buildchain[\"buildchain\"] --> ai_vllm[\"ai-vllm\"]\n  _github[\".github\"] --> aos_vm_demos[\"aos-vm-demos\"]\n  buildchain[\"buildchain\"] --> aos_vm_demos[\"aos-vm-demos\"]\n  aos_vm[\"aos-vm\"] --> aos_vm_demos[\"aos-vm-demos\"]\n  _github[\".github\"] --> aos_inceptum[\"aos-inceptum\"]\n  buildchain[\"buildchain\"] --> aos_inceptum[\"aos-inceptum\"]\n  _github[\".github\"] --> e2e_tests[\"e2e-tests\"]\n  buildchain[\"buildchain\"] --> e2e_tests[\"e2e-tests\"]\n  _github[\".github\"] --> awesome_oci[\"awesome-oci\"]\n  buildchain[\"buildchain\"] --> awesome_oci[\"awesome-oci\"]\n  _github[\".github\"] --> rolling_base[\"rolling-base\"]\n  buildchain[\"buildchain\"] --> rolling_base[\"rolling-base\"]\n  kernel_linux[\"kernel-linux\"] --> rolling_base[\"rolling-base\"]\n  ttfx_bootloader[\"ttfx-bootloader\"] --> rolling_base[\"rolling-base\"]\n  _github[\".github\"] --> cap_uv_arena[\"cap-uv-arena\"]\n  buildchain[\"buildchain\"] --> cap_uv_arena[\"cap-uv-arena\"]\n  cap_stealify_rings[\"cap-stealify-rings\"] --> cap_uv_arena[\"cap-uv-arena\"]\n  _github[\".github\"] --> cap_b8g_wasi_web[\"cap-b8g-wasi-web\"]\n  cap_uv_arena[\"cap-uv-arena\"] --> cap_b8g_wasi_web[\"cap-b8g-wasi-web\"]\n  stealify__github[\"stealify/.github\"] --> stealify_b8g[\"stealify/b8g\"]\n  stealify_b8g[\"stealify/b8g\"] --> stealify_modules[\"stealify/modules\"]\n  stealify_b8g[\"stealify/b8g\"] --> stealify_stealify[\"stealify/stealify\"]\n  stealify_modules[\"stealify/modules\"] --> stealify_stealify[\"stealify/stealify\"]\n  stealify_b8g[\"stealify/b8g\"] --> stealify_browser_sdk[\"stealify/browser-sdk\"]\n  stealify_stealify[\"stealify/stealify\"] --> stealify_browser_sdk[\"stealify/browser-sdk\"]\n  stealify_stealify[\"stealify/stealify\"] --> stealify_lang[\"stealify/lang\"]\n  stealify_b8g[\"stealify/b8g\"] --> stealify_node[\"stealify/node\"]\n  stealify_stealify[\"stealify/stealify\"] --> stealify_node[\"stealify/node\"]\n  stealify_lang[\"stealify/lang\"] --> stealify_node[\"stealify/node\"]\n  stealify_b8g[\"stealify/b8g\"] --> stealify_com_github_stealify_b8p_releases[\"stealify/com.github.stealify.b8p.releases\"]\n  stealify__github[\"stealify/.github\"] --> stealify_stealify_get[\"stealify/stealify-get\"]\n  _github[\".github\"] --> dockerimages_awesome_os[\"dockerimages/awesome-os\"]\n  holo_v11[\"holo-v11\"] --> dockerimages_awesome_os[\"dockerimages/awesome-os\"]\n  _github[\".github\"] --> universal_git[\"universal-git\"]\n  buildchain[\"buildchain\"] --> universal_git[\"universal-git\"]"
 }
