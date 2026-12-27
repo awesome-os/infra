@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-27T12:56:16.420Z",
+  "updatedAt": "2026-12-27T22:00:37.283Z",
   "mirrors": [
     {
       "id": "github",
@@ -1736,13 +1736,13 @@
       "fullName": "awesome-os/dockerimages",
       "releaseCount": 1,
       "latestTag": "v11-oci-latest",
-      "latestTriplet": "0.0.0-t8d8e85ca.3adbdfbf.12743caa.0",
+      "latestTriplet": "0.0.0-t8d8e85ca.2bdc8d86.e170151e.0",
       "latestPublishedAt": "2026-11-26T21:49:24Z",
       "releasesMdUrl": "https://github.com/awesome-os/dockerimages/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-oci-latest",
-          "triplet": "0.0.0-t8d8e85ca.3adbdfbf.12743caa.0",
+          "triplet": "0.0.0-t8d8e85ca.2bdc8d86.e170151e.0",
           "name": "Awesome-OS Holo v11 Public OCI Images (v11-oci-latest)",
           "publishedAt": "2026-11-26T21:49:24Z",
           "prerelease": false,
@@ -1751,127 +1751,127 @@
           "assets": [
             {
               "name": "holo-cpp-linux-amd64.oci.tar.gz",
-              "sizeBytes": 7564910,
-              "sha256": "4bf3a33ace0431c576c244d87b4c194a31235f1c90c258feb7bf866794c4d8b8",
+              "sizeBytes": 7565106,
+              "sha256": "1cf1df786662aa95c251358759be93b290222cef72f5a0b408a67607ddba4d1f",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-cpp-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-lite-linux-amd64.oci.tar.gz",
-              "sizeBytes": 71145100,
-              "sha256": "83cfe2762166b081fb96c69b698eb878ebbd3b623b907e98136618b40385be8c",
+              "sizeBytes": 71145613,
+              "sha256": "6b57c5f196b61c5565850303f19a8e6accafe13c7c9858c33f54f57bc0066056",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-e2e-lite-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-runner-linux-amd64.oci.tar.gz",
-              "sizeBytes": 258787550,
-              "sha256": "de632480a98be337ba43294eb0e7cecd613620c3f11eb3d5ce9c211e2c47d13e",
+              "sizeBytes": 258786075,
+              "sha256": "6b1556ec6fd7c0c76215f638d22ce73ad64256cc40a056a7fe2602e8ea223158",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-e2e-runner-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-jvm-linux-amd64.oci.tar.gz",
-              "sizeBytes": 76933036,
-              "sha256": "96b4c6223908b10b944af8a17534c2b014c5f184ee1857debbc7d7cd64f6dfb4",
+              "sizeBytes": 76933076,
+              "sha256": "4531dce3d717a410a58e584ecb65fbdd9db35d0687e6b351c7efb6a43cd36c77",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-jvm-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-node-linux-amd64.oci.tar.gz",
-              "sizeBytes": 59655177,
-              "sha256": "2887c0400f0e362a65703bfe48ad8d5568a1405dfce174ec3aebc79c9781c926",
+              "sizeBytes": 59654694,
+              "sha256": "e3cd8957d9a1b659da00ad3b1e6cf1a8ecaaf1af2f3233c3c8eed3d18fb1680f",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-node-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-php-linux-amd64.oci.tar.gz",
-              "sizeBytes": 50407055,
-              "sha256": "f5ddeee67da48f7cf821d00a43fa6018603dded7af74466a2eea5b0f2fa11c2e",
+              "sizeBytes": 50407718,
+              "sha256": "0d1a845b1aac43b6386f24b8bcb2c800f8c5ecd436fd1bb6930417bd04209882",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-php-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-py-linux-amd64.oci.tar.gz",
-              "sizeBytes": 19935403,
-              "sha256": "774d8b359a9522064f4942b4dc762d4709e5bc01d96f1276a82c6f317f15a78a",
+              "sizeBytes": 19935493,
+              "sha256": "0e7d2f5686a69f4a4859cc1ca630ced2dee7ed356cbbbdbb7d987247b1fd7cd6",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-py-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-ruby-linux-amd64.oci.tar.gz",
-              "sizeBytes": 51057347,
-              "sha256": "abf3ba3fee2edd2fa5a43117938be7dc3d8363fe90e92f9a02449f54926e435c",
+              "sizeBytes": 51057568,
+              "sha256": "5c6d0939316072efc92288105d522d599437410d0c86157d29891c545fb77901",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-ruby-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "SHA512SUMS-holo-cpp.txt",
               "sizeBytes": 162,
-              "sha256": "51d33b36976eff631a0b2d52587c2ca8375115dd7bfcf83d8918ff05f39baffa",
+              "sha256": "0a40087462a4f4e7017e80e768dfaa54387b561c5d0167c857f86419ca76410d",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-cpp.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-lite.txt",
               "sizeBytes": 167,
-              "sha256": "4fa6e139bde359c79d4236547af12502ade386fa36188063a549df6c46eacc10",
+              "sha256": "2136aa561ea95b6c8e9cdf93d710224d7ffedd2a160633363afc51b92ea2be31",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-lite.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-runner.txt",
               "sizeBytes": 169,
-              "sha256": "ec7304c8f37eb156179690d2a63b84b090d4be9f95ca2408173afb09ff2e48d9",
+              "sha256": "21f602bb455668b18f7b64392670c3c90110c6159bfccd439a9fc36ca551280d",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-runner.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-jvm.txt",
               "sizeBytes": 162,
-              "sha256": "2fe63d24d01b7c790d1542efdb58bf10a053ca7d8575881615580ea8223e5dd0",
+              "sha256": "7fff2669afa30340fc7fa1a17c4f8068d4ae9df7a1ce24a03e9c1e5fa4519c1b",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-jvm.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-node.txt",
               "sizeBytes": 163,
-              "sha256": "67b55cd9802c54ed60590c88b6ae2b51377ac32acdddc0efd6bd0641de9b0480",
+              "sha256": "b029968bbce38bacc1262e27e55fc1d0c4b6015ba17bd5e87c5d942bdc3163ea",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-node.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-php.txt",
               "sizeBytes": 162,
-              "sha256": "35da5a3c0c7523967fa3355dbd1bbbe108fb71f1adc83bda02520fe55610cb0c",
+              "sha256": "4726bf603910cdcb935e9ec0f67173d27579a1a319559c12d3cf285c7b37491f",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-php.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-py.txt",
               "sizeBytes": 161,
-              "sha256": "78a0b8be730478b6688aa9cdcfcc9f091b67e198acb28ed6abbe62b69f463e66",
+              "sha256": "1ff390f12f0be2e85db3878a9b55c561be15016133c20dd9c1177035faf4af42",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-py.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-ruby.txt",
               "sizeBytes": 163,
-              "sha256": "39221d8a16f51127c56a77e3c66f29e19bc14fd9726ce34951ba830776e00dc0",
+              "sha256": "576eda7e0fec29897b935ab5b094c844739d603b2618b096fa1c3796decf25cf",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-ruby.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-t2linux.txt",
               "sizeBytes": 161,
-              "sha256": "d4762c445effb157a6b433efb744f4f77a8ee7ce00cdd3f40f8afc2002f6d9ec",
+              "sha256": "92d02d84726f92be741ce07cff373e3368ba62916bd4b5452b3e1795accc7bae",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-t2linux.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "t2linux-linux-amd64.oci.tar.gz",
-              "sizeBytes": 5178376,
-              "sha256": "1bfc71f67d0ddf02c5c9fe7d9f874c5ab0cdcd2de89c207e96f5d80c181de16e",
+              "sizeBytes": 5178447,
+              "sha256": "1fbc35217a3ff3d856beae8fc7ff129bb2d8b312a0efaa06df8e977aa9f08be5",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/t2linux-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             }
@@ -2958,13 +2958,13 @@
       "fullName": "awesome-os/upstream-mirrors",
       "releaseCount": 5,
       "latestTag": "v11-max-5os-latest",
-      "latestTriplet": "0.0.0-tea3909ad.5699c0cd.e88b7b98.0",
+      "latestTriplet": "0.0.0-tea3909ad.6eace1c2.79c267ba.0",
       "latestPublishedAt": "2026-11-26T21:29:55Z",
       "releasesMdUrl": "https://github.com/awesome-os/upstream-mirrors/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-max-5os-latest",
-          "triplet": "0.0.0-tea3909ad.5699c0cd.e88b7b98.0",
+          "triplet": "0.0.0-tea3909ad.6eace1c2.79c267ba.0",
           "name": "Holo v11 Max 5-OS Shared + WASI Libraries (v11-max-5os-latest)",
           "publishedAt": "2026-11-26T21:29:55Z",
           "prerelease": false,
@@ -3071,43 +3071,43 @@
             },
             {
               "name": "libarchive-linux-arm64.so",
-              "sizeBytes": 735064,
-              "sha256": "a8e5ce7f7c8974b21e6d642acd9e25df39ca0a0f61f28551cfe6ac41cedd6b55",
+              "sizeBytes": 739360,
+              "sha256": "ddda4ca3e5d818d6ed23123afbc0112243bdc01229ad86a7f2cd153670dcb621",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-linux-arm64.so",
               "contentType": "application/x-sharedlib"
             },
             {
               "name": "libarchive-linux-x64.so",
-              "sizeBytes": 777216,
-              "sha256": "7cccb51890c20aefce381d2a80def0d91b3b65ea36d8ee5b84ab22805a39631d",
+              "sizeBytes": 780600,
+              "sha256": "1e13dd8734a233d4dcef159ebae662a1b703bc5f61353a289bbbcea81252f0ef",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-linux-x64.so",
               "contentType": "application/x-sharedlib"
             },
             {
               "name": "libarchive-macos-arm64.dylib",
-              "sizeBytes": 886000,
-              "sha256": "daaf79e464e3a963faf80c7fd7510aed7f17df6ec6b401a1eae294be01dfbf2c",
+              "sizeBytes": 907584,
+              "sha256": "6f10bf5dfeb3073c4bd6d1aa01849facb9dd841f12167d84ecc01a78d2c9d51c",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-macos-arm64.dylib",
               "contentType": "application/octet-stream"
             },
             {
               "name": "libarchive-receipt.json",
-              "sizeBytes": 1563,
-              "sha256": "8d109c1c1aff676d763b46be4324700cfcdace6fd290787cf53a80f0309f67eb",
+              "sizeBytes": 2486,
+              "sha256": "1029522887991a0709c1a1905e99a43486b6b95423e6c91b6d8491bc14dbdcdf",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-receipt.json",
               "contentType": "application/json"
             },
             {
               "name": "libarchive-wasm32-wasi.wasm",
-              "sizeBytes": 2579771,
-              "sha256": "49ad34a329f6c0b294b6620d49dbb74a409be1106111d7525c3149c930954b33",
+              "sizeBytes": 2631485,
+              "sha256": "967770e8d12ba32fe930b7fa3b29f1cc6f867efdf2bd50f389ca408a02a84cff",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-wasm32-wasi.wasm",
               "contentType": "application/wasm"
             },
             {
               "name": "libarchive-win64.dll",
-              "sizeBytes": 740864,
-              "sha256": "0c4516910fe3a513c95819295a5250ca7d707b1679b226cfbe55e095262c42eb",
+              "sizeBytes": 745984,
+              "sha256": "28f534d4914646793d387676d5631ed97e76ec31764e9489a8ae8085aa077427",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libarchive-win64.dll",
               "contentType": "application/x-msdownload"
             },
@@ -3688,14 +3688,14 @@
             {
               "name": "libfast_float-macos-arm64.dylib",
               "sizeBytes": 69088,
-              "sha256": "e1a3f0311c1fd058d91ee0ef0d21e053eb4f5b3ab9b4f8449436babd44ccc174",
+              "sha256": "f915f0c9160315aef109e5cf5b248e1cbcfaefd91e88675ed555e171fc5341ac",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libfast_float-macos-arm64.dylib",
               "contentType": "application/octet-stream"
             },
             {
               "name": "libfast_float-receipt.json",
               "sizeBytes": 2141,
-              "sha256": "7aa5224fb0801ed914eae43e0739a510570d24b1efca29358f0c5f1f530ef18a",
+              "sha256": "4709d265d973d3af01427debca5b964337c25316957b0feae10f55db57b8a2e9",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libfast_float-receipt.json",
               "contentType": "application/json"
             },
@@ -4422,50 +4422,50 @@
             },
             {
               "name": "libnghttp2-linux-arm64.so",
-              "sizeBytes": 189904,
-              "sha256": "8bd5521f6ae28df7c14f9a11cb271149c2be4ed701a19779dd5d3d4180b4b166",
+              "sizeBytes": 194128,
+              "sha256": "a4ba5c990ddea9a056da906e65324dc821ea6f9d66a870d2a3a227fce8d7d807",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-linux-arm64.so",
               "contentType": "application/x-sharedlib"
             },
             {
               "name": "libnghttp2-linux-x64.so",
-              "sizeBytes": 201648,
-              "sha256": "f262f558f03663a47dbae1bf0144cd1821160ea3009b1fb6c0ff21b0f40db838",
+              "sizeBytes": 206384,
+              "sha256": "58e87d3f55100ce473001693806a1742551c60011f92ca8b3b310843e699390a",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-linux-x64.so",
               "contentType": "application/x-sharedlib"
             },
             {
               "name": "libnghttp2-macos-arm64.dylib",
-              "sizeBytes": 248592,
-              "sha256": "f7cb17a7f4c72da8020ba4efabd95a308ab5da8b252490af0caacbe5bcd874de",
+              "sizeBytes": 251488,
+              "sha256": "05b5f194fe9260537e389589252c5706885df1173e0b16dd3b353fd04aba6ae5",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-macos-arm64.dylib",
               "contentType": "application/octet-stream"
             },
             {
               "name": "libnghttp2-receipt.json",
-              "sizeBytes": 1553,
-              "sha256": "9111b56ddb4594c838f16ba51b0817d8db5848a3624eefb18fc23d19abf266d5",
+              "sizeBytes": 2476,
+              "sha256": "acac70625e79c07cdeaf6bcca7d8bf280cf394d18ed0f091855b45fb54273721",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-receipt.json",
               "contentType": "application/json"
             },
             {
               "name": "libnghttp2-wasm32-wasi.wasm",
-              "sizeBytes": 1082177,
-              "sha256": "96f7f19ca567bf9da201518f320f4ccad814be7758490514cca0ee56fd543921",
+              "sizeBytes": 1102816,
+              "sha256": "983feb58370b41d864461666a7c70c53228554e0615619dba0bff86da1d9ac47",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-wasm32-wasi.wasm",
               "contentType": "application/wasm"
             },
             {
               "name": "libnghttp2-win64.dll",
-              "sizeBytes": 168960,
-              "sha256": "e0978a5d21eb963d273ddf28cef03a18de78f06da95dbe45ad4cb407f5024505",
+              "sizeBytes": 173056,
+              "sha256": "58f74ef1631dc6163a362a6151e5e81f0191cf4b92f5347d628734c2d3f6c9e4",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-win64.dll",
               "contentType": "application/x-msdownload"
             },
             {
               "name": "libnghttp2-win64.dll.a",
-              "sizeBytes": 56890,
-              "sha256": "ceb2a9aa3adbefaab38a42eeac48d24e6cdf1cb2270910f12a193cfaaa009c9d",
+              "sizeBytes": 57174,
+              "sha256": "9bddf72c369fa1530d0ebb08cbde96d53ee3beceaa32b7af684df2e41fb4ec71",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/libnghttp2-win64.dll.a",
               "contentType": "application/x-archive"
             },
@@ -6054,7 +6054,7 @@
             {
               "name": "SHA512SUMS-fast_float.txt",
               "sizeBytes": 788,
-              "sha256": "9b526711c9406e1dc36d38d8c98ef136bfb39dc731eb0d7ced2bb97f0b3d779f",
+              "sha256": "7d834f32da00c90d251f0a7485d7b151b1839c955cdd4915778d007e1fdf1f1b",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/SHA512SUMS-fast_float.txt",
               "contentType": "text/plain; charset=utf-8"
             },
@@ -6110,7 +6110,7 @@
             {
               "name": "SHA512SUMS-libarchive.txt",
               "sizeBytes": 931,
-              "sha256": "9bd1bd8eb1f4284db1079362b7109848e4e1600b268e69286302464b62c6d774",
+              "sha256": "f02a939d606f8729e0e8e98213d42451822a0e8d2886c7c48c77caa584a2ad37",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/SHA512SUMS-libarchive.txt",
               "contentType": "text/plain; charset=utf-8"
             },
@@ -6271,7 +6271,7 @@
             {
               "name": "SHA512SUMS-nghttp2.txt",
               "sizeBytes": 931,
-              "sha256": "93eb9395aa6f0544523367cba135134613f511e72aef49eac2588540511ae85b",
+              "sha256": "b61357d3708914a5f1f0dcb9141424a475d1a15f4bfce2c74ecd83054266afde",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/SHA512SUMS-nghttp2.txt",
               "contentType": "text/plain; charset=utf-8"
             },
@@ -6411,14 +6411,14 @@
             {
               "name": "SHA512SUMS-tier2.txt",
               "sizeBytes": 1719,
-              "sha256": "ca84031ee1847bbfe9c35dae8d7bf1ac982d4baf5d61d045bcc919a60669f824",
+              "sha256": "af7894a3eabbb3ed3179d107523f7dd23f2fb5181e4c2637839cf54976e9b9ac",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/SHA512SUMS-tier2.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-tier3.txt",
-              "sizeBytes": 1874,
-              "sha256": "28f9aba2ba5ff19cfeede1636a066a81ca6b9cb31400dbf1344931e021b4b661",
+              "sizeBytes": 931,
+              "sha256": "f02a939d606f8729e0e8e98213d42451822a0e8d2886c7c48c77caa584a2ad37",
               "downloadUrl": "https://github.com/awesome-os/upstream-mirrors/releases/download/v11-max-5os-latest/SHA512SUMS-tier3.txt",
               "contentType": "text/plain; charset=utf-8"
             },
