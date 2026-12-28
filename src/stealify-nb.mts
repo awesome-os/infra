@@ -9,9 +9,16 @@
  * Zero npm dependencies, erasableSyntaxOnly TypeScript (.mts).
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { parseTriplet } from './deps.mts';
+import {
+  posixExistsSync,
+  posixIsDirectorySync,
+  posixMkdirSync,
+  posixReadDirSync,
+  posixReadTextSync,
+  posixWriteTextSync,
+} from './storage-adapter-posix.mts';
 
 export type StealifyKernel =
   | 'md'
@@ -168,15 +175,15 @@ export interface ModletEmitResult {
  *   `<slug>.stealify.<abi8>.<sig8>.<impl8>.manifest.json`
  */
 export function emitDepth1Modlet(nb: StealifyNotebook, outDir: string): ModletEmitResult {
-  mkdirSync(outDir, { recursive: true });
+  posixMkdirSync(outDir);
   const slug = nb.urn.split('/').pop()?.replace(/[^a-z0-9_-]/gi, '-') || 'notebook';
   const baseName = `${slug}.stealify.${nb.abi}.${nb.signature}.${nb.impl}`;
 
   const mdPath = join(outDir, `${baseName}.md`);
   const manifestPath = join(outDir, `${baseName}.manifest.json`);
 
-  writeFileSync(mdPath, compileNotebookToMarkdown(nb), 'utf8');
-  writeFileSync(
+  posixWriteTextSync(mdPath, compileNotebookToMarkdown(nb));
+  posixWriteTextSync(
     manifestPath,
     JSON.stringify(
       {
@@ -201,7 +208,6 @@ export function emitDepth1Modlet(nb: StealifyNotebook, outDir: string): ModletEm
       null,
       2,
     ) + '\n',
-    'utf8',
   );
 
   return {
@@ -319,12 +325,11 @@ function stripCommentsAndTemplateBodies(src: string): string {
 }
 
 function walkTsFiles(dir: string, out: string[]): void {
-  if (!existsSync(dir)) return;
-  for (const name of readdirSync(dir)) {
+  if (!posixExistsSync(dir)) return;
+  for (const name of posixReadDirSync(dir)) {
     if (SKIP_DIRS.has(name)) continue;
     const full = join(dir, name);
-    const st = statSync(full);
-    if (st.isDirectory()) {
+    if (posixIsDirectorySync(full)) {
       walkTsFiles(full, out);
     } else if (/\.(?:stealify\.ts|mts|ts)$/.test(name) && !name.endsWith('.d.ts')) {
       out.push(full);
@@ -345,7 +350,7 @@ export function extractStaticGraph(rootDir: string): StaticCodeGraph {
   let symbolCount = 0;
 
   for (const absFile of absFiles) {
-    const src = readFileSync(absFile, 'utf8');
+    const src = posixReadTextSync(absFile);
     const cleanSrc = stripCommentsAndTemplateBodies(src);
     const rel = relative(absRoot, absFile).replace(/\\/g, '/');
     const importSpecs = new Set<string>();
@@ -369,7 +374,7 @@ export function extractStaticGraph(rootDir: string): StaticCodeGraph {
             to: relative(absRoot, resolvedTarget).replace(/\\/g, '/'),
             specifier: spec,
           });
-        } else if (spec.endsWith('.json') && existsSync(candidate)) {
+        } else if (spec.endsWith('.json') && posixExistsSync(candidate)) {
           edges.push({
             from: rel,
             to: relative(absRoot, candidate).replace(/\\/g, '/'),

@@ -5,9 +5,40 @@
  * Isolates all `node:fs` / `node:path` coupling behind the portable StoragePort
  * interface, with strict path-traversal rejection and deterministic sorted listing.
  */
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import type { StoragePort } from './storage-port.mts';
+
+/**
+ * Synchronous POSIX helpers isolated inside `storage-adapter-posix.mts` so
+ * runtime modules keep zero direct `node:fs` imports while preserving
+ * backwards-compatible synchronous APIs.
+ */
+export function posixExistsSync(filePath: string): boolean {
+  return existsSync(filePath);
+}
+
+export function posixReadTextSync(filePath: string): string {
+  return readFileSync(filePath, 'utf8');
+}
+
+export function posixWriteTextSync(filePath: string, content: string): void {
+  mkdirSync(dirname(filePath), { recursive: true });
+  writeFileSync(filePath, content, 'utf8');
+}
+
+export function posixMkdirSync(dirPath: string): void {
+  mkdirSync(dirPath, { recursive: true });
+}
+
+export function posixReadDirSync(dirPath: string): string[] {
+  return readdirSync(dirPath);
+}
+
+export function posixIsDirectorySync(filePath: string): boolean {
+  return statSync(filePath).isDirectory();
+}
 
 function isEnoent(err: unknown): boolean {
   return (

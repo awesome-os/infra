@@ -4,8 +4,8 @@
  * SemVer-Triplet ABI/signature/impl drift detector, downstream impact analyzer,
  * and local workspace org auditor).
  */
-import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { posixExistsSync, posixReadTextSync } from './storage-adapter-posix.mts';
 
 export type OrgLayer =
   | 'org'
@@ -66,7 +66,7 @@ export function classifyTripletDrift(oldVersion: string, newVersion: string): Tr
 }
 
 export function loadDeps(rootDir: string): DepsManifest {
-  return JSON.parse(readFileSync(join(rootDir, 'DEPS.json'), 'utf8')) as DepsManifest;
+  return JSON.parse(posixReadTextSync(join(rootDir, 'DEPS.json'))) as DepsManifest;
 }
 
 /**
@@ -151,7 +151,7 @@ export interface RepoAuditResult {
 export function auditLocalWorkspace(deps: DepsManifest, capabilitiesRoot: string): RepoAuditResult[] {
   return deps.repos.map((r) => {
     const dir = join(capabilitiesRoot, r.name);
-    if (!existsSync(dir)) {
+    if (!posixExistsSync(dir)) {
       return {
         name: r.name,
         present: false,
@@ -163,15 +163,15 @@ export function auditLocalWorkspace(deps: DepsManifest, capabilitiesRoot: string
       };
     }
     const licPath = join(dir, 'LICENSE');
-    const licText = existsSync(licPath) ? readFileSync(licPath, 'utf8') : '';
+    const licText = posixExistsSync(licPath) ? posixReadTextSync(licPath) : '';
     const hasApacheLicense2027 =
       licText.includes('Apache License') && licText.includes('2027 AwesomeOs contributors');
     const manifestPath = join(dir, 'manifest.json');
-    const hasManifest = existsSync(manifestPath);
-    const hasPrebuilt = existsSync(join(dir, 'prebuilt', 'manifest'));
+    const hasManifest = posixExistsSync(manifestPath);
+    const hasPrebuilt = posixExistsSync(join(dir, 'prebuilt', 'manifest'));
     let localVersion: string | null = null;
     if (hasManifest) {
-      const m = JSON.parse(readFileSync(manifestPath, 'utf8')) as { version?: string };
+      const m = JSON.parse(posixReadTextSync(manifestPath)) as { version?: string };
       localVersion = m.version ?? null;
     }
     const drift = localVersion ? classifyTripletDrift(r.version, localVersion) : 'none';

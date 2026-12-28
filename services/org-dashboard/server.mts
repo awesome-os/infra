@@ -6,12 +6,13 @@
  * & layer filtering, live GitHub Actions badge links, SemVer-Triplet versions,
  * and JSON endpoints (`/`, `/api/deps`, `/api/graph`).
  */
-import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOrgGraph, loadDeps, type DepRepoEntry, type DepsManifest, type OrgGraph, type OrgLayer } from '../../src/deps.mts';
+import { createPosixStorageAdapter, posixExistsSync, posixReadTextSync } from '../../src/storage-adapter-posix.mts';
+import type { StoragePort } from '../../src/storage-port.mts';
 
 interface IdentityEntrySummary {
   name: string;
@@ -57,9 +58,9 @@ interface LedgerSummary {
 }
 
 function readJsonFileSafe<T>(filePath: string): T | null {
-  if (!existsSync(filePath)) return null;
+  if (!posixExistsSync(filePath)) return null;
   try {
-    return JSON.parse(readFileSync(filePath, 'utf8')) as T;
+    return JSON.parse(posixReadTextSync(filePath)) as T;
   } catch {
     return null;
   }
@@ -915,60 +916,70 @@ export function renderOrgDashboardHtml(
 
 export class OrgDashboardServer {
   readonly #rootDir: string;
+  readonly #storage: StoragePort;
   readonly #server: http.Server;
 
-  constructor(rootDir = root) {
+  constructor(rootDir = root, storage: StoragePort = createPosixStorageAdapter(rootDir)) {
     this.#rootDir = rootDir;
-    this.#server = http.createServer((req, res) => {
-      if (
-        req.url === '/api/releases' ||
-        req.url === '/api/dlls' ||
-        req.url === '/api/mirrors' ||
-        req.url === '/api/identity' ||
-        req.url === '/api/history'
-      ) {
-        const fileMap: Record<string, string> = {
-          '/api/releases': 'releases.json',
-          '/api/dlls': 'dll-versions.json',
-          '/api/mirrors': 'mirrors.json',
-          '/api/identity': 'identity-registry.json',
-          '/api/history': 'org-history-graph.json',
-        };
-        const target = join(this.#rootDir, 'manifests', fileMap[req.url]);
-        if (!existsSync(target)) {
-          res.writeHead(404, { 'content-type': 'application/json' });
-          res.end(JSON.stringify({ error: `Not found: manifests/${fileMap[req.url]}` }));
+    this.#storage = storage;
+    this.#server = http.createServer(async (req, res) => {
+      try {
+        if (
+          req.url === '/api/releases' ||
+          req.url === '/api/dlls' ||
+          req.url === '/api/mirrors' ||
+          req.url === '/api/identity' ||
+          req.url === '/api/history'
+        ) {
+          const fileMap: Record<string, string> = {
+            '/api/releases': 'releases.json',
+            '/api/dlls': 'dll-versions.json',
+            '/api/mirrors': 'mirrors.json',
+            '/api/identity': 'identity-registry.json',
+            '/api/history': 'org-history-graph.json',
+          };
+          const key = `manifests/${fileMap[req.url]}`;
+          const bytes = await this.#storage.get(key);
+          if (!bytes) {
+            res.writeHead(404, { 'content-type': 'application/json' });
+            res.end(JSON.stringify({ error: `Not found: ${key}` }));
+            return;
+          }
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(Buffer.from(bytes));
           return;
         }
-        res.writeHead(200, { 'content-type': 'application/json' });
-        res.end(readFileSync(target, 'utf8'));
-        return;
-      }
-      if (req.url === '/examples/org-health.stealify.md') {
-        const target = join(this.#rootDir, 'examples', 'org-health.stealify.md');
-        if (!existsSync(target)) {
-          res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-          res.end('Not found: examples/org-health.stealify.md');
+        if (req.url === '/examples/org-health.stealify.md') {
+          const key = 'examples/org-health.stealify.md';
+          const bytes = await this.#storage.get(key);
+          if (!bytes) {
+            res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+            res.end(`Not found: ${key}`);
+            return;
+          }
+          res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8' });
+          res.end(Buffer.from(bytes));
           return;
         }
-        res.writeHead(200, { 'content-type': 'text/markdown; charset=utf-8' });
-        res.end(readFileSync(target, 'utf8'));
-        return;
+        const deps = loadDeps(this.#rootDir);
+        const graph = buildOrgGraph(deps);
+        if (req.url === '/api/deps') {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify(deps));
+          return;
+        }
+        if (req.url === '/api/graph') {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify(graph));
+          return;
+        }
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        res.end(renderOrgDashboardHtml(deps, graph, loadLedgerSummary(this.#rootDir)));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        res.writeHead(500, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: message }));
       }
-      const deps = loadDeps(this.#rootDir);
-      const graph = buildOrgGraph(deps);
-      if (req.url === '/api/deps') {
-        res.writeHead(200, { 'content-type': 'application/json' });
-        res.end(JSON.stringify(deps));
-        return;
-      }
-      if (req.url === '/api/graph') {
-        res.writeHead(200, { 'content-type': 'application/json' });
-        res.end(JSON.stringify(graph));
-        return;
-      }
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      res.end(renderOrgDashboardHtml(deps, graph, loadLedgerSummary(this.#rootDir)));
     });
   }
 
