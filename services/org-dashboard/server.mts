@@ -412,7 +412,7 @@ export function renderOrgDashboardHtml(
       const external = isExternalOrg(r, deps.org);
       const idEntry = ledger.identity.byName[r.name] ?? ledger.identity.byName[r.repo];
       const gradeBadge = idEntry
-        ? ` <span class="grade-badge grade-${esc(idEntry.grade)}" title="Quality Score: ${idEntry.qualityScore}/100 · URN: ${esc(idEntry.urn)}">${esc(idEntry.grade)}</span>`
+        ? ` <osmium-status-badge class="grade-badge grade-${esc(idEntry.grade)}" data-urn="urn:b8g:ui:status-badge" kind="grade" tone="${esc(idEntry.grade)}" title="Quality Score: ${idEntry.qualityScore}/100 · URN: ${esc(idEntry.urn)}">${esc(idEntry.grade)}</osmium-status-badge>`
         : '';
       const urnLine = idEntry
         ? `\n          <div class="urn-id" title="Unified Identity URN (Quality ${idEntry.qualityScore}/100)">${esc(idEntry.urn)}</div>`
@@ -434,10 +434,10 @@ export function renderOrgDashboardHtml(
         .toLowerCase();
       return `<tr data-name="${esc(r.name)}" data-layer="${esc(r.layer)}" data-org="${esc(org)}" data-search="${esc(searchBlob)}">
         <td>
-          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>${external ? ` <span class="org-badge" title="Cross-org repository: ${esc(org)}">${esc(org)}</span>` : ''}${gradeBadge}
+          <a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>${external ? ` <osmium-status-badge class="org-badge" data-urn="urn:b8g:ui:status-badge" kind="org" tone="external" title="Cross-org repository: ${esc(org)}">${esc(org)}</osmium-status-badge>` : ''}${gradeBadge}
           <div class="cap-id">${esc(r.capabilityId)}</div>${urnLine}${r.notes ? `\n          <div class="cap-id" title="${esc(r.notes)}">${esc(r.notes)}</div>` : ''}
         </td>
-        <td><span class="badge layer-${esc(r.layer)}">${esc(r.layer)}</span></td>
+        <td><osmium-status-badge class="badge layer-${esc(r.layer)}" data-urn="urn:b8g:ui:status-badge" kind="layer" tone="${esc(r.layer)}">${esc(r.layer)}</osmium-status-badge></td>
         <td>
           <a class="actions-badge" href="https://github.com/${esc(r.repo)}/actions" target="_blank" rel="noopener" title="View GitHub Actions workflows for ${esc(r.repo)}">
             <span class="ab-k">Actions</span><span class="ab-v">CI ↗</span>
@@ -457,7 +457,7 @@ export function renderOrgDashboardHtml(
     ? ledger.mirrors.items
         .map(
           (m) =>
-            `<span class="mirror-pill status-${esc(m.status)}" title="${esc(m.label)} (${esc(m.baseUrl)})">${esc(m.id)} · ${esc(m.status)}</span>`,
+            `<osmium-status-badge class="mirror-pill status-${esc(m.status)}" data-urn="urn:b8g:ui:status-badge" kind="mirror" tone="${esc(m.status)}" title="${esc(m.label)} (${esc(m.baseUrl)})">${esc(m.id)} · ${esc(m.status)}</osmium-status-badge>`,
         )
         .join('')
     : '<span class="sub">No mirror registry loaded</span>';
@@ -470,7 +470,7 @@ export function renderOrgDashboardHtml(
     ? gradeOrder
         .map(
           (g) =>
-            `<span class="grade-pill grade-${g}" title="Repositories with grade ${g}">${g}:${ledger.identity.byGrade[g] ?? 0}</span>`,
+            `<osmium-status-badge class="grade-pill grade-${g}" data-urn="urn:b8g:ui:status-badge" kind="grade" tone="${g}" title="Repositories with grade ${g}">${g}:${ledger.identity.byGrade[g] ?? 0}</osmium-status-badge>`,
         )
         .join('')
     : '<span class="sub">No identity registry loaded</span>';
@@ -502,8 +502,34 @@ export function renderOrgDashboardHtml(
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Awesome-OS Infra — Org Control Plane</title>
 <style>
+  :root {
+    --osm-bg: #0f172a;
+    --osm-surface: #1e293b;
+    --osm-surface-deep: #0b1220;
+    --osm-border: #334155;
+    --osm-text: #e2e8f0;
+    --osm-text-strong: #f8fafc;
+    --osm-muted: #94a3b8;
+    --osm-accent: #38bdf8;
+    --osm-ok: #10b981;
+    --osm-warn: #f59e0b;
+    --osm-bad: #ef4444;
+    --osm-purple: #a855f7;
+    --osm-mono: ui-monospace, Consolas, monospace;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; padding: 24px 28px; }
+  body { background: var(--osm-bg); color: var(--osm-text); font-family: system-ui, -apple-system, sans-serif; padding: 24px 28px; }
+  osmium-metric-card, osmium-status-badge, osmium-target-chip { box-sizing: border-box; }
+  osmium-metric-card { display: block; background: var(--osm-surface); border: 1px solid var(--osm-border); border-radius: 10px; padding: 12px 16px; min-width: 0; }
+  osmium-status-badge { display: inline-block; vertical-align: middle; }
+  osmium-target-chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-family: var(--osm-mono); border: 1px solid var(--osm-border); color: var(--osm-text); background: rgba(148, 163, 184, 0.12); }
+  osmium-target-chip[tone="sky"] { background: rgba(14, 165, 233, 0.16); border-color: rgba(14, 165, 233, 0.4); color: #7dd3fc; }
+  osmium-target-chip[tone="violet"] { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.4); color: #c4b5fd; }
+  osmium-target-chip[tone="emerald"] { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+  osmium-target-chip[tone="amber"] { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+  .arch-matrix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin-bottom: 10px; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; background: rgba(15, 23, 42, 0.55); font-size: 12px; }
+  .arch-matrix strong { color: var(--osm-text); margin-right: 4px; }
+  .arch-matrix-tuple { margin-left: auto; color: var(--osm-muted); font-family: var(--osm-mono); font-size: 11px; }
   .wrap { max-width: 1440px; margin: 0 auto; }
   .hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
   h1 { font-size: 22px; margin-bottom: 4px; color: #38bdf8; }
@@ -638,34 +664,34 @@ export function renderOrgDashboardHtml(
   </div>
 
   <section class="ledger-grid" aria-label="Release & DLL Ledger Summary">
-    <div class="ledger-card">
+    <osmium-metric-card class="ledger-card" data-urn="urn:b8g:ui:metric-card" label="Release Ledger" href="/api/releases">
       <div class="ledger-card-hdr">
         <span class="ledger-card-title">Release Ledger</span>
         <a class="ledger-api-link" href="/api/releases">/api/releases</a>
       </div>
       <div class="ledger-metric">${ledger.releases.present ? `${ledger.releases.totalReleases} releases` : 'Unavailable'}</div>
       <div class="ledger-meta">${ledger.releases.present ? `${ledger.releases.repoCount} repos · ${ledger.releases.totalAssets} assets · updated ${esc(releasesUpdated)}` : 'manifests/releases.json not found'}</div>
-    </div>
-    <div class="ledger-card">
+    </osmium-metric-card>
+    <osmium-metric-card class="ledger-card" data-urn="urn:b8g:ui:metric-card" label="DLL &amp; Layer Ledger" href="/api/dlls">
       <div class="ledger-card-hdr">
         <span class="ledger-card-title">DLL &amp; Layer Ledger</span>
         <a class="ledger-api-link" href="/api/dlls">/api/dlls</a>
       </div>
       <div class="ledger-metric">${ledger.dlls.present ? `${ledger.dlls.entryCount} entries` : 'Unavailable'}</div>
       <div class="ledger-meta">${ledger.dlls.present ? `${ledger.dlls.sourceCount} sources · ${ledger.dlls.platformCount} platforms · updated ${esc(dllsUpdated)}` : 'manifests/dll-versions.json not found'}</div>
-    </div>
-    <div class="ledger-card">
+    </osmium-metric-card>
+    <osmium-metric-card class="ledger-card" data-urn="urn:b8g:ui:metric-card" label="Mirror Registry" href="/api/mirrors">
       <div class="ledger-card-hdr">
         <span class="ledger-card-title">Mirror Registry</span>
         <a class="ledger-api-link" href="/api/mirrors">/api/mirrors</a>
       </div>
       <div class="ledger-metric">${ledger.mirrors.items.length} mirrors</div>
       <div class="mirror-pills">${mirrorPills}</div>
-    </div>
+    </osmium-metric-card>
   </section>
 
   <section class="ledger-grid-2" aria-label="Unified Identity & Org History Summary">
-    <div class="ledger-card">
+    <osmium-metric-card class="ledger-card" data-urn="urn:b8g:ui:metric-card" label="Unified Identity &amp; Quality Registry" href="/api/identity">
       <div class="ledger-card-hdr">
         <span class="ledger-card-title">Unified Identity &amp; Quality Registry</span>
         <a class="ledger-api-link" href="/api/identity">/api/identity</a>
@@ -673,26 +699,26 @@ export function renderOrgDashboardHtml(
       <div class="ledger-metric">${ledger.identity.present ? `${ledger.identity.repoCount} repos · Avg ${ledger.identity.averageScore}/100` : 'Unavailable'}</div>
       <div class="grade-pills">${gradePills}</div>
       <div class="ledger-meta">${esc(orgCountsText)}</div>
-    </div>
-    <div class="ledger-card">
+    </osmium-metric-card>
+    <osmium-metric-card class="ledger-card" data-urn="urn:b8g:ui:metric-card" label="Org History &amp; Sovereign Notebooks" href="/api/history">
       <div class="ledger-card-hdr">
         <span class="ledger-card-title">Org History &amp; Sovereign Notebooks</span>
         <a class="ledger-api-link" href="/api/history">/api/history</a>
       </div>
       <div class="ledger-metric">${ledger.history.present ? `awesome-os: ${ledger.history.awesomeOs.total} (${ledger.history.awesomeOs.active} active / ${ledger.history.awesomeOs.archived} archived)` : 'Unavailable'}</div>
       <div class="ledger-meta">${ledger.history.present ? `stealify: ${ledger.history.stealify.sampled}+ (${ledger.history.stealify.active2026} active 2026 / ${ledger.history.stealify.legacyPre2026} legacy) · ` : 'manifests/org-history-graph.json not found · '}<a href="./examples/org-health.stealify.md">examples/org-health.stealify.md</a></div>
-    </div>
+    </osmium-metric-card>
   </section>
 
   <section class="dag-card" aria-label="Interactive SVG Dependency Graph">
-    <div class="arch-matrix" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin-bottom:10px;border:1px solid rgba(148,163,184,0.2);border-radius:10px;background:rgba(15,23,42,0.55);font-size:12px;">
-      <strong style="color:#e2e8f0;margin-right:4px;">Target Matrix:</strong>
-      <span style="padding:3px 9px;border-radius:999px;background:rgba(14,165,233,0.16);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-family:monospace;">x86_64-v3-b8g_v1@dispatch</span>
-      <span style="padding:3px 9px;border-radius:999px;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;font-family:monospace;">x86_64-znver4-b8g_v1@static</span>
-      <span style="padding:3px 9px;border-radius:999px;background:rgba(139,92,246,0.16);border:1px solid rgba(139,92,246,0.4);color:#c4b5fd;font-family:monospace;">x86_64-znver5-b8g_v1@static</span>
-      <span style="padding:3px 9px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-family:monospace;">aarch64-v9a-b8g_v1@dispatch</span>
-      <span style="padding:3px 9px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-family:monospace;">riscv64-rva23-b8g_v1@static</span>
-      <span style="margin-left:auto;color:#94a3b8;font-family:monospace;font-size:11px;">Tuple: platform(compileroptimizertarget)-os-arch</span>
+    <div class="arch-matrix">
+      <strong>Target Matrix:</strong>
+      <osmium-target-chip data-urn="urn:b8g:ui:target-chip" tone="sky">x86_64-v3-b8g_v1@dispatch</osmium-target-chip>
+      <osmium-target-chip data-urn="urn:b8g:ui:target-chip" tone="violet">x86_64-znver4-b8g_v1@static</osmium-target-chip>
+      <osmium-target-chip data-urn="urn:b8g:ui:target-chip" tone="violet">x86_64-znver5-b8g_v1@static</osmium-target-chip>
+      <osmium-target-chip data-urn="urn:b8g:ui:target-chip" tone="emerald">aarch64-v9a-b8g_v1@dispatch</osmium-target-chip>
+      <osmium-target-chip data-urn="urn:b8g:ui:target-chip" tone="amber">riscv64-rva23-b8g_v1@static</osmium-target-chip>
+      <span class="arch-matrix-tuple">Tuple: platform(compileroptimizertarget)-os-arch</span>
     </div>
     <div class="dag-toolbar">
       <div class="dag-title">Interactive Layered SVG Dependency DAG (${deps.repos.length} repos · ${graph.edges.length} edges)</div>
@@ -748,6 +774,35 @@ export function renderOrgDashboardHtml(
 
 <script>
 (() => {
+  // --- Zero-dep Osmium Custom Elements (Light-DOM progressive enhancement aligned with UI_ELEMENT_REGISTRY) ---
+  if (typeof customElements !== 'undefined') {
+    class OsmiumMetricCard extends HTMLElement {
+      connectedCallback() {
+        if (!this.hasAttribute('data-urn')) this.setAttribute('data-urn', 'urn:b8g:ui:metric-card');
+        if (!this.hasAttribute('role')) this.setAttribute('role', 'region');
+        const label = this.getAttribute('label');
+        if (label && !this.hasAttribute('aria-label')) this.setAttribute('aria-label', label);
+        this.dataset.osmiumUpgraded = 'true';
+      }
+    }
+    class OsmiumStatusBadge extends HTMLElement {
+      connectedCallback() {
+        if (!this.hasAttribute('data-urn')) this.setAttribute('data-urn', 'urn:b8g:ui:status-badge');
+        if (!this.hasAttribute('role')) this.setAttribute('role', 'status');
+        this.dataset.osmiumUpgraded = 'true';
+      }
+    }
+    class OsmiumTargetChip extends HTMLElement {
+      connectedCallback() {
+        if (!this.hasAttribute('data-urn')) this.setAttribute('data-urn', 'urn:b8g:ui:target-chip');
+        this.dataset.osmiumUpgraded = 'true';
+      }
+    }
+    if (!customElements.get('osmium-metric-card')) customElements.define('osmium-metric-card', OsmiumMetricCard);
+    if (!customElements.get('osmium-status-badge')) customElements.define('osmium-status-badge', OsmiumStatusBadge);
+    if (!customElements.get('osmium-target-chip')) customElements.define('osmium-target-chip', OsmiumTargetChip);
+  }
+
   const DATA = ${graphClientData};
   const repoMap = new Map(DATA.repos.map((r) => [r.name, r]));
 
@@ -865,7 +920,7 @@ export function renderOrgDashboardHtml(
     const info = repoMap.get(selectedRepo);
     if (info) {
       infoBar.innerHTML =
-        '<span><strong>' + info.name + '</strong>' + (info.external ? ' <span class="org-badge">' + info.org + '</span>' : '') + ' (' + info.layer + ')</span>' +
+        '<span><strong>' + info.name + '</strong>' + (info.external ? ' <osmium-status-badge class="org-badge" data-urn="urn:b8g:ui:status-badge" kind="org" tone="external">' + info.org + '</osmium-status-badge>' : '') + ' (' + info.layer + ')</span>' +
         '<span><span class="legend-dot" style="background:#f59e0b"></span>Upstream: <strong>' + upSet.size + '</strong></span>' +
         '<span><span class="legend-dot" style="background:#10b981"></span>Downstream: <strong>' + downSet.size + '</strong></span>' +
         '<a href="https://github.com/' + info.repo + '" target="_blank" rel="noopener">GitHub ↗</a>' +

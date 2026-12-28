@@ -128,6 +128,16 @@ test('OrgDashboardServer serves HTML dashboard and /api/deps + /api/graph JSON',
     assert.ok(html.includes('/api/history'));
     assert.ok(html.includes('grade-badge'));
     assert.ok(html.includes('urn:b8g:cap:awesome-os/'));
+    assert.ok(html.includes('<osmium-metric-card'));
+    assert.ok(html.includes('<osmium-status-badge'));
+    assert.ok(html.includes('<osmium-target-chip'));
+    assert.ok(html.includes('data-urn="urn:b8g:ui:metric-card"'));
+    assert.ok(html.includes('data-urn="urn:b8g:ui:status-badge"'));
+    assert.ok(html.includes('data-urn="urn:b8g:ui:target-chip"'));
+    assert.ok(html.includes("customElements.define('osmium-metric-card'"));
+    assert.ok(html.includes("customElements.define('osmium-status-badge'"));
+    assert.ok(html.includes("customElements.define('osmium-target-chip'"));
+    assert.ok(html.includes('--osm-surface:'));
     assert.ok(html.includes('./examples/org-health.stealify.md'));
   } finally {
     await srv.close();
