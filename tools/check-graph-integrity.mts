@@ -18,6 +18,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'n
 import { extname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
+import { checkAbiSealing, type AbiSealRecord, type AbiSealingReport } from '../src/sealing.mts';
 
 export interface DepRepoEntry {
   name: string;
@@ -103,6 +104,7 @@ export interface IntegrityReport {
   islands: IslandRepo[];
   crossOrg: CrossOrgReport;
   urlAudit?: UrlAuditReport;
+  sealCheck?: AbiSealingReport;
   warnings: string[];
   errors: string[];
 }
@@ -609,6 +611,23 @@ export function formatReportText(report: IntegrityReport): string {
     }
   }
 
+  if (report.sealCheck) {
+    lines.push('');
+    lines.push(
+      `=== ABI Sealing Gate (${report.sealCheck.preservedAbis}/${report.sealCheck.sealedCount} sealed ABIs preserved) ===`,
+    );
+    if (report.sealCheck.violations.length === 0) {
+      lines.push('OK: No ABI sealing violations detected.');
+    } else {
+      for (const v of report.sealCheck.violations) {
+        lines.push(`ERROR (${v.kind}): ${v.message}`);
+      }
+    }
+    for (const w of report.sealCheck.warnings) {
+      lines.push(`WARN: ${w}`);
+    }
+  }
+
   lines.push('');
   const status = !report.ok ? 'FAIL' : report.warnings.length > 0 ? 'PASS (with warnings)' : 'PASS';
   lines.push(`Status: ${status}`);
@@ -621,6 +640,9 @@ interface CliArgs {
   json: boolean;
   scanUrls: string[];
   checkRemote: boolean;
+  sealCheck: boolean;
+  registryPath: string;
+  baselineRegistryPath?: string;
 }
 
 function parseArgs(argv: string[]): CliArgs {
@@ -629,6 +651,9 @@ function parseArgs(argv: string[]): CliArgs {
   let json = false;
   const scanUrls: string[] = [];
   let checkRemote = false;
+  let sealCheck = false;
+  let registryPath = 'manifests/identity-registry.json';
+  let baselineRegistryPath: string | undefined;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -646,24 +671,37 @@ function parseArgs(argv: string[]): CliArgs {
       scanUrls.push(...arg.slice('--scan-urls='.length).split(',').map((s) => s.trim()).filter(Boolean));
     } else if (arg === '--check-remote') {
       checkRemote = true;
+    } else if (arg === '--seal-check') {
+      sealCheck = true;
+    } else if (arg === '--registry' && argv[i + 1]) {
+      registryPath = argv[++i];
+    } else if (arg.startsWith('--registry=')) {
+      registryPath = arg.slice('--registry='.length);
+    } else if (arg === '--baseline-registry' && argv[i + 1]) {
+      baselineRegistryPath = argv[++i];
+    } else if (arg.startsWith('--baseline-registry=')) {
+      baselineRegistryPath = arg.slice('--baseline-registry='.length);
     } else if (arg === '-h' || arg === '--help') {
       console.log(
         [
           'Usage: node tools/check-graph-integrity.mts [options]',
           '',
           'Options:',
-          '  --deps <path>         Path to DEPS.json (default: DEPS.json)',
-          '  --strict-islands      Exit 1 if any unreferenced island core repos exist',
-          '  --json                Output structured JSON report',
-          '  --scan-urls <paths>   Comma-separated files/dirs to scan for manifest.json / .desktop URLs',
-          '  --check-remote        Probe extracted URLs over HTTP(S) HEAD/GET',
+          '  --deps <path>               Path to DEPS.json (default: DEPS.json)',
+          '  --strict-islands            Exit 1 if any unreferenced island core repos exist',
+          '  --json                      Output structured JSON report',
+          '  --scan-urls <paths>         Comma-separated files/dirs to scan for manifest.json / .desktop URLs',
+          '  --check-remote              Probe extracted URLs over HTTP(S) HEAD/GET',
+          '  --seal-check                Run ABI Sealing Gate against manifests/identity-registry.json',
+          '  --registry <path>           Path to candidate identity registry JSON',
+          '  --baseline-registry <path>  Optional baseline identity registry JSON to compare against',
         ].join('\n'),
       );
       process.exit(0);
     }
   }
 
-  return { depsPath, strictIslands, json, scanUrls, checkRemote };
+  return { depsPath, strictIslands, json, scanUrls, checkRemote, sealCheck, registryPath, baselineRegistryPath };
 }
 
 async function main(): Promise<void> {
@@ -682,6 +720,37 @@ async function main(): Promise<void> {
     scanUrls: args.scanUrls,
     checkRemote: args.checkRemote,
   });
+
+  if (args.sealCheck) {
+    const resolvedRegistry = resolve(args.registryPath);
+    if (!existsSync(resolvedRegistry)) {
+      console.error(`ERROR: Registry file not found: ${resolvedRegistry}`);
+      process.exit(1);
+    }
+    const nextReg = JSON.parse(readFileSync(resolvedRegistry, 'utf8')) as { entries?: AbiSealRecord[] };
+    const nextEntries = nextReg.entries ?? [];
+    let prevEntries = nextEntries;
+    if (args.baselineRegistryPath) {
+      const resolvedBaseline = resolve(args.baselineRegistryPath);
+      if (!existsSync(resolvedBaseline)) {
+        console.error(`ERROR: Baseline registry file not found: ${resolvedBaseline}`);
+        process.exit(1);
+      }
+      const prevReg = JSON.parse(readFileSync(resolvedBaseline, 'utf8')) as { entries?: AbiSealRecord[] };
+      prevEntries = prevReg.entries ?? [];
+    }
+    const sealCheck = checkAbiSealing(prevEntries, nextEntries);
+    report.sealCheck = sealCheck;
+    if (!sealCheck.ok) {
+      report.ok = false;
+      for (const v of sealCheck.violations) {
+        report.errors.push(`ABI Sealing (${v.kind}): ${v.message}`);
+      }
+    }
+    for (const w of sealCheck.warnings) {
+      report.warnings.push(`ABI Sealing: ${w}`);
+    }
+  }
 
   if (args.json) {
     console.error(`[timing] check-graph-integrity -> ${report.timingMs.toFixed(2)} ms`);
