@@ -20,6 +20,8 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { checkAbiSealing, type AbiSealRecord, type AbiSealingReport } from '../src/sealing.mts';
 
+export type GraphRole = 'standalone' | 'mirror' | 'spec' | 'archive';
+
 export interface DepRepoEntry {
   name: string;
   repo?: string;
@@ -31,6 +33,9 @@ export interface DepRepoEntry {
   depth?: number;
   column?: number;
   displayDepth?: number;
+  status?: string;
+  graphRole?: GraphRole;
+  standalone?: boolean;
 }
 
 export interface DepsManifest {
@@ -111,6 +116,16 @@ export interface IntegrityReport {
 
 const REQUIRED_CROSS_ORGS = ['stealify', 'dockerimages'] as const;
 const ISLAND_BASE_DEPS = ['.github', 'buildchain'] as const;
+const ISLAND_EXEMPT_ROLES = new Set<string>(['standalone', 'mirror', 'spec', 'archive']);
+const ISLAND_EXEMPT_STATUSES = new Set<string>(['spec-placeholder', 'mirror', 'upstream-fork', 'archived']);
+
+export function isIslandExempt(entry: DepRepoEntry): boolean {
+  if (entry.standalone === true) return true;
+  if (entry.graphRole && ISLAND_EXEMPT_ROLES.has(entry.graphRole)) return true;
+  if (entry.status && ISLAND_EXEMPT_STATUSES.has(entry.status)) return true;
+  if (entry.layer === 'spec') return true;
+  return false;
+}
 
 export function detectDanglingEdges(repos: DepRepoEntry[]): DanglingEdge[] {
   const names = new Set(repos.map((r) => r.name));
@@ -282,6 +297,7 @@ export function detectIslandRepos(repos: DepRepoEntry[]): IslandRepo[] {
   const islands: IslandRepo[] = [];
 
   for (const r of repos) {
+    if (isIslandExempt(r)) continue;
     const uniqueDeps = [...new Set(r.dependsOn ?? [])].sort();
     const isBaseOnly = uniqueDeps.join(',') === baseKey;
     if (isBaseOnly && (consumers.get(r.name) ?? 0) === 0) {

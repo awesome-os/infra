@@ -180,7 +180,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone Awesome-OS benchmarker capability."
     },
     {
       "name": "cap-oversight",
@@ -229,7 +231,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone Three.js PBR viewport capability."
     },
     {
       "name": "cap-showcase-games",
@@ -245,7 +249,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone showcase games capability."
     },
     {
       "name": "cap-skia",
@@ -461,7 +467,10 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "upstream-fork",
+      "graphRole": "mirror",
+      "notes": "Upstream fork of rxrbln/rivr programming language."
     },
     {
       "name": "cap-rkanary",
@@ -630,7 +639,10 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "upstream-fork",
+      "graphRole": "mirror",
+      "notes": "Upstream fork of lemanschik/cap-oser-composer (Open Systems Engineering Roadmap curriculum)."
     },
     {
       "name": "cap-electron",
@@ -663,7 +675,10 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "upstream-fork",
+      "graphRole": "mirror",
+      "notes": "Upstream fork of LiberNT/LiberNT with Awesome-OS integration docs."
     },
     {
       "name": "cap-vm-primitives",
@@ -679,7 +694,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone zero-dependency VM primitives (ivshmem seqlock, VFIO IOMMU validator, host preflight)."
     },
     {
       "name": "cap-npm-debloat",
@@ -695,7 +712,9 @@
       "zone": "toolchain",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone zero-dependency HTTP .npmrc overlay registry and import linter."
     },
     {
       "name": "cap-stealify-rings",
@@ -727,7 +746,9 @@
       "zone": "toolchain",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone CLI/library enforcing .stealify-rules (SEC001-003, MEM001-002, LANG001)."
     },
     {
       "name": "cap-holo-compiler",
@@ -752,7 +773,8 @@
       "layer": "boot",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "awesome-oci"
       ],
       "commit": "5678afe",
       "version": "0.0.0-tfe905f79.0e00e006.19fb5c24.0",
@@ -768,7 +790,9 @@
       "layer": "boot",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "awesome-oci",
+        "cas-netboot"
       ],
       "commit": "302f39a",
       "version": "0.0.0-tfbb1854e.ef0a86ee.415007e5.0",
@@ -784,7 +808,8 @@
       "layer": "kernel",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "maintenance-workflows"
       ],
       "commit": "c2d4ef0",
       "version": "0.0.0-tef50cca4.6b20004e.d99622d2.0",
@@ -809,7 +834,8 @@
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
       "status": "spec-placeholder",
-      "notes": "Spec/SVG repo only (no package.json/manifest.json/source code)."
+      "notes": "Spec/SVG repo only (no package.json/manifest.json/source code).",
+      "graphRole": "spec"
     },
     {
       "name": "Osmium",
@@ -827,7 +853,8 @@
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
       "status": "spec-placeholder",
-      "notes": "Spec/README repo only; conceptually references ugdf-b8g / shell-b8g / node-b8g / b8g.wasm."
+      "notes": "Spec/README repo only; conceptually references ugdf-b8g / shell-b8g / node-b8g / b8g.wasm.",
+      "graphRole": "spec"
     },
     {
       "name": "UGDF",
@@ -845,7 +872,8 @@
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
       "status": "spec-placeholder",
-      "notes": "Spec/SVG repo only (ugdf_v1.svg, README.md)."
+      "notes": "Spec/SVG repo only (ugdf_v1.svg, README.md).",
+      "graphRole": "spec"
     },
     {
       "name": "react-native-ugdf",
@@ -863,7 +891,8 @@
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
       "status": "upstream-fork",
-      "notes": "Public fork of wcandillon/react-native-skia (distinct from local awesome-os-display-kit/intersections/react-native-ugdf)."
+      "notes": "Public fork of wcandillon/react-native-skia (distinct from local awesome-os-display-kit/intersections/react-native-ugdf).",
+      "graphRole": "mirror"
     },
     {
       "name": "cap-interactiv-presentation-stream-integration",
@@ -879,7 +908,9 @@
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Standalone multi-platform streaming and interactive presentation capability."
     },
     {
       "name": "holo-v11",
@@ -906,7 +937,8 @@
       "layer": "toolchain",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "rolling-base"
       ],
       "commit": "a83ff67",
       "version": "0.0.0-t2e70ec3b.ee06fe98.81daf85e.0",
@@ -996,7 +1028,10 @@
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "upstream-fork",
+      "graphRole": "mirror",
+      "notes": "Upstream fork of avillagran/omarchy-task-manager."
     },
     {
       "name": "chromium-baseline",
@@ -1005,7 +1040,8 @@
       "layer": "capability",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "maintenance-workflows"
       ],
       "commit": "ea906d5",
       "version": "0.0.0-t32388650.9c38a7c7.2f03f4be.0",
@@ -1021,7 +1057,8 @@
       "layer": "service",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "maintenance-workflows"
       ],
       "commit": "49c27fb",
       "version": "0.0.0-ta49364f6.826f9fc3.b96788bf.0",
@@ -1037,7 +1074,9 @@
       "layer": "capability",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "holo-v11",
+        "cap-holo-compiler"
       ],
       "commit": "c223690",
       "version": "0.0.0-t2d5f0567.100b3ca8.0147fc8c.0",
@@ -1053,7 +1092,8 @@
       "layer": "capability",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "holo-v11"
       ],
       "commit": "ff05912",
       "version": "0.0.0-tcbdd1eb7.9be033d3.d6c617bb.0",
@@ -1069,7 +1109,8 @@
       "layer": "capability",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "holo-v11"
       ],
       "commit": "a408480",
       "version": "0.0.0-tb5b23305.595621e1.ff6169ca.0",
@@ -1109,7 +1150,10 @@
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "status": "spec-placeholder",
+      "graphRole": "spec",
+      "notes": "Spec/README repo only (.github, README.md); HPC datacenter deployment profile."
     },
     {
       "name": "e2e-tests",
@@ -1118,7 +1162,8 @@
       "layer": "toolchain",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "stealify/stealify"
       ],
       "commit": "8a3a3c0",
       "version": "0.0.0-t816f25ab.3c200d3b.3c4e0342.0",
@@ -1134,7 +1179,8 @@
       "layer": "toolchain",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "maintenance-workflows"
       ],
       "commit": "6a734e2",
       "version": "0.0.0-t3066e38f.380ff48c.a191bf6e.0",
@@ -1340,7 +1386,9 @@
       "layer": "toolchain",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "holo-v11",
+        "cap-holo-compiler"
       ],
       "commit": "e67bd6c",
       "version": "0.0.0-t00000001.00000001.00000001.0",

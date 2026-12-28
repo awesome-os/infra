@@ -115,6 +115,31 @@ test('detects island core repos and respects --strict-islands', async () => {
   });
 });
 
+test('exempts explicitly marked standalone, spec, mirror, and archive repos from island warnings', async () => {
+  const manifest: DepsManifest = {
+    org: 'awesome-os',
+    repos: [
+      { name: '.github', repo: 'awesome-os/.github', layer: 'org', dependsOn: [] },
+      { name: 'buildchain', repo: 'awesome-os/buildchain', layer: 'toolchain', dependsOn: ['.github'] },
+      { name: 'spec-repo', repo: 'awesome-os/spec-repo', layer: 'capability', graphRole: 'spec', dependsOn: ['.github', 'buildchain'] },
+      { name: 'mirror-repo', repo: 'awesome-os/mirror-repo', layer: 'toolchain', graphRole: 'mirror', dependsOn: ['.github', 'buildchain'] },
+      { name: 'standalone-tool', repo: 'awesome-os/standalone-tool', layer: 'toolchain', graphRole: 'standalone', dependsOn: ['.github', 'buildchain'] },
+      { name: 'archive-repo', repo: 'awesome-os/archive-repo', layer: 'service', graphRole: 'archive', dependsOn: ['.github', 'buildchain'] },
+      { name: 'flag-repo', repo: 'awesome-os/flag-repo', layer: 'capability', standalone: true, dependsOn: ['.github', 'buildchain'] },
+      { name: 'layer-spec', repo: 'awesome-os/layer-spec', layer: 'spec', dependsOn: ['.github', 'buildchain'] },
+      { name: 'status-spec', repo: 'awesome-os/status-spec', layer: 'capability', status: 'spec-placeholder', dependsOn: ['.github', 'buildchain'] },
+      { name: 'real-island', repo: 'awesome-os/real-island', layer: 'capability', dependsOn: ['.github', 'buildchain'] },
+    ],
+  };
+
+  const report = await analyzeDepsGraph(manifest);
+  assert.equal(report.ok, true);
+  assert.deepEqual(
+    report.islands.map((i) => i.name),
+    ['real-island'],
+  );
+});
+
 test('counts cross-org coverage and warns when stealify/* or dockerimages/* are missing', async () => {
   const missingManifest: DepsManifest = {
     org: 'awesome-os',
