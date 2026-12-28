@@ -20,10 +20,16 @@ jobs:
           node-version: "24"
       - run: npm run graph
       - run: npm test
+      - name: Strict FS coupling gate
+        run: node tools/audit-fs-coupling.mts --strict
+      - name: Cross-host determinism gate
+        run: node tools/check-determinism.mts --check
+      - name: ABI sealing & strict islands gate
+        run: node tools/check-graph-integrity.mts --strict-islands --seal-check
 
   graph-integrity:
     uses: awesome-os/maintenance-workflows/.github/workflows/reusable-graph-audit.yml@main
     with:
       deps_path: DEPS.json
-      strict_islands: false
+      strict_islands: true
       node_version: "24"
