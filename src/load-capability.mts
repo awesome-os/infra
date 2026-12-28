@@ -18,6 +18,7 @@ import {
   type PrebuiltArtifactEntry,
   type PrebuiltDescriptorV3,
 } from './prebuilt-descriptor.mts';
+import type { StoragePort } from './storage-port.mts';
 
 export type CapabilityLoadSource = 'cas' | 'local-prebuilt' | 'registry' | 'url';
 
@@ -55,6 +56,8 @@ export interface CapabilityPolicyContext {
 }
 
 export interface CapabilityLoaderAdapters {
+  readonly cas?: StoragePort;
+  readonly localPrebuilt?: StoragePort;
   readonly readCas?: (
     spec: CapabilitySpec,
   ) => Promise<CapabilityReadResult | null | undefined>;
@@ -172,6 +175,42 @@ async function defaultFetchBytes(url: string): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+async function readFromStoragePort(
+  port: StoragePort,
+  spec: CapabilitySpec,
+): Promise<CapabilityReadResult | null> {
+  const descCandidates = [`${spec.id}.json`, `descriptors/${spec.id}.json`];
+  let rawDescriptor: Record<string, unknown> | null = null;
+  for (const key of descCandidates) {
+    const descBytes = await port.get(key);
+    if (descBytes) {
+      rawDescriptor = JSON.parse(new TextDecoder().decode(descBytes)) as Record<string, unknown>;
+      break;
+    }
+  }
+  if (!rawDescriptor) return null;
+
+  const descriptor = normalizeToPrebuiltV3(rawDescriptor, spec.id);
+  const artifact = selectArtifact(descriptor, spec);
+  if (!artifact) return null;
+
+  const byteCandidates: string[] = [];
+  if (artifact.sha256) {
+    byteCandidates.push(`sha256:${artifact.sha256.trim().toLowerCase()}`);
+  }
+  if (artifact.file) {
+    byteCandidates.push(artifact.file, `${spec.id}/${artifact.file}`);
+  }
+
+  for (const key of byteCandidates) {
+    const bytes = await port.get(key);
+    if (bytes) {
+      return { descriptor, artifact, bytes };
+    }
+  }
+  return null;
+}
+
 async function finalizeResult(
   adapters: CapabilityLoaderAdapters,
   spec: CapabilitySpec,
@@ -187,13 +226,22 @@ async function finalizeResult(
       ? artifact
       : { ...artifact, sha256, bytes: bytes.byteLength };
 
-  if (source !== 'cas' && adapters.writeCas) {
-    await adapters.writeCas({
-      descriptor,
-      artifact: resolvedArtifact,
-      bytes,
-      sha256,
-    });
+  if (source !== 'cas') {
+    if (adapters.writeCas) {
+      await adapters.writeCas({
+        descriptor,
+        artifact: resolvedArtifact,
+        bytes,
+        sha256,
+      });
+    }
+    if (adapters.cas) {
+      await adapters.cas.put(`sha256:${sha256}`, bytes);
+      if (adapters.cas.scheme !== 'cas') {
+        const descBytes = new TextEncoder().encode(JSON.stringify(descriptor));
+        await adapters.cas.put(`${spec.id}.json`, descBytes);
+      }
+    }
   }
 
   return {
@@ -222,8 +270,10 @@ export async function loadCapability(
   const fetchBytes = adapters.fetchBytes ?? defaultFetchBytes;
 
   // 1. CAS (local disk / B8P1 CAS)
-  if (adapters.readCas) {
-    const casHit = await adapters.readCas(spec);
+  if (adapters.readCas || adapters.cas) {
+    const casHit = adapters.readCas
+      ? await adapters.readCas(spec)
+      : await readFromStoragePort(adapters.cas!, spec);
     if (casHit) {
       const descriptor = normalizeToPrebuiltV3(
         casHit.descriptor as Record<string, unknown>,
@@ -238,8 +288,10 @@ export async function loadCapability(
   }
 
   // 2. Local prebuilt/ folder
-  if (adapters.readLocalPrebuilt) {
-    const localHit = await adapters.readLocalPrebuilt(spec);
+  if (adapters.readLocalPrebuilt || adapters.localPrebuilt) {
+    const localHit = adapters.readLocalPrebuilt
+      ? await adapters.readLocalPrebuilt(spec)
+      : await readFromStoragePort(adapters.localPrebuilt!, spec);
     if (localHit) {
       const descriptor = normalizeToPrebuiltV3(
         localHit.descriptor as Record<string, unknown>,
