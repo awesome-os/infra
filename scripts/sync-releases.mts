@@ -89,9 +89,77 @@ export const DEFAULT_MIRRORS: MirrorEntry[] = [
 ];
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const TRACKED_ORGS = ['awesome-os', 'stealify', 'dockerimages'] as const;
+export type TrackedOrg = (typeof TRACKED_ORGS)[number];
+const REPO_FULL_NAME_RE = /^[^/\s]+\/[^/\s]+$/;
 const VALID_MIRROR_STATUSES = new Set(['primary', 'mirror', 'planned']);
 const SEMVER_TRIPLET_RE = /^0\.0\.0-t[0-9a-f]{8}\.[0-9a-f]{8}\.[0-9a-f]{8}\.0$/i;
 const RAW_TRIPLET_RE = /^([0-9a-f]{8,16})\.([0-9a-f]{8,16})\.([0-9a-f]{8,16})$/i;
+
+export interface BuildManifestOptions {
+  includeCrossOrgFromDeps?: boolean;
+  depsPath?: string;
+  trackedOrgs?: readonly string[];
+  fetchReposForOrg?: (org: string) => Promise<string[]>;
+  fetchReleases?: (fullName: string) => Promise<ReleaseRecord[]>;
+  log?: (line: string) => void;
+}
+
+export function isNotFoundError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { status?: number; message?: string; stderr?: string | Buffer };
+  if (e.status === 404) return true;
+  const msg = `${e.message ?? ''} ${e.stderr ? String(e.stderr) : ''}`;
+  return /\b404\b|Not Found/i.test(msg);
+}
+
+/**
+ * Reads `DEPS.json` and returns sorted unique `owner/name` repo identifiers
+ * belonging to `trackedOrgs` (defaults to `awesome-os`, `stealify`, `dockerimages`).
+ */
+export function loadCrossOrgReposFromDeps(
+  depsPath: string = join(REPO_ROOT, 'DEPS.json'),
+  trackedOrgs: readonly string[] = TRACKED_ORGS,
+): string[] {
+  const target = resolve(depsPath);
+  if (!existsSync(target)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(target, 'utf8')) as {
+      repos?: Array<{ repo?: unknown }>;
+    };
+    if (!Array.isArray(parsed.repos)) return [];
+    const allowed = new Set(trackedOrgs);
+    const result = new Set<string>();
+    for (const entry of parsed.repos) {
+      if (typeof entry?.repo !== 'string') continue;
+      const fullName = entry.repo.trim();
+      if (!REPO_FULL_NAME_RE.test(fullName)) continue;
+      const org = fullName.split('/')[0];
+      if (allowed.has(org)) result.add(fullName);
+    }
+    return [...result].sort((a, b) => a.localeCompare(b));
+  } catch {
+    return [];
+  }
+}
+
+export function groupReposByOrg(fullNames: Iterable<string>): Map<string, string[]> {
+  const grouped = new Map<string, string[]>();
+  for (const fullName of fullNames) {
+    if (!REPO_FULL_NAME_RE.test(fullName)) continue;
+    const org = fullName.split('/')[0];
+    let list = grouped.get(org);
+    if (!list) {
+      list = [];
+      grouped.set(org, list);
+    }
+    list.push(fullName);
+  }
+  for (const list of grouped.values()) {
+    list.sort((a, b) => a.localeCompare(b));
+  }
+  return grouped;
+}
 
 function sha256Hex8(input: string): string {
   return createHash('sha256').update(input, 'utf8').digest('hex').slice(0, 8);
@@ -221,7 +289,11 @@ async function ghApiJson<T>(endpoint: string): Promise<T> {
       },
     });
     if (!res.ok) {
-      throw new Error(`GitHub API ${res.status} for ${endpoint}: ${await res.text()}`);
+      const err = new Error(`GitHub API ${res.status} for ${endpoint}: ${await res.text()}`) as Error & {
+        status?: number;
+      };
+      err.status = res.status;
+      throw err;
     }
     return (await res.json()) as T;
   }
@@ -251,8 +323,17 @@ interface RawRelease {
   assets?: RawReleaseAsset[];
 }
 
-export async function fetchRepoReleases(fullName: string): Promise<ReleaseRecord[]> {
-  const raw = await ghApiJson<RawRelease[]>(`/repos/${fullName}/releases?per_page=100`);
+export async function fetchRepoReleases(
+  fullName: string,
+  apiJson: <T>(endpoint: string) => Promise<T> = ghApiJson,
+): Promise<ReleaseRecord[]> {
+  let raw: RawRelease[];
+  try {
+    raw = await apiJson<RawRelease[]>(`/repos/${fullName}/releases?per_page=100`);
+  } catch (err) {
+    if (isNotFoundError(err)) return [];
+    throw err;
+  }
   return raw
     .filter((r) => !r.draft)
     .map((r) => {
@@ -279,12 +360,21 @@ export async function fetchRepoReleases(fullName: string): Promise<ReleaseRecord
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
-export async function fetchOrgReposWithReleases(org: string): Promise<string[]> {
+export async function fetchOrgReposWithReleases(
+  org: string,
+  apiJson: <T>(endpoint: string) => Promise<T> = ghApiJson,
+): Promise<string[]> {
   const candidates: string[] = [];
   for (let page = 1; page <= 20; page++) {
-    const raw = await ghApiJson<Array<{ full_name: string; archived: boolean }>>(
-      `/orgs/${org}/repos?per_page=100&page=${page}&type=public&sort=full_name`,
-    );
+    let raw: Array<{ full_name: string; archived: boolean }>;
+    try {
+      raw = await apiJson<Array<{ full_name: string; archived: boolean }>>(
+        `/orgs/${org}/repos?per_page=100&page=${page}&type=public&sort=full_name`,
+      );
+    } catch (err) {
+      if (isNotFoundError(err)) break;
+      throw err;
+    }
     for (const r of raw) {
       if (!r.archived) candidates.push(r.full_name);
     }
@@ -296,31 +386,99 @@ export async function fetchOrgReposWithReleases(org: string): Promise<string[]> 
 export async function buildOrgManifest(
   org: string,
   mirrors: MirrorEntry[] = DEFAULT_MIRRORS,
+  options: BuildManifestOptions = {},
 ): Promise<OrgReleasesManifest> {
-  const fullNames = await fetchOrgReposWithReleases(org);
+  const fetchReposForOrg = options.fetchReposForOrg ?? ((targetOrg: string) => fetchOrgReposWithReleases(targetOrg));
+  const fetchReleases = options.fetchReleases ?? ((fullName: string) => fetchRepoReleases(fullName));
+  const log = options.log ?? ((line: string) => console.log(line));
+  const includeCrossOrg = options.includeCrossOrgFromDeps ?? (org === 'awesome-os' || Boolean(options.depsPath));
+
+  const totalStart = Date.now();
+  const candidates = new Set<string>();
+
+  const primaryStart = Date.now();
+  const primaryRepos = await fetchReposForOrg(org);
+  for (const fullName of primaryRepos) candidates.add(fullName);
+  log(`[timing] discover org=${org} repos=${primaryRepos.length} ${Date.now() - primaryStart}ms`);
+
+  if (includeCrossOrg) {
+    const depsStart = Date.now();
+    const depsRepos = loadCrossOrgReposFromDeps(options.depsPath, options.trackedOrgs ?? TRACKED_ORGS);
+    const depsByOrg = groupReposByOrg(depsRepos);
+    let added = 0;
+    for (const fullName of depsRepos) {
+      if (!candidates.has(fullName)) {
+        candidates.add(fullName);
+        added++;
+      }
+    }
+    const counts = [...depsByOrg.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([o, list]) => `${o}=${list.length}`)
+      .join(' ');
+    log(
+      `[timing] discover deps repos=${depsRepos.length} added=${added}${counts ? ` (${counts})` : ''} ${Date.now() - depsStart}ms`,
+    );
+  }
+
+  const grouped = groupReposByOrg(candidates);
+  const orgOrder = [...grouped.keys()].sort((a, b) => {
+    if (a === org && b !== org) return -1;
+    if (b === org && a !== org) return 1;
+    return a.localeCompare(b);
+  });
+
   const repos: RepoReleasesIndex[] = [];
   let totalReleases = 0;
   let totalAssets = 0;
 
-  for (const fullName of fullNames) {
-    const releases = await fetchRepoReleases(fullName);
-    if (releases.length === 0) continue;
-    const repo = fullName.split('/')[1] ?? fullName;
-    totalReleases += releases.length;
-    totalAssets += releases.reduce((sum, r) => sum + r.assets.length, 0);
-    repos.push({
-      repo,
-      fullName,
-      releaseCount: releases.length,
-      latestTag: releases[0]?.tagName ?? null,
-      latestTriplet: releases[0]?.triplet ?? null,
-      latestPublishedAt: releases[0]?.publishedAt ?? null,
-      releasesMdUrl: `https://github.com/${fullName}/blob/main/RELEASES.md`,
-      releases,
-    });
+  for (const repoOrg of orgOrder) {
+    const orgFullNames = grouped.get(repoOrg) ?? [];
+    const orgStart = Date.now();
+    let withReleases = 0;
+    let skipped = 0;
+
+    for (const fullName of orgFullNames) {
+      let releases: ReleaseRecord[];
+      try {
+        releases = await fetchReleases(fullName);
+      } catch (err) {
+        if (isNotFoundError(err)) {
+          releases = [];
+        } else {
+          throw err;
+        }
+      }
+      if (releases.length === 0) {
+        skipped++;
+        continue;
+      }
+      withReleases++;
+      const repo = fullName.split('/')[1] ?? fullName;
+      totalReleases += releases.length;
+      totalAssets += releases.reduce((sum, r) => sum + r.assets.length, 0);
+      repos.push({
+        repo,
+        fullName,
+        releaseCount: releases.length,
+        latestTag: releases[0]?.tagName ?? null,
+        latestTriplet: releases[0]?.triplet ?? null,
+        latestPublishedAt: releases[0]?.publishedAt ?? null,
+        releasesMdUrl: `https://github.com/${fullName}/blob/main/RELEASES.md`,
+        releases,
+      });
+    }
+
+    log(
+      `[timing] org=${repoOrg} checked=${orgFullNames.length} withReleases=${withReleases} skipped=${skipped} ${Date.now() - orgStart}ms`,
+    );
   }
 
-  repos.sort((a, b) => a.repo.localeCompare(b.repo));
+  repos.sort((a, b) => a.repo.localeCompare(b.repo) || a.fullName.localeCompare(b.fullName));
+
+  log(
+    `[timing] total checked=${candidates.size} withReleases=${repos.length} releases=${totalReleases} assets=${totalAssets} ${Date.now() - totalStart}ms`,
+  );
 
   return {
     schemaVersion: 1,
@@ -427,8 +585,9 @@ export function renderOrgReleasesMarkdown(manifest: OrgReleasesManifest): string
       r.latestTriplet ??
       (r.releases[0] ? r.releases[0].triplet || computeReleaseTriplet(r.fullName, r.releases[0]) : null);
     const tripletCell = latestTriplet ? `\`${latestTriplet}\`` : '—';
+    const repoLabel = r.fullName.startsWith(`${manifest.org}/`) ? r.repo : r.fullName;
     lines.push(
-      `| [\`${r.repo}\`](https://github.com/${r.fullName}) | ${r.releaseCount} | ${latestTagCell} | ${tripletCell} | ${formatDate(r.latestPublishedAt)} | ${assetTotal} | [\`RELEASES.md\`](${r.releasesMdUrl}) |`,
+      `| [\`${repoLabel}\`](https://github.com/${r.fullName}) | ${r.releaseCount} | ${latestTagCell} | ${tripletCell} | ${formatDate(r.latestPublishedAt)} | ${assetTotal} | [\`RELEASES.md\`](${r.releasesMdUrl}) |`,
     );
   }
 
