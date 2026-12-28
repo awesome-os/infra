@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-25T11:49:05.945Z",
+  "updatedAt": "2026-12-28T16:16:18.229Z",
   "repos": [
     {
       "name": ".github",
@@ -10,7 +10,7 @@
       "capabilityId": "io.github.awesome-os.org-workflows",
       "layer": "org",
       "dependsOn": [],
-      "commit": "611580f",
+      "commit": "47c3313",
       "version": "0.0.0",
       "zone": "org",
       "plane": null,
@@ -57,8 +57,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "717bd2b",
-      "version": "0.0.0-t62762ed1.857b4dc2.99e7e544.0",
+      "commit": "a39bbde",
+      "version": "0.0.0-t62762ed1.857b4dc2.7db1495a.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": true,
@@ -262,8 +262,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "64696ff",
-      "version": "0.0.0-t4beeec2f.fc0c2bc9.69f01c62.0",
+      "commit": "687b32b",
+      "version": "0.0.0-tb88f333d.fc0c2bc9.1155420d.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -278,8 +278,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "8a03eb0",
-      "version": "0.0.0-tc91abcd5.c9a425c5.84b6dba8.0",
+      "commit": "4be7161",
+      "version": "0.0.0-t6d9a4950.c9a425c5.84b6dba8.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -296,8 +296,8 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "2da877a",
-      "version": "0.0.0-t8f81bfde.02b571c0.2df4ad3a.0",
+      "commit": "3ae0b94",
+      "version": "0.0.0-t56151f95.02b571c0.95b40cc2.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -329,7 +329,7 @@
         "buildchain",
         "capability-redirector"
       ],
-      "commit": "d08720b",
+      "commit": "62b8629",
       "version": "0.0.0-t0ec0c7a2.d252e317.d14128b5.0",
       "zone": "runtime",
       "plane": "policy",
@@ -573,7 +573,7 @@
         "cap-wm",
         "cap-notebook"
       ],
-      "commit": "152da8d",
+      "commit": "7214b73",
       "version": "0.0.0-t9c91c69f.b588c6eb.72b8839b.0",
       "zone": "runtime",
       "plane": "core",
@@ -598,7 +598,7 @@
         "cap-updater",
         "cap-recovery"
       ],
-      "commit": "9d49fdd",
+      "commit": "4fc5194",
       "version": "0.0.0-td8692087.88b4612e.0e25daf7.0",
       "zone": "product",
       "plane": null,
@@ -689,7 +689,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "6f4f651",
+      "commit": "fb36d4f",
       "version": "0.0.0-t69d7a6d1.3c841ca9.fad95197.0",
       "zone": "runtime",
       "plane": "core",
@@ -707,7 +707,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "5bf107a",
+      "commit": "d2f2478",
       "version": "0.0.0-taf89e21a.6676b9a9.18c1ffb6.0",
       "zone": "toolchain",
       "plane": "core",
@@ -725,7 +725,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "1e32b5a",
+      "commit": "a2cd5ce",
       "version": "0.0.0-t07fc4f81.32d7776e.3931d97c.0",
       "zone": "runtime",
       "plane": "core",
@@ -741,7 +741,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "62df625",
+      "commit": "83a1cc2",
       "version": "0.0.0-ta0c9fb67.1535e45a.b249c323.0",
       "zone": "toolchain",
       "plane": "core",
@@ -759,7 +759,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "4913f35",
+      "commit": "cfc0dfb",
       "version": "0.0.0-te2175b1c.b554130c.b7f46f92.0",
       "zone": "toolchain",
       "plane": "core",
@@ -777,7 +777,7 @@
         "awesome-oci"
       ],
       "commit": "5678afe",
-      "version": "0.0.0-tfe905f79.0e00e006.19fb5c24.0",
+      "version": "0.1.0",
       "zone": "boot",
       "plane": null,
       "specialize": false,
@@ -811,7 +811,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "c2d4ef0",
+      "commit": "113b643",
       "version": "0.0.0-tef50cca4.6b20004e.d99622d2.0",
       "zone": "runtime",
       "plane": "core",
@@ -884,7 +884,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "f5a3155",
+      "commit": "c61828b",
       "version": "0.0.0-tb7088c47.641c8a49.b751c769.0",
       "zone": "runtime",
       "plane": "core",
@@ -903,8 +903,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "eed953c",
-      "version": "0.0.0-t99b52f35.32393d2f.fcefb4e8.0",
+      "commit": "a6062ff",
+      "version": "0.0.0-tbb46ca98.8e8188ed.d27a4746.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
@@ -921,7 +921,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "3ce516b",
+      "commit": "183d4c2",
       "version": "11.0.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -956,7 +956,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "e2419c3",
+      "commit": "36ffd58",
       "version": "0.0.0-t7d80337a.f0d5669e.97975ab0.0",
       "zone": "toolchain",
       "plane": "policy",
@@ -1024,7 +1024,7 @@
         "buildchain"
       ],
       "commit": "ec14701",
-      "version": "0.0.0-t0104276d.311c59c7.2fcc0cc8.0",
+      "version": "0.4.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
@@ -1061,7 +1061,7 @@
         "maintenance-workflows"
       ],
       "commit": "49c27fb",
-      "version": "0.0.0-ta49364f6.826f9fc3.b96788bf.0",
+      "version": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
@@ -1219,7 +1219,7 @@
         "buildchain",
         "cap-stealify-rings"
       ],
-      "commit": "3b42757",
+      "commit": "0b744f7",
       "version": "0.0.0-t83251743.3d690ff6.517cde99.0",
       "zone": "runtime",
       "plane": "core",
@@ -1237,7 +1237,7 @@
         ".github",
         "cap-uv-arena"
       ],
-      "commit": "8546ec5",
+      "commit": "d2bf6a7",
       "version": "0.0.0-tf2cde25e.1d0a2863.bbbe22f2.0",
       "zone": "runtime",
       "plane": "core",
@@ -1252,7 +1252,7 @@
       "capabilityId": "com.github.stealify.org",
       "layer": "org",
       "dependsOn": [],
-      "commit": "c4a8ce3",
+      "commit": "eb64556",
       "version": "0.0.0",
       "status": "active",
       "notes": "Stealify org workflows & component metasystem docs."
@@ -1347,7 +1347,7 @@
       "dependsOn": [
         "stealify/b8g"
       ],
-      "commit": "79ff32b",
+      "commit": "5723c3b",
       "version": "0.0.0",
       "status": "mirror",
       "notes": "Public curated B8P release mirror."
@@ -1360,7 +1360,7 @@
       "dependsOn": [
         "stealify/.github"
       ],
-      "commit": "14489ed",
+      "commit": "121f90b",
       "version": "0.0.0",
       "status": "spec-placeholder",
       "notes": "Placeholder repo only (.github, LICENSE, README.md); no package.json/manifest.json/source code."
@@ -1374,7 +1374,7 @@
         ".github",
         "holo-v11"
       ],
-      "commit": "b960ca4",
+      "commit": "8a8e390",
       "version": "0.0.0",
       "status": "active",
       "notes": "Legacy Docker/OCI build & GitHub runner containers (9 base images + 16 stacks) keeping awesome-os org Docker-free. README maps all 25 images 1:1 from awesome-os/holo-v11/index/holo-compiler-lockfile.json; release tag v11-oci-latest (no package.json/manifest.json SemVer-Triplet)."
@@ -1390,7 +1390,7 @@
         "holo-v11",
         "cap-holo-compiler"
       ],
-      "commit": "e67bd6c",
+      "commit": "74dee37",
       "version": "0.0.0-t00000001.00000001.00000001.0",
       "zone": "toolchain",
       "plane": "core",
