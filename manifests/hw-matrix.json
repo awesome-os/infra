@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "awesome-os/hw-matrix",
+  "updatedAt": "2026-12-29T12:30:00.000Z",
+  "pools": [
+    {
+      "id": "ubuntu-24.04-x64",
+      "os": "linux",
+      "arch": "x64",
+      "labels": ["os:linux", "arch:x64", "gpu:none", "ci:github-hosted"],
+      "description": "GitHub Actions Ubuntu 24.04 x64 runner for C11/TS builds and symbol probes."
+    },
+    {
+      "id": "win11-x64-dev",
+      "os": "windows",
+      "arch": "x64",
+      "labels": ["os:windows", "arch:x64", "codec:mft-probe", "vm:whp-capable"],
+      "description": "Windows 11 x64 host running Media Foundation probe and Win-Omarchy launcher."
+    },
+    {
+      "id": "browser-web-edge",
+      "os": "web",
+      "arch": "wasm32",
+      "labels": ["os:web", "arch:wasm32", "profile:web-rtc-https"],
+      "description": "Any modern browser (Safari, Chrome, Edge, Firefox) via HTTPS + WebRTC DTLS-SRTP."
+    }
+  ],
+  "evidence": [
+    {
+      "target": "cap-skia",
+      "triplet": "0.0.0-tb88f333d.fc0c2bc9.1155420d.0",
+      "poolId": "ubuntu-24.04-x64",
+      "status": "verified",
+      "flags": { "loaded": true, "symbolVerified": true, "isUpstreamGpu": false },
+      "runUrl": "https://github.com/awesome-os/cap-chromium-content/actions/runs/52297046656",
+      "notes": "libskia.so v0.1.0 downloaded and symbol-verified on Ubuntu 24.04."
+    },
+    {
+      "target": "cap-dawn",
+      "triplet": "0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0",
+      "poolId": "ubuntu-24.04-x64",
+      "status": "verified",
+      "flags": { "loaded": true, "symbolVerified": true, "isUpstreamGpu": false },
+      "runUrl": "https://github.com/awesome-os/cap-chromium-content/actions/runs/52297046656",
+      "notes": "libwebgpu_dawn.so v0.1.0 downloaded and symbol-verified on Ubuntu 24.04."
+    },
+    {
+      "target": "cap-chromium-content",
+      "triplet": "0.0.0-t56151f95.02b571c0.3e47d6ec.0",
+      "poolId": "ubuntu-24.04-x64",
+      "status": "partial",
+      "flags": { "loaded": true, "symbolVerified": true, "isNativeBrowser": false },
+      "runUrl": "https://github.com/awesome-os/cap-chromium-content/actions/runs/52505565875",
+      "notes": "sectium_content_abi.h + profile snapshots verified; real //content:content binary not yet compiled."
+    },
+    {
+      "target": "UGDF",
+      "triplet": "0.0.0-t60bf55eb.a324f024.6ebcd7f7.0",
+      "poolId": "win11-x64-dev",
+      "status": "partial",
+      "flags": {
+        "sessionInitialized": true,
+        "mfStartupHr": "0x00000000",
+        "hwH264Decoders": 0,
+        "hwHevcDecoders": 0,
+        "isHardwareCodec": false
+      },
+      "runUrl": "https://github.com/awesome-os/UGDF/actions/runs/52511404289",
+      "notes": "Wire framing, pacer, and MFT enumeration verified; no live HW H.264/HEVC decoder session on this host."
+    },
+    {
+      "target": "Osmium",
+      "triplet": "0.0.0-tb51ed57c.d0dcda73.daa72092.0",
+      "poolId": "ubuntu-24.04-x64",
+      "status": "verified",
+      "flags": { "testsPassed": 20, "isHardwareCodec": false },
+      "runUrl": "https://github.com/awesome-os/Osmium/actions/runs/52519225847",
+      "notes": "osmium-input, sectium-device, and capability-gated osmium-web-sink verified (20/20 tests)."
+    },
+    {
+      "target": "win-omarchy",
+      "triplet": "0.0.0-tb695c79c.8d5617aa.76e8b257.0",
+      "poolId": "ubuntu-24.04-x64",
+      "status": "verified",
+      "flags": { "sha256Verified": true, "isHardwareCodec": false },
+      "runUrl": "https://github.com/awesome-os/win-omarchy/actions/runs/52516817730",
+      "notes": "Aligned 3-profile transport contract + fail-closed SHA-256 verification passing CI."
+    },
+    {
+      "target": "user-interfaces",
+      "triplet": "0.0.0",
+      "poolId": "browser-web-edge",
+      "status": "verified",
+      "flags": { "httpStatus": 200, "pwaManifestValid": true },
+      "runUrl": "https://github.com/awesome-os/user-interfaces/actions/runs/52514644022",
+      "notes": "ide-feega zero-Vite CustomElements + Osmium-compatible PWA manifest live on GitHub Pages."
+    }
+  ]
+}

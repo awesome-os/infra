@@ -1,0 +1,56 @@
+/**
+ * @file tools/aos-cap.mts
+ * @description Zero-dependency CLI adapter for the `agent-cap/v1` capability plane.
+ * Usage:
+ *   node tools/aos-cap.mts probe
+ *   node tools/aos-cap.mts matrix
+ *   node tools/aos-cap.mts request --target=UGDF [--os=windows] [--arch=x64] [--require-hw-codec] [--require-native-browser] [--require-upstream-gpu]
+ */
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadDeps } from '../src/deps.mts';
+import {
+  loadHardwareMatrix,
+  probeLocalHost,
+  resolveCapabilityRequest,
+} from '../src/agent-cap.mts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const [cmd = 'probe', ...args] = process.argv.slice(2);
+
+function getFlag(name: string): string | undefined {
+  const prefix = `--${name}=`;
+  const hit = args.find((a) => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : undefined;
+}
+
+if (cmd === 'probe') {
+  console.log(JSON.stringify(probeLocalHost(), null, 2));
+} else if (cmd === 'matrix') {
+  console.log(JSON.stringify(loadHardwareMatrix(root), null, 2));
+} else if (cmd === 'request') {
+  const target = getFlag('target');
+  if (!target) {
+    console.error('Missing --target=<repo-name>');
+    process.exit(1);
+  }
+  const deps = loadDeps(root);
+  const matrix = loadHardwareMatrix(root);
+  const result = resolveCapabilityRequest(
+    {
+      kind: 'hw-compat',
+      target,
+      os: getFlag('os'),
+      arch: getFlag('arch'),
+      requireHardwareCodec: args.includes('--require-hw-codec'),
+      requireNativeBrowser: args.includes('--require-native-browser'),
+      requireUpstreamGpu: args.includes('--require-upstream-gpu'),
+    },
+    deps,
+    matrix,
+  );
+  console.log(JSON.stringify(result, null, 2));
+} else {
+  console.error(`Unknown command: ${cmd} (expected: probe | matrix | request)`);
+  process.exit(1);
+}
