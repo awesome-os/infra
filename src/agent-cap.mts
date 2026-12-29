@@ -5,9 +5,7 @@
  *
  * Strictly zero npm dependencies, `erasableSyntaxOnly: true`.
  */
-import fs from 'node:fs';
 import os from 'node:os';
-import { join } from 'node:path';
 import type { DepsManifest, RepoEntry } from './deps.mts';
 
 export interface HardwarePool {
@@ -78,8 +76,7 @@ export interface CapabilityResolution {
   readonly craftBrief: CraftBrief | null;
 }
 
-export function loadHardwareMatrix(rootDir: string): HardwareMatrix {
-  const raw = fs.readFileSync(join(rootDir, 'manifests', 'hw-matrix.json'), 'utf8');
+export function parseHardwareMatrix(raw: string): HardwareMatrix {
   const parsed = JSON.parse(raw) as HardwareMatrix;
   if (parsed.schemaVersion !== 1 || parsed.kind !== 'awesome-os/hw-matrix') {
     throw new Error('Invalid manifests/hw-matrix.json schema');

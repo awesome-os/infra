@@ -6,14 +6,19 @@
  *   node tools/aos-cap.mts matrix
  *   node tools/aos-cap.mts request --target=UGDF [--os=windows] [--arch=x64] [--require-hw-codec] [--require-native-browser] [--require-upstream-gpu]
  */
+import fs from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDeps } from '../src/deps.mts';
 import {
-  loadHardwareMatrix,
+  parseHardwareMatrix,
   probeLocalHost,
   resolveCapabilityRequest,
 } from '../src/agent-cap.mts';
+
+function loadHardwareMatrix(rootDir: string) {
+  return parseHardwareMatrix(fs.readFileSync(join(rootDir, 'manifests', 'hw-matrix.json'), 'utf8'));
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [cmd = 'probe', ...args] = process.argv.slice(2);

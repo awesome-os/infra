@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { loadDeps } from '../src/deps.mts';
 import {
-  loadHardwareMatrix,
+  parseHardwareMatrix,
   probeLocalHost,
   resolveCapabilityRequest,
 } from '../src/agent-cap.mts';
+
+function loadHardwareMatrix(rootDir: string) {
+  return parseHardwareMatrix(fs.readFileSync(join(rootDir, 'manifests', 'hw-matrix.json'), 'utf8'));
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
