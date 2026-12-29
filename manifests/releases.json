@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-28T16:01:08.924Z",
+  "updatedAt": "2026-12-29T01:40:22.984Z",
   "mirrors": [
     {
       "id": "github",
@@ -24,7 +24,7 @@
   ],
   "repoCount": 25,
   "totalReleases": 68,
-  "totalAssets": 1019,
+  "totalAssets": 1020,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -808,14 +808,14 @@
             {
               "name": "manifest",
               "sizeBytes": 739,
-              "sha256": "5f07c55c6cc6feb2b868f1d15058bd68c10f8b672e8e17fd69411332d708f033",
+              "sha256": "38c95f7de1a368c12ec431aace6112e7e77636f3dbe8c57d44fc2adfcb5082e7",
               "downloadUrl": "https://github.com/awesome-os/cap-chromium-content/releases/download/v0.0.0-t56151f95.02b571c0.95b40cc2.0/manifest",
               "contentType": "application/octet-stream"
             },
             {
               "name": "oci-image-manifest.json",
               "sizeBytes": 1766,
-              "sha256": "ff696fc77c7e202886d66365f8615ad23d591741d9d1876dc0d7ac609e97115f",
+              "sha256": "2755d3643583a06884d756a6a040c669d9be1b1b411453ad8f5745f093322b8e",
               "downloadUrl": "https://github.com/awesome-os/cap-chromium-content/releases/download/v0.0.0-t56151f95.02b571c0.95b40cc2.0/oci-image-manifest.json",
               "contentType": "application/json"
             },
@@ -1011,6 +1011,13 @@
               "contentType": "application/json"
             },
             {
+              "name": "linux_x86_64-6d9a4950.oci.json",
+              "sizeBytes": 1011,
+              "sha256": "6664c23b0cc7586e42d8519da11b8b6aed41677148f13c30054de6917134b98f",
+              "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0/linux_x86_64-6d9a4950.oci.json",
+              "contentType": "application/json"
+            },
+            {
               "name": "linux_x86_64-6dd2e6f7.oci.json",
               "sizeBytes": 25989,
               "sha256": "a9b05c949bbc686f58fd5576c8f695ca4f754fde1e8e08958b19ca54172b8f6f",
@@ -1020,14 +1027,14 @@
             {
               "name": "manifest",
               "sizeBytes": 791,
-              "sha256": "5590a80a4b715dd8982a9531dc72f99c752a1c643b9797b6221c485840221780",
+              "sha256": "c435c102fdca4eb98a03cab0365173c8859265500a641fbcaee2b9c7049f9f05",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0/manifest",
               "contentType": "application/octet-stream"
             },
             {
               "name": "oci-image-manifest.json",
               "sizeBytes": 1756,
-              "sha256": "fc98e40b7963b3f3f5524b443b93aaa7d562c907ba77f76c1a5d3906daf37e9f",
+              "sha256": "4b6d8a32dd0a28985ba076cbc4a6dadbcd702f8ee3eaafffcad0a033c9445735",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0/oci-image-manifest.json",
               "contentType": "application/json"
             },
@@ -1466,14 +1473,14 @@
             {
               "name": "manifest",
               "sizeBytes": 791,
-              "sha256": "03bf1c2d9213b03f5c11209d923a60b9ac7b085c6b512e0046ae83c8c56f1fa0",
+              "sha256": "9e5df63bb3be50a37efbfd24253b315eadac2ae38c48ee71a64f12ff6290ced4",
               "downloadUrl": "https://github.com/awesome-os/cap-skia/releases/download/v0.0.0-tb88f333d.fc0c2bc9.1155420d.0/manifest",
               "contentType": "application/octet-stream"
             },
             {
               "name": "oci-image-manifest.json",
               "sizeBytes": 1758,
-              "sha256": "ff7ba5efcdc59f53bd1c6997a5a8eb65792719c46138cef799457e84bee9552f",
+              "sha256": "be309575aad73964610333874e44ee9361f4ba32777d66b4e947c69806df48a8",
               "downloadUrl": "https://github.com/awesome-os/cap-skia/releases/download/v0.0.0-tb88f333d.fc0c2bc9.1155420d.0/oci-image-manifest.json",
               "contentType": "application/json"
             },
