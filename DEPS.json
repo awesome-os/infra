@@ -1413,7 +1413,9 @@
       "zone": "runtime",
       "plane": "policy",
       "specialize": false,
-      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+      "graphRole": "standalone",
+      "notes": "Frontend-only UI app catalog (ide-feega CustomElements + Osmium-compatible PWA manifest). Live at awesome-os.github.io/user-interfaces/."
     }
   ]
 }
