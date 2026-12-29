@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-29T01:45:06.199Z",
+  "updatedAt": "2026-12-29T12:24:25.794Z",
   "repos": [
     {
       "name": ".github",
@@ -296,8 +296,8 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "94b40d6",
-      "version": "0.0.0-t56151f95.02b571c0.95b40cc2.0",
+      "commit": "d28a505",
+      "version": "0.0.0-t56151f95.02b571c0.3e47d6ec.0",
       "zone": "runtime",
       "plane": "drivers",
       "specialize": true,
@@ -844,17 +844,16 @@
       "layer": "capability",
       "dependsOn": [
         ".github",
-        "buildchain"
+        "buildchain",
+        "UGDF"
       ],
-      "commit": "55d118d",
-      "version": "0.0.0-te92c95d9.b0af3b5d.bab0c0dd.0",
+      "commit": "634eb19",
+      "version": "0.0.0-tb51ed57c.d0dcda73.daa72092.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
-      "status": "spec-placeholder",
-      "notes": "Spec/README repo only; conceptually references ugdf-b8g / shell-b8g / node-b8g / b8g.wasm.",
-      "graphRole": "spec"
+      "notes": "Real v0.1.0 release: osmium-input + sectium-device + osmium-web-sink (20/20 tests). One-way dep on UGDF."
     },
     {
       "name": "UGDF",
@@ -865,15 +864,13 @@
         ".github",
         "buildchain"
       ],
-      "commit": "bd08a2e",
-      "version": "0.0.0-t65d860af.c173a758.8a5a2240.0",
+      "commit": "57f790e",
+      "version": "0.0.0-t60bf55eb.a324f024.6ebcd7f7.0",
       "zone": "runtime",
       "plane": "abi",
       "specialize": false,
       "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
-      "status": "spec-placeholder",
-      "notes": "Spec/SVG repo only (ugdf_v1.svg, README.md).",
-      "graphRole": "spec"
+      "notes": "Real v0.1.0 release: ugdf-wire (framing, pacer, watchdog) + ugdf-video-codec ABI & C11 probes (17/17 tests)."
     },
     {
       "name": "react-native-ugdf",
@@ -1005,10 +1002,13 @@
       "dependsOn": [
         ".github",
         "buildchain",
-        "cap-wm"
+        "cap-wm",
+        "cap-vm-primitives",
+        "UGDF",
+        "Osmium"
       ],
-      "commit": "57bcb9f",
-      "version": "0.0.0-te03b1daf.a281178e.f2f0741a.0",
+      "commit": "d3a2b37",
+      "version": "0.0.0-tb695c79c.8d5617aa.76e8b257.0",
       "zone": "runtime",
       "plane": "core",
       "specialize": false,
@@ -1398,6 +1398,22 @@
       "defaultProfile": "node(v24-sqlite)-host-universal",
       "status": "active",
       "notes": "Unarchived sovereign Git <-> B8P1 CAS <-> SQLite (node:sqlite) server with nested orgs, issues/labels, *.stealify.md notebook previews, osmium-git-graph SVG, and Smart HTTP info/refs."
+    },
+    {
+      "name": "user-interfaces",
+      "repo": "awesome-os/user-interfaces",
+      "capabilityId": "io.github.awesome-os.user-interfaces",
+      "layer": "service",
+      "dependsOn": [
+        ".github",
+        "buildchain"
+      ],
+      "commit": "d4ec78b",
+      "version": "0.0.0",
+      "zone": "runtime",
+      "plane": "policy",
+      "specialize": false,
+      "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
     }
   ]
 }
