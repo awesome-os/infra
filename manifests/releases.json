@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-30T13:56:33.331Z",
+  "updatedAt": "2026-12-30T23:27:44.294Z",
   "mirrors": [
     {
       "id": "github",
@@ -23,8 +23,8 @@
     }
   ],
   "repoCount": 28,
-  "totalReleases": 82,
-  "totalAssets": 1128,
+  "totalReleases": 84,
+  "totalAssets": 1249,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -1087,14 +1087,14 @@
             {
               "name": "manifest",
               "sizeBytes": 791,
-              "sha256": "c435c102fdca4eb98a03cab0365173c8859265500a641fbcaee2b9c7049f9f05",
+              "sha256": "5f229a3d2e86b8595236ede5881f21bc8ff3c41f1de60052639fad99ac934c0f",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0/manifest",
               "contentType": "application/octet-stream"
             },
             {
               "name": "oci-image-manifest.json",
               "sizeBytes": 1756,
-              "sha256": "4b6d8a32dd0a28985ba076cbc4a6dadbcd702f8ee3eaafffcad0a033c9445735",
+              "sha256": "f09365c0821af8c2d80c1077c61410c6f80ad812ecd48ed3a79533c5f81fdd0c",
               "downloadUrl": "https://github.com/awesome-os/cap-dawn/releases/download/v0.0.0-t6dd2e6f7.c9a425c5.84b6dba8.0/oci-image-manifest.json",
               "contentType": "application/json"
             },
@@ -2112,15 +2112,79 @@
     {
       "repo": "chromium-baseline",
       "fullName": "awesome-os/chromium-baseline",
-      "releaseCount": 3,
-      "latestTag": "atomic-deps-160.0.8187.0",
-      "latestTriplet": "0.0.0-tcf0aee6d.66cb4ecb.30cadadb.0",
-      "latestPublishedAt": "2026-12-30T10:11:20Z",
+      "releaseCount": 5,
+      "latestTag": "atomic-tu-45445dc8-160.0.8187.0",
+      "latestTriplet": "0.0.0-tb842414f.4ea52ceb.b2f68c92.0",
+      "latestPublishedAt": "2026-12-30T21:16:10Z",
       "releasesMdUrl": "https://github.com/awesome-os/chromium-baseline/blob/main/RELEASES.md",
       "releases": [
         {
+          "tagName": "atomic-tu-45445dc8-160.0.8187.0",
+          "triplet": "0.0.0-tb842414f.4ea52ceb.b2f68c92.0",
+          "name": "Atomic Content TU Shards (atomic-tu-45445dc8-160.0.8187.0)",
+          "publishedAt": "2026-12-30T21:16:10Z",
+          "prerelease": false,
+          "draft": false,
+          "htmlUrl": "https://github.com/awesome-os/chromium-baseline/releases/tag/atomic-tu-45445dc8-160.0.8187.0",
+          "assets": [
+            {
+              "name": "SHA512SUMS.txt",
+              "sizeBytes": 172,
+              "sha256": "1865ce6b985eabde53294c493fb29e3e69dcb0b5d0680ced6418040a2f78783f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/SHA512SUMS.txt",
+              "contentType": "text/plain; charset=utf-8"
+            },
+            {
+              "name": "tu-base-net-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 23482317,
+              "sha256": "8f07bf5caeddb3cdf7e1b1f63246bebf8a95e24f07271df7c11905cac81729ab",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-base-net-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-mojo-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 13207536,
+              "sha256": "bb3e706a7210f6abda40904252ac325ce8a50dcc774eef1298bd6f1adf648b51",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-mojo-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            }
+          ]
+        },
+        {
+          "tagName": "atomic-toolchain-160.0.8187.0",
+          "triplet": "0.0.0-t0f9fb666.477179cc.6e4b9c5c.0",
+          "name": "Atomic Content Pinned Toolchain (atomic-toolchain-160.0.8187.0)",
+          "publishedAt": "2026-12-30T14:03:47Z",
+          "prerelease": false,
+          "draft": false,
+          "htmlUrl": "https://github.com/awesome-os/chromium-baseline/releases/tag/atomic-toolchain-160.0.8187.0",
+          "assets": [
+            {
+              "name": "clang-toolchain-160.0.8187.0.tar.zst.part-aa",
+              "sizeBytes": 106021607,
+              "sha256": "7aa8c325efa1311ed6a25b5fd42ed6f809c4a61f15c0f8649b09de68db5a80e9",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-toolchain-160.0.8187.0/clang-toolchain-160.0.8187.0.tar.zst.part-aa",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "rust-toolchain-160.0.8187.0.tar.zst.part-aa",
+              "sizeBytes": 431373845,
+              "sha256": "3352c7bfc47d28a0be602def0b104c56915a4ba538280220658edce36ee5d33a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-toolchain-160.0.8187.0/rust-toolchain-160.0.8187.0.tar.zst.part-aa",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "SHA512SUMS.txt",
+              "sizeBytes": 349,
+              "sha256": "67ade342f1543d11f47351e6d18a2c169adfd4725481aef275fc29029379a7aa",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-toolchain-160.0.8187.0/SHA512SUMS.txt",
+              "contentType": "text/plain; charset=utf-8"
+            }
+          ]
+        },
+        {
           "tagName": "atomic-deps-160.0.8187.0",
-          "triplet": "0.0.0-tcf0aee6d.66cb4ecb.30cadadb.0",
+          "triplet": "0.0.0-ted2bf939.c216c140.54fd8440.0",
           "name": "Atomic Content DEPS Cache (atomic-deps-160.0.8187.0)",
           "publishedAt": "2026-12-30T10:11:20Z",
           "prerelease": false,
@@ -2128,10 +2192,52 @@
           "htmlUrl": "https://github.com/awesome-os/chromium-baseline/releases/tag/atomic-deps-160.0.8187.0",
           "assets": [
             {
+              "name": "atomic-dep-agents-shared-f3fecac8a714.tar.zst",
+              "sizeBytes": 50459,
+              "sha256": "043f949ea3ab088cfff3c75580430f0d4bfe6fd87034dfcade543708d39aa7a8",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-agents-shared-f3fecac8a714.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-docs-website-24c8d8555d0c.tar.zst",
+              "sizeBytes": 4112067,
+              "sha256": "6d3c935c379744d7044847ca5e50c55849b0acb0d4e853b45553a3ec88c58746",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-docs-website-24c8d8555d0c.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-media-cdm-api-d6c4e1ea4c8f.tar.zst",
+              "sizeBytes": 14960,
+              "sha256": "6e4e6fa480719ee95b23062037023df47165bc9856d0dcf9579ec3410778cbd7",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-media-cdm-api-d6c4e1ea4c8f.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-net-third_party-quiche-src-848d07c2c51e.tar.zst",
+              "sizeBytes": 3672530,
+              "sha256": "d2a2b7ee48d0915eed6f38b0183b6f834e1b0dfcf1f1b2b77c1a6a47654e21af",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-net-third_party-quiche-src-848d07c2c51e.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-testing-libfuzzer-fuzzers-wasm_corpus-1df5e50a45db.tar.zst",
+              "sizeBytes": 2109984,
+              "sha256": "5e720edc7aa0d14b6728b614855bf15f33e9d25038d7c8e018943b458d1cc22e",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-testing-libfuzzer-fuzzers-wasm_corpus-1df5e50a45db.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-angle-a35430f259e8.tar.zst",
               "sizeBytes": 17291987,
               "sha256": "1a744e460d7bf50563024ab480eea16f99fa980fc9c2adb2517e6f44460cdcfb",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-angle-a35430f259e8.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-anonymous_tokens-src-a3101cb16816.tar.zst",
+              "sizeBytes": 175101,
+              "sha256": "96a51650bcf140f1d5008c7382da304b70a9883bcf795ff65618f84ea2a99028",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-anonymous_tokens-src-a3101cb16816.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2142,10 +2248,108 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-breakpad-breakpad-f9f68ccdb33a.tar.zst",
+              "sizeBytes": 5011540,
+              "sha256": "17e68da064150dc9fc144b5602ef6ca075f5164e84d83c411f17e55a6e9b9b6a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-breakpad-breakpad-f9f68ccdb33a.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-cardboard-src-8bd424da7f1e.tar.zst",
+              "sizeBytes": 8152093,
+              "sha256": "6eb544998283e56bb7aa0a6e46b1a485493d12cec4671ea14a4778d6c7d72ffd",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-cardboard-src-8bd424da7f1e.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-cast_core-public-src-1629985cfc0b.tar.zst",
+              "sizeBytes": 25761,
+              "sha256": "f9c56855fb3602c9d289b33759e03a0312c712d4e6333cc64df1900b71befacb",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-cast_core-public-src-1629985cfc0b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ced-src-d127078cedef.tar.zst",
+              "sizeBytes": 321462,
+              "sha256": "824ed7d15a485a87fd97a5ae841523702bb1f227eb44a04c11db3dd27c9a1dcd",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ced-src-d127078cedef.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-chromevox-third_party-sre-src-370dc7c7c669.tar.zst",
+              "sizeBytes": 822425,
+              "sha256": "9366f4cff9a550d882f253369551fce3f1b99c35ceb81f1d4b0b17894cce1d30",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-chromevox-third_party-sre-src-370dc7c7c669.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-chromite-0ebfdd6bf627.tar.zst",
+              "sizeBytes": 4103908,
+              "sha256": "d50376a2831f17b2511b8bc61bd25f196edb43eb81bd43f6d274c6024892afc2",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-chromite-0ebfdd6bf627.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-cld_3-src-b48dc4651256.tar.zst",
+              "sizeBytes": 741370,
+              "sha256": "4be6acd999dfe4651471a9e5c45a87c344568a22efd4bd2b5a36668e2e375e7b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-cld_3-src-b48dc4651256.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-colorama-src-3de9f013df4b.tar.zst",
+              "sizeBytes": 121332,
+              "sha256": "5f8aeb451bb477ad30079e396805db3f1628899e5dfdd5207a0b3e12fe10bc1e",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-colorama-src-3de9f013df4b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-content_analysis_sdk-src-0a0e7ea51624.tar.zst",
+              "sizeBytes": 47731,
+              "sha256": "0b6ff1224d7dba25938ba3fe8d64a8f6c497b3eccf4ddb8606e6b85431ffbb6a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-content_analysis_sdk-src-0a0e7ea51624.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-cpu_features-src-81d13c49649f.tar.zst",
+              "sizeBytes": 115778,
+              "sha256": "1f0b38c8be9717fae3129fff8b2cb2a8b3b9d21bf0729372f52000b55e071abf",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-cpu_features-src-81d13c49649f.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-cpuinfo-src-fd8b912165df.tar.zst",
+              "sizeBytes": 2844664,
+              "sha256": "35236314b2a68039a94e54b5fe2e3b4240869720d5ee5fdfbf282632bc3b3c32",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-cpuinfo-src-fd8b912165df.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-crabbyavif-src-08bbf5bfdaa6.tar.zst",
+              "sizeBytes": 29063456,
+              "sha256": "86fcaa84397074f1b8774bbadfdee25119e14ea3ed0d536265926548001f9d5f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-crabbyavif-src-08bbf5bfdaa6.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-crc32c-src-2bbb3be42e20.tar.zst",
+              "sizeBytes": 30412,
+              "sha256": "a0fcc040822ec2e0a2bdd58b70d7d9d00fb4955830470f17be367b994d20b0d5",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-crc32c-src-2bbb3be42e20.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-dav1d-libdav1d-918e7a67461d.tar.zst",
               "sizeBytes": 1747529,
               "sha256": "ddd5e7313390cfd37d5dc067abcac94e5435afbcd6540b6548863dac491e03af",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-dav1d-libdav1d-918e7a67461d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-dav2d-libdav2d-5453e990e31c.tar.zst",
+              "sizeBytes": 1635383,
+              "sha256": "c19ff46a225d4dbd9281b31d8520c0f20b53f033d976d8250472ff66488a547d",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-dav2d-libdav2d-5453e990e31c.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2156,10 +2360,108 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-depot_tools-2e69d2953ddf.tar.zst",
+              "sizeBytes": 1799207,
+              "sha256": "3f3125720138c7c504ec1fbf9d7a65bd59814cb9b85982badb4eae814a5839b4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-depot_tools-2e69d2953ddf.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-disarm-src-8770f6d6f0c6.tar.zst",
+              "sizeBytes": 245007,
+              "sha256": "aff55ff1ecae3657320bb833cbc4a3ad0d8a640bfc6d5c1c8a9f7df90d22cbdb",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-disarm-src-8770f6d6f0c6.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-domato-src-fadff396cc45.tar.zst",
+              "sizeBytes": 260692,
+              "sha256": "758efecb6e05626c12bc16b48496064a5ff4ef358d4691d7f844509f69bd1924",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-domato-src-fadff396cc45.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-dragonbox-src-beeeef91cf6f.tar.zst",
+              "sizeBytes": 4178175,
+              "sha256": "07182be0e96b7b9b7438a6de331c9ca08566c86ff7be32135d977a18128dc38a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-dragonbox-src-beeeef91cf6f.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ds_store-src-e94c714c6d1c.tar.zst",
+              "sizeBytes": 27203,
+              "sha256": "04c9a8c95dcbc586455fcb2603d904e39c0ca9dcff7331a52236aa06bb305941",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ds_store-src-e94c714c6d1c.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-eigen3-src-c14bcc902741.tar.zst",
+              "sizeBytes": 4935981,
+              "sha256": "357a7b087e71b91d972f4f45417a71ec5e5d72dacae5148e99a2863658a47c19",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-eigen3-src-c14bcc902741.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-emoji-metadata-src-173b9b26e8fc.tar.zst",
+              "sizeBytes": 337853,
+              "sha256": "1c587573a7a5c0a3c13cc967127434c4666ccf55f48eb2d66e3441ddd7b9cf7b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-emoji-metadata-src-173b9b26e8fc.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-emoji-segmenter-src-955936be8b39.tar.zst",
+              "sizeBytes": 8897,
+              "sha256": "322d04edd46d2c903a9196269e3d87bb6b0357aef9b699e673890ff2c636ec53",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-emoji-segmenter-src-955936be8b39.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-expat-src-a76b1174c1ea.tar.zst",
+              "sizeBytes": 7766371,
+              "sha256": "8e0ee0ece8d4d8b0dd84b4970d9723be5c54df52122ba3e43beb7509cd9db4e4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-expat-src-a76b1174c1ea.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-fadec-src-c9f78f532b90.tar.zst",
+              "sizeBytes": 124096,
+              "sha256": "1ddba3baac872cab7c36431c3699a310b01fa500d9ec7b6d3ca5983c0b4fec80",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-fadec-src-c9f78f532b90.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-farmhash-src-9d99331eb762.tar.zst",
+              "sizeBytes": 379497,
+              "sha256": "74c289b1a37d2472d2d550009a60b20c17595b44efafaedb1c23f8d41857a9a6",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-farmhash-src-9d99331eb762.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-fast_float-src-517e6b8e0083.tar.zst",
+              "sizeBytes": 156299,
+              "sha256": "7538b7db0897818b82cf0c94ecb73c974540a424456754fd120caba7da372c17",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-fast_float-src-517e6b8e0083.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-federated_compute-src-b72c315ebd32.tar.zst",
+              "sizeBytes": 982017,
+              "sha256": "b9ae1b35a13fa8c4273c06b4fd55c520608ff6e6d1e757101b520c8c0afc5fc5",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-federated_compute-src-b72c315ebd32.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-ffmpeg-878e4c23c639.tar.zst",
               "sizeBytes": 18527057,
               "sha256": "1d516905d6dcb62a8bb881a313f4c6c79accded8b225812e05ac80b85f0c5501",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ffmpeg-878e4c23c639.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-flac-e7108e2ed031.tar.zst",
+              "sizeBytes": 281515,
+              "sha256": "b3a3bdbf7e1b77724e0e8b215f0cb6d58a33670da8c61779ab79ec8624ce70ad",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-flac-e7108e2ed031.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2177,10 +2479,80 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-fp16-src-782eea126dc5.tar.zst",
+              "sizeBytes": 52516,
+              "sha256": "12d2ff5fd699a1f6413a16a541890dd9621d1f8203e17f8a03890161862dc394",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-fp16-src-782eea126dc5.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-freetype-src-6065d6a40eff.tar.zst",
               "sizeBytes": 2469054,
               "sha256": "35314bce4935652e32d1ead043161c3156da22ac9efb7cd84f42b70d944ddc7b",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-freetype-src-6065d6a40eff.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-fuzztest-src-b7ef234c594b.tar.zst",
+              "sizeBytes": 1068856,
+              "sha256": "62d5fdf6e5436cb76370b10bf1c03fe3b21098ed3703c9f958d554bef52702f2",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-fuzztest-src-b7ef234c594b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-fxdiv-src-63058eff77e1.tar.zst",
+              "sizeBytes": 10200,
+              "sha256": "909c0422d0db7d4e0d736b687bf92bfa6bf2b823edca5ed19ff5eb1be55d96cb",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-fxdiv-src-63058eff77e1.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-gemmlowp-src-16e8662c3491.tar.zst",
+              "sizeBytes": 797843,
+              "sha256": "106cbf27f160c8ffbc5a52ab05ead3f80db060fb7146d73e6963b1c2ea3371dd",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-gemmlowp-src-16e8662c3491.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-glib-src-ba72ed0b1887.tar.zst",
+              "sizeBytes": 8938852,
+              "sha256": "23db4578de4d7981001df7ae5f297f610b49b99b6b5ea0e888593047651c1e43",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-glib-src-ba72ed0b1887.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-google-truth-src-c343af572571.tar.zst",
+              "sizeBytes": 335268,
+              "sha256": "3e29332f74bbea4ce37aa1a61fc0ef86dac72376b78ebefdc2c6e805a2567045",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-google-truth-src-c343af572571.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-googletest-src-a46a6012a133.tar.zst",
+              "sizeBytes": 853216,
+              "sha256": "f93ae83baf0d09e3d5e48981921481083f8dc148c9ef51ebce8f89dc613cf686",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-googletest-src-a46a6012a133.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-gperf-e9eeea862a18.tar.zst",
+              "sizeBytes": 764826,
+              "sha256": "f6cdaeacd61b4962e1a364386454626093a41311d25c993261eef7b15ed01061",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-gperf-e9eeea862a18.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-gsettings-desktop-schemas-src-1db238b6a349.tar.zst",
+              "sizeBytes": 1499287,
+              "sha256": "f986ca15303d4f336c747ab375749fa0da543f1f30970f22e1a4a23a6f12de6d",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-gsettings-desktop-schemas-src-1db238b6a349.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-gvdb-src-93b9891602b0.tar.zst",
+              "sizeBytes": 28058,
+              "sha256": "ebab7825e35092da292e19230a5cf7eb0422687214e972480ea460951f0d6a94",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-gvdb-src-93b9891602b0.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2191,10 +2563,143 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-highway-src-2607d3b5b011.tar.zst",
+              "sizeBytes": 3637550,
+              "sha256": "8d5709346307514b757ffa32734fed9c9f5864a90ad2df1846985544e00f021f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-highway-src-2607d3b5b011.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-hunspell_dictionaries-00f6e69c905b.tar.zst",
+              "sizeBytes": 74494858,
+              "sha256": "8c3668b76f4bbb2a4df669e0ea2ca138cbd2fc452d80377794f61a41b222ab2b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-hunspell_dictionaries-00f6e69c905b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-icu-d3c612f44146.tar.zst",
               "sizeBytes": 52318729,
               "sha256": "a9c466cc56f7abe1de327b1be86d90a0761dcfe725cc22116bb1483660e4d6ff",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-icu-d3c612f44146.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ink-src-bbbdbe3be2cf.tar.zst",
+              "sizeBytes": 5193662,
+              "sha256": "e534f9ad904a7393d86ad82a3565828d8598bac63e1b41dc16be255ccc2cc594",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ink-src-bbbdbe3be2cf.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-instrumented_libs-fd1b8502e69c.tar.zst",
+              "sizeBytes": 44081,
+              "sha256": "bd710205b022c7b22716660b5f3c24cb122a7e353439b3d93be82d5eb419faf0",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-instrumented_libs-fd1b8502e69c.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-javalang-src-566963547575.tar.zst",
+              "sizeBytes": 27975,
+              "sha256": "506a4f2a6b91ccb56588988258f98b6d2c35c1f954963b312821109b80b25e77",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-javalang-src-566963547575.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-jetstream-main-5fb9b4915f47.tar.zst",
+              "sizeBytes": 188293758,
+              "sha256": "ca6c82286d997fc849f2b5846c7f992bca94c1d329737c59fa7b3599e9802d86",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-jetstream-main-5fb9b4915f47.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-jetstream-v2.2-2145cedef4ca.tar.zst",
+              "sizeBytes": 11466706,
+              "sha256": "78e6878d32e51e91eacac2b2b252ac1894dab409eafe55e3ad40a677112fc9e8",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-jetstream-v2.2-2145cedef4ca.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-jetstream-v3.0-06785cf861ac.tar.zst",
+              "sizeBytes": 188184811,
+              "sha256": "ed3d52ae076f0b5f2d2349f4a682216f219f87508e0e809fc443031fde048258",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-jetstream-v3.0-06785cf861ac.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-leveldatabase-src-29465588d3df.tar.zst",
+              "sizeBytes": 241211,
+              "sha256": "3802b6f5b34ea379efc36a315d2622cb0c3f7b9fabd61320fd995fe74c996a36",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-leveldatabase-src-29465588d3df.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libaddressinput-src-81eb9628382b.tar.zst",
+              "sizeBytes": 837366,
+              "sha256": "7dadc5f59cb56741068b7a7d0efc996f87c5d07e0c940bcb3e33e91fa6c310dd",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libaddressinput-src-81eb9628382b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libaom-source-libaom-93f371ba7bae.tar.zst",
+              "sizeBytes": 6879918,
+              "sha256": "2578ee63f3a249b63e9868e8551beab69453f161f61b806fb33b01fd73c1bcb0",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libaom-source-libaom-93f371ba7bae.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libdisplay-info-src-c67a3e9bedb0.tar.zst",
+              "sizeBytes": 156907,
+              "sha256": "c88a3026814f1b1203fea8120471112c3707389cc4eda73c5c30315c654501b9",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libdisplay-info-src-c67a3e9bedb0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libdrm-src-e984d448b8b1.tar.zst",
+              "sizeBytes": 581224,
+              "sha256": "5128f2c0ab4d018b5dcb0489fd7b222914e42703a97fe4565bb634bbe5e8fb01",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libdrm-src-e984d448b8b1.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libei-src-a9bf31da06f0.tar.zst",
+              "sizeBytes": 309518,
+              "sha256": "644f665f35d6f8a9a59bb8ae8a7223e8a3ccf43b305667271cf542b7e5047ce3",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libei-src-a9bf31da06f0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libFuzzer-src-c7ea90fb6110.tar.zst",
+              "sizeBytes": 118888,
+              "sha256": "a8cf8de5a0ec05ee1df10971bf450be0828c6ebbfa080b16f9c983dcc365cc2c",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libFuzzer-src-c7ea90fb6110.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libgav1-src-9f78a5b81409.tar.zst",
+              "sizeBytes": 1141947,
+              "sha256": "b31295ba22612fe78f4667fc31782a80cfffae455948ad8e7e9799c36a9bd52c",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libgav1-src-9f78a5b81409.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libgudev-src-df7c9c994016.tar.zst",
+              "sizeBytes": 36421,
+              "sha256": "3363e482191b01514df1bc24e531b06d594f9ada98f18f6b9ca5ecddabfddf1b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libgudev-src-df7c9c994016.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libinput-src-5cf833b572f5.tar.zst",
+              "sizeBytes": 1142863,
+              "sha256": "7e105fd07cbbbadf3aaaba2c108e66601056eb5ad24d06d7c085ebb3f3937d53",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libinput-src-5cf833b572f5.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libipp-libipp-4be5f77f672a.tar.zst",
+              "sizeBytes": 133463,
+              "sha256": "e0fd901782d5dff3845cd33be22e2615254555baa8204a14c135e7bf054924d6",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libipp-libipp-4be5f77f672a.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2205,10 +2710,59 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-liblouis-src-9700847afb92.tar.zst",
+              "sizeBytes": 17383817,
+              "sha256": "b63db6f013f9fffad70d4781915af7aad14e3a0f65fdda8670a57dff23ede75e",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-liblouis-src-9700847afb92.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libpfm4-src-186a658c3e1e.tar.zst",
+              "sizeBytes": 1122116,
+              "sha256": "c0733d559f0d619cc5f0f9857a9778dae71f7770b6f2c66ea6385550a90f9175",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libpfm4-src-186a658c3e1e.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libphonenumber-src-c6780d5145b4.tar.zst",
+              "sizeBytes": 12419395,
+              "sha256": "13ef394767fff259686b92a111a7f75108f7fbc8a4899679e656b6899ed9a451",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libphonenumber-src-c6780d5145b4.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libprotobuf-mutator-src-a0448e5055e4.tar.zst",
+              "sizeBytes": 46123,
+              "sha256": "7e58912a89b9a09f069871d56f4225a2512c45df03c5ed6db2173fed175a9b17",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libprotobuf-mutator-src-a0448e5055e4.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libsrtp-cd5d177bf1fd.tar.zst",
+              "sizeBytes": 147128,
+              "sha256": "0c5a896048f87af6be2882bf3c9347b73042888299b585c932e8e09610ad0637",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libsrtp-cd5d177bf1fd.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libva-fake-driver-src-04f902b9ba9f.tar.zst",
+              "sizeBytes": 46965,
+              "sha256": "ce67bd0e8fcc8c12f37777c91b2e91806ae3dd08b4ec8aa124bea82365217e3c",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libva-fake-driver-src-04f902b9ba9f.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-libvpx-source-libvpx-0c7afa13cc76.tar.zst",
               "sizeBytes": 5741288,
               "sha256": "e11168d84ba1c5b10dd3a47b06db06aab7db0c3a5a16f1e63b0101b322c6bd60",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libvpx-source-libvpx-0c7afa13cc76.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-libwebm-source-1f7951414092.tar.zst",
+              "sizeBytes": 515490,
+              "sha256": "93545eed7b6f14c63e221f20da32ac842467a991f332d73e8a7005f75d50a997",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-libwebm-source-1f7951414092.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2226,6 +2780,97 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-litert-src-bdd3956ecb5d.tar.zst",
+              "sizeBytes": 202775065,
+              "sha256": "98ae2b1c3dda9764048e9ffdb6080ee00b15846425abb7298d47c229aacbba58",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-litert-src-bdd3956ecb5d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-lss-29164a80da4d.tar.zst",
+              "sizeBytes": 44187,
+              "sha256": "7ed7272400c3800b5676c0d0504452cd6fb0559c9c5551135a42f889301f4f1b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-lss-29164a80da4d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-mac_alias-src-3d53f2e464b0.tar.zst",
+              "sizeBytes": 33130,
+              "sha256": "db054df6678904c29b1c687d2f9128c0d29bba7af81782c5a392c14abfe61a91",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-mac_alias-src-3d53f2e464b0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-material_color_utilities-src-0f07b6875998.tar.zst",
+              "sizeBytes": 3507369,
+              "sha256": "074c1ff1f24ca391b7d2be2d47c938323b3b62d0733a211adb07ff382ff5d2d3",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-material_color_utilities-src-0f07b6875998.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-minigbm-src-f61c8ce976a2.tar.zst",
+              "sizeBytes": 188722,
+              "sha256": "562ba897434b4bc3ea957eb8aded235f350b67b1785bd57973d4a4893a45558c",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-minigbm-src-f61c8ce976a2.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ml_drift-src-7483ad8a5181.tar.zst",
+              "sizeBytes": 1615055,
+              "sha256": "51f2edb717a8747bb8b5b7c84f16a0eb722e6f9783a2381df816f0c40010560c",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ml_drift-src-7483ad8a5181.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-mutter-src-b48811767189.tar.zst",
+              "sizeBytes": 10560919,
+              "sha256": "07e8eb1a45aa40f0bfe76b0803b733ca9f8ff749dcf2ed0019cd4dae2ee008c9",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-mutter-src-b48811767189.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-nearby-src-0bad8b0c9877.tar.zst",
+              "sizeBytes": 8521682,
+              "sha256": "b292324251b56712e04732ca4d5c80153ba44a599ae224868e84edca61243aaf",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-nearby-src-0bad8b0c9877.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-neon_2_sse-src-8d623bb834cb.tar.zst",
+              "sizeBytes": 121285,
+              "sha256": "13a4b0eb27ea153f2cbbd70d6d3f2efdb2eef087a17286a6dde7b655edb36203",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-neon_2_sse-src-8d623bb834cb.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-netty-tcnative-src-b21c6eee6588.tar.zst",
+              "sizeBytes": 49537,
+              "sha256": "5ac2fb254eb2b4b9a8839be99efbd54231c7a11dda35e3935682352bfb724fd4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-netty-tcnative-src-b21c6eee6588.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-netty4-src-cc4420b13bb4.tar.zst",
+              "sizeBytes": 13897820,
+              "sha256": "422bfd8da31ee8eee8c634e434f01b080c0268476e0e00a3dd7c1745637e7881",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-netty4-src-cc4420b13bb4.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-nlohmann_json-src-55f93686c015.tar.zst",
+              "sizeBytes": 9484634,
+              "sha256": "8e8eb1f1394bb60af0282bc05f3ac82c56be94d5511d812d69f62fbf519d5b69",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-nlohmann_json-src-55f93686c015.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-oak-src-57b920b01692.tar.zst",
+              "sizeBytes": 21485175,
+              "sha256": "f138bb13c90a58185426b8f9cfef8c2e2872f210320c280af42828fdaadd588a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-oak-src-57b920b01692.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-openh264-src-78783f195ce1.tar.zst",
               "sizeBytes": 60733896,
               "sha256": "e651e4d46aa2ff6dc6f8cbdbe0c8d80c46fa6decaf146bc649408dd93e27914f",
@@ -2240,10 +2885,38 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-openscreen-src-9217bf50634b.tar.zst",
+              "sizeBytes": 14927978,
+              "sha256": "ac140af409e4ba21e4f192018c85ba2a58ac6ff993733fd76128277ed5f50f9d",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-openscreen-src-9217bf50634b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-openxr-src-75c53b6e853d.tar.zst",
+              "sizeBytes": 663529,
+              "sha256": "dc16b7bcb91ef202efa877558137b66b6f5bd613eeef5cc68593edce77e7861a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-openxr-src-75c53b6e853d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ots-src-c5d249ce90ab.tar.zst",
+              "sizeBytes": 43833380,
+              "sha256": "07d51e63307af436c56b297cd11d25c07b55bf442560dcb3194c07992f904ae7",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ots-src-c5d249ce90ab.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-perfetto-42087943107c.tar.zst",
               "sizeBytes": 65663121,
               "sha256": "a240f11701f829b43c8ddc2eb0370de23fbe0928182cf3a2300c5afbae54da1e",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-perfetto-42087943107c.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-perl-a2bd4470d348.tar.zst",
+              "sizeBytes": 131309546,
+              "sha256": "ddca42c9692f1fabd6f151393cf14c943a46ba6ab8f0fb0c3f25996f6e08e1d2",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-perl-a2bd4470d348.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2254,10 +2927,87 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-pthreadpool-src-15a6644ba1c4.tar.zst",
+              "sizeBytes": 113265,
+              "sha256": "e0d36bd995341515983c196623318304624e8a56932b5e3fff973cac446d60ea",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-pthreadpool-src-15a6644ba1c4.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-pyelftools-290936946774.tar.zst",
+              "sizeBytes": 579257,
+              "sha256": "51024dbb25ab5323347e847020eb5c45f29f148ae718a8d94541d0578e6a7005",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-pyelftools-290936946774.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-pywebsocket3-src-139224e0d71d.tar.zst",
+              "sizeBytes": 95367,
+              "sha256": "a3c41a613db108b13e728bcb39534f2a1d9e5a209d5b297a39c17cf22dc08366",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-pywebsocket3-src-139224e0d71d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-quic_trace-src-6ecf6aa8e604.tar.zst",
+              "sizeBytes": 411335,
+              "sha256": "8f0d85dec115952fbedd5749b2ef64d861b80dc022aecf26ae0b5ff9b4f25ef4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-quic_trace-src-6ecf6aa8e604.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-re2-src-2da0056814cf.tar.zst",
               "sizeBytes": 389111,
               "sha256": "1767791d82203a6141c7728b71726c27cdd2930ab43380a8fd333f18c6025413",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-re2-src-2da0056814cf.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-readability-src-d7949dc47dd9.tar.zst",
+              "sizeBytes": 4109792,
+              "sha256": "231cf53840696dca18117e92b61fa0a59eed6fa0cc36ce1d1d6ebb883e95a822",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-readability-src-d7949dc47dd9.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-requests-src-c2b307dbefe2.tar.zst",
+              "sizeBytes": 3385349,
+              "sha256": "9a5dad3cd67981c5e4b3195828496f57bfa5138c95e77bd85bf8643914cac61a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-requests-src-c2b307dbefe2.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ruy-src-0face1b4633b.tar.zst",
+              "sizeBytes": 250405,
+              "sha256": "b92b579b70549cc0daf354fdc03ed686a3c88a2fb48aedaf378f45623d0d3614",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ruy-src-0face1b4633b.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-safeint-src-72f0745e2609.tar.zst",
+              "sizeBytes": 152508,
+              "sha256": "8a6223dd0e7100b603e8612af506289cd28483ca3408a446b84f1cf831a53636",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-safeint-src-72f0745e2609.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-search_engines_data-resources-54e52a25f584.tar.zst",
+              "sizeBytes": 9053,
+              "sha256": "4ce750e63156d1c2fcdaa5ad31f5cfa6b4541985d14e734234d820822bf0615f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-search_engines_data-resources-54e52a25f584.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-securemessage-src-69a02984d456.tar.zst",
+              "sizeBytes": 50911,
+              "sha256": "58602a35ee986057f520c1d54b4b5a3466f7ec85883224dc5be56dfb892716d9",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-securemessage-src-69a02984d456.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-sframe-src-6a37f061f4ed.tar.zst",
+              "sizeBytes": 79425,
+              "sha256": "a87f6233078dd60909e628a6278382be8b5b36e05463b1356ceaea77e014243f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-sframe-src-6a37f061f4ed.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2268,10 +3018,94 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-smhasher-src-07bb4de10a63.tar.zst",
+              "sizeBytes": 65592,
+              "sha256": "46fba7c759bbd5c034a24c5aa34b82e5c6f1849b72c8d25954623d2506c903e0",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-smhasher-src-07bb4de10a63.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-snappy-src-9c28114a3886.tar.zst",
+              "sizeBytes": 1017151,
+              "sha256": "e162ef510ee06573d1588ac57e57fb24fcc46a3b13a89499a9ef7751d2aa56c2",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-snappy-src-9c28114a3886.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-speedometer-main-f866d2b07703.tar.zst",
+              "sizeBytes": 126948110,
+              "sha256": "c6710ecf9a6216689d3c4952d2a0e70532de1569d6b60280f29e27b90bc404a1",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-speedometer-main-f866d2b07703.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-speedometer-v2.0-732af0dfe867.tar.zst",
+              "sizeBytes": 3615986,
+              "sha256": "2ab6515978b0bfa3f20b807500c464399a90009ce2375b63141550dd6b0378f4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-speedometer-v2.0-732af0dfe867.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-speedometer-v2.1-8bf7946e39e4.tar.zst",
+              "sizeBytes": 3616051,
+              "sha256": "d4fc98d1f0204455f2c6faade954685a65933e41bf4802156c4c4d0f85ccb86a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-speedometer-v2.1-8bf7946e39e4.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-speedometer-v3.0-8d67f28d0281.tar.zst",
+              "sizeBytes": 10323645,
+              "sha256": "b8d0afc766e082d2cc95948326cfb538896b827d9b3a4af5d91f38446d0586b2",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-speedometer-v3.0-8d67f28d0281.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-speedometer-v3.1-1386415be8fe.tar.zst",
+              "sizeBytes": 10325173,
+              "sha256": "2ae4ead3fe12a80ae09e5f2578d9835b6d852cd19e57456617bcee371fc14894",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-speedometer-v3.1-1386415be8fe.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-sqlite-src-c6879888f792.tar.zst",
+              "sizeBytes": 18734750,
+              "sha256": "401d34d0f5279b79bc2568ed6ad3af0b1f62299a419ed1d5123a84bb2248e898",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-sqlite-src-c6879888f792.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-swiftshader-391ec386e00f.tar.zst",
               "sizeBytes": 98092063,
               "sha256": "972d2055e1cad8b67f0d65945a08feca021f1958af1b10ce52704bd688a829b2",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-swiftshader-391ec386e00f.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-text-fragments-polyfill-src-e0ee000fa189.tar.zst",
+              "sizeBytes": 99378,
+              "sha256": "70b33382a77c49f0f5d8278e25b44be4d0e45730d53d1c668287464d5b6fcc9a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-text-fragments-polyfill-src-e0ee000fa189.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-tflite-src-78c63d8e372d.tar.zst",
+              "sizeBytes": 119841139,
+              "sha256": "5843eb73b900debd932aa12a038e8ed63f531a2ccd0c83b51f763df601f2a11f",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-tflite-src-78c63d8e372d.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-tink-src-e926aa03e1c8.tar.zst",
+              "sizeBytes": 2288563,
+              "sha256": "7e24a10cc57aba1a80b6aa040f7b78c70f16ed71286f585290d11d7f47e18c8d",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-tink-src-e926aa03e1c8.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-ukey2-src-10fc737aa901.tar.zst",
+              "sizeBytes": 145015,
+              "sha256": "d8b5adda5cb22963bbbd8157fbbe6c1f6da5e35ad92f3b2a957e033241cf51b5",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-ukey2-src-10fc737aa901.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2303,10 +3137,45 @@
               "contentType": "application/zstd"
             },
             {
+              "name": "atomic-dep-third_party-webdriver-pylib-6c27287a2ab0.tar.zst",
+              "sizeBytes": 517741,
+              "sha256": "25fe822988c508ca461ccc55a8c6b7e40f4fde74851dbbec596b09184680d0c4",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-webdriver-pylib-6c27287a2ab0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-webgl-src-714857a28445.tar.zst",
+              "sizeBytes": 19673981,
+              "sha256": "3b6c4fdd910d61563d3048fb360f0a7bb713577a4b653864aebe2f1e581d485b",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-webgl-src-714857a28445.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-webgpu-cts-src-35a743acd85a.tar.zst",
+              "sizeBytes": 4593199,
+              "sha256": "05c92f7b251c2ef4c6df406a1f01e5ef1767d91d56c405f006981be2861a92e8",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-webgpu-cts-src-35a743acd85a.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-webpagereplay-c97b499f01fe.tar.zst",
+              "sizeBytes": 65344,
+              "sha256": "dcae85bf5e640cfa37ad6c2da95f33e5ef3b94e4592af5b197b829cdf0b6ffee",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-webpagereplay-c97b499f01fe.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
               "name": "atomic-dep-third_party-webrtc-5918c2b1e258.tar.zst",
               "sizeBytes": 38032942,
               "sha256": "e7fa183805776001c0ed62838375cfa28b739842d9f8ee170b9c9d5e11f72351",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-webrtc-5918c2b1e258.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "atomic-dep-third_party-weston-src-b65be9e69984.tar.zst",
+              "sizeBytes": 2357275,
+              "sha256": "5911d000db30627949475388fac0598c23762bf86d284052fdc6623c8081a59a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/atomic-dep-third_party-weston-src-b65be9e69984.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -2325,8 +3194,8 @@
             },
             {
               "name": "SHA512SUMS.txt",
-              "sizeBytes": 5399,
-              "sha256": "8b132a867cece6882053972b45a6499f2a4963be737cdc132fae94e0978be548",
+              "sizeBytes": 22299,
+              "sha256": "37b41d9b36e0d39c7684b27d161c59fd3654b5493fc990f229eef645b119dcea",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-deps-160.0.8187.0/SHA512SUMS.txt",
               "contentType": "text/plain; charset=utf-8"
             }
@@ -2373,7 +3242,7 @@
         },
         {
           "tagName": "v11-chromium-baseline-latest",
-          "triplet": "0.0.0-tba261517.f5f0a422.92285465.0",
+          "triplet": "0.0.0-tba261517.142c786d.f763c115.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -2382,15 +3251,15 @@
           "assets": [
             {
               "name": "chromium-baseline-linux-x86_64-holo-v11.tar.gz",
-              "sizeBytes": 39532,
-              "sha256": "e08930ceb3aed8aa149bdd02fda7ae580c65f4f9db39580f99e89a24808684fc",
+              "sizeBytes": 39534,
+              "sha256": "c9e1e0bc5586497c50c563b619f373b1978ce0e38dae2b6f102ca3b0257cc9a2",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/chromium-baseline-linux-x86_64-holo-v11.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-v11-manifest.json",
               "sizeBytes": 4627,
-              "sha256": "ce0b2df4c7e67ebfeeb81ac75a93726485d08d161164a95a60b059b55d33a5c0",
+              "sha256": "c295638e1504755d50af4ef3b45356a98ad5672bbdd90cdf0393304126576f11",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/holo-v11-manifest.json",
               "contentType": "application/json"
             },
