@@ -1,0 +1,52 @@
+name: Ecosystem & Community Radar
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print radar Markdown without committing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecosystem-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Poll orgs & upstream/partner watchlist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node tools/ecosystem-radar.mts --dry-run
+          else
+            node tools/ecosystem-radar.mts
+          fi
+
+      - name: Commit updated ECOSYSTEM.md & radar JSON
+        if: inputs.dry_run != true
+        run: |
+          if [ -n "$(git status --porcelain manifests/ecosystem-radar.json ECOSYSTEM.md)" ]; then
+            git config user.name "awesome-os-bot"
+            git config user.email "bot@awesome-os.dev"
+            git add manifests/ecosystem-radar.json ECOSYSTEM.md
+            git commit -m "chore(radar): refresh ecosystem & community radar [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "Ecosystem radar already up to date."
+          fi

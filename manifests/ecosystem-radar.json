@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "awesome-os/ecosystem-radar",
+  "updatedAt": "2026-12-30T07:17:35.187Z",
+  "orgs": [
+    {
+      "org": "awesome-os",
+      "repoCount": 100,
+      "totalStars": 10,
+      "openIssues": 14
+    },
+    {
+      "org": "stealify",
+      "repoCount": 100,
+      "totalStars": 11,
+      "openIssues": 188
+    }
+  ],
+  "upstreams": [
+    {
+      "repo": "andreabuttarelli/feega",
+      "category": "ui-ide",
+      "relatesTo": "user-interfaces",
+      "branch": "main",
+      "sha": "3f331b1ece484263729b993927724658f40426ae",
+      "pushedAt": "2026-12-29T21:23:15Z",
+      "stars": 248,
+      "openIssues": 59,
+      "latestTag": "desktop-v0.13.0"
+    },
+    {
+      "repo": "google/dawn",
+      "category": "webgpu",
+      "relatesTo": "cap-dawn",
+      "branch": "main",
+      "sha": "c8e9e5be8f83d4d84939fc132ccd653ec06acb74",
+      "pushedAt": "2026-12-30T05:20:29Z",
+      "stars": 1265,
+      "openIssues": 30,
+      "latestTag": "v20261228.191009"
+    },
+    {
+      "repo": "matomo-org/matomo",
+      "category": "analytics",
+      "relatesTo": "cap-analytics",
+      "branch": "6.x-dev",
+      "sha": "d9520763eb1431ce9c62cf65edefba97747db925",
+      "pushedAt": "2026-12-30T03:49:33Z",
+      "stars": 22142,
+      "openIssues": 2411,
+      "latestTag": "6.0.1"
+    },
+    {
+      "repo": "rysana-os/ftlc",
+      "category": "compiler",
+      "relatesTo": "stealify/lang",
+      "branch": "master",
+      "sha": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "pushedAt": "2026-12-29T14:02:16Z",
+      "stars": 2083,
+      "openIssues": 876,
+      "latestTag": "0.5.5"
+    },
+    {
+      "repo": "Unayung/omaportal",
+      "category": "remote-display",
+      "relatesTo": "UGDF",
+      "branch": "main",
+      "sha": "9e909674794c3d365d14421d54acb761870da219",
+      "pushedAt": "2026-12-30T06:03:14Z",
+      "stars": 27,
+      "openIssues": 5,
+      "latestTag": "v0.4.9"
+    },
+    {
+      "repo": "wcandillon/react-native-skia",
+      "category": "graphics",
+      "relatesTo": "react-native-ugdf",
+      "branch": "main",
+      "sha": "28bc9bca7c547c1ada7bca6c335731d3f5ed4246",
+      "pushedAt": "2026-12-30T00:36:47Z",
+      "stars": 8830,
+      "openIssues": 125,
+      "latestTag": "v3.15.1"
+    }
+  ]
+}
