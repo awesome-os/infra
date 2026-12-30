@@ -46,6 +46,36 @@
       "repo": "awesome-os/ai-colibri",
       "category": "ai-inference",
       "relatesTo": "ai-colibri"
+    },
+    {
+      "repo": "awesome-os/node",
+      "category": "runtime",
+      "relatesTo": "awesome-os/node"
+    },
+    {
+      "repo": "awesome-os/chromium-baseline",
+      "category": "browser-runtime",
+      "relatesTo": "awesome-os/chromium-baseline"
+    },
+    {
+      "repo": "awesome-os/libv8_monolith",
+      "category": "js-engine",
+      "relatesTo": "awesome-os/libv8_monolith"
+    },
+    {
+      "repo": "awesome-os/libuv",
+      "category": "io-substrate",
+      "relatesTo": "awesome-os/libuv"
+    },
+    {
+      "repo": "awesome-os/cap-analytics",
+      "category": "analytics",
+      "relatesTo": "awesome-os/cap-analytics"
+    },
+    {
+      "repo": "stealify/node",
+      "category": "runtime-bridge",
+      "relatesTo": "stealify/node"
     }
   ]
 }
