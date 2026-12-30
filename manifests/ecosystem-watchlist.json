@@ -1,13 +1,51 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/ecosystem-watchlist",
-  "orgs": ["awesome-os", "stealify"],
+  "orgs": [
+    "awesome-os",
+    "stealify"
+  ],
   "upstreams": [
-    { "repo": "wcandillon/react-native-skia", "category": "graphics", "relatesTo": "react-native-ugdf" },
-    { "repo": "google/dawn", "category": "webgpu", "relatesTo": "cap-dawn" },
-    { "repo": "andreabuttarelli/feega", "category": "ui-ide", "relatesTo": "user-interfaces" },
-    { "repo": "Unayung/omaportal", "category": "remote-display", "relatesTo": "UGDF" },
-    { "repo": "matomo-org/matomo", "category": "analytics", "branch": "6.x-dev", "relatesTo": "cap-analytics" },
-    { "repo": "rysana-os/ftlc", "category": "compiler", "relatesTo": "stealify/lang" }
+    {
+      "repo": "wcandillon/react-native-skia",
+      "category": "graphics",
+      "relatesTo": "react-native-ugdf"
+    },
+    {
+      "repo": "google/dawn",
+      "category": "webgpu",
+      "relatesTo": "cap-dawn"
+    },
+    {
+      "repo": "andreabuttarelli/feega",
+      "category": "ui-ide",
+      "relatesTo": "user-interfaces"
+    },
+    {
+      "repo": "Unayung/omaportal",
+      "category": "remote-display",
+      "relatesTo": "UGDF"
+    },
+    {
+      "repo": "matomo-org/matomo",
+      "category": "analytics",
+      "branch": "6.x-dev",
+      "relatesTo": "cap-analytics"
+    },
+    {
+      "repo": "rysana-os/ftlc",
+      "category": "compiler",
+      "relatesTo": "stealify/lang"
+    },
+    {
+      "repo": "awesome-os/agent-platform",
+      "category": "ai-platform",
+      "relatesTo": "agent-platform"
+    },
+    {
+      "repo": "awesome-os/ai-colibri",
+      "category": "ai-inference",
+      "relatesTo": "ai-colibri"
+    }
   ]
 }

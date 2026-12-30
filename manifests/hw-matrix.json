@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/hw-matrix",
-  "updatedAt": "2026-12-30T07:02:52.890Z",
+  "updatedAt": "2026-12-30T07:40:22.667Z",
   "pools": [
     {
       "id": "ubuntu-24.04-x64",
@@ -53,6 +53,24 @@
     }
   ],
   "evidence": [
+    {
+      "target": "agent-platform",
+      "triplet": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
+      "poolId": "win11-x64-dev",
+      "status": "verified",
+      "flags": {
+        "testsPassed": 179,
+        "testsFailed": 0,
+        "suitesPassed": 41,
+        "spinWaveMoEValPct": 95.8,
+        "spinWaveB8pBytes": 10934,
+        "zer0qCasVerified": true,
+        "colibriBridgeVerified": true,
+        "isGpuTrainingVerified": false
+      },
+      "runUrl": "https://github.com/awesome-os/agent-platform",
+      "notes": "Verified full 179/179 test suite locally on win11-x64-dev (23.4s): SpinWaveMoE, zer0q CAS/KV, colibri-v11-bridge, llm-studio, hardware-fit, mdl-gate."
+    },
     {
       "target": "cap-chromium-content",
       "triplet": "0.0.0-t56151f95.02b571c0.3e47d6ec.0",
