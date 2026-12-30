@@ -8,6 +8,10 @@ import {
   parseHardwareMatrix,
   probeLocalHost,
   resolveCapabilityRequest,
+  upsertHardwareEvidence,
+  validateEvidenceRecord,
+  type HardwareEvidence,
+  type HardwareMatrix,
 } from '../src/agent-cap.mts';
 
 function loadHardwareMatrix(rootDir: string) {
@@ -71,4 +75,119 @@ test('resolveCapabilityRequest returns hit, partial (honesty gate), and miss cra
   assert.equal(miss.status, 'miss');
   assert.equal(miss.repo, null);
   assert.ok(miss.craftBrief !== null);
+});
+
+test('validateEvidenceRecord accepts valid record and clones flags', () => {
+  const rawFlags = { loaded: true, testsPassed: 12, mfStartupHr: '0x00000000' };
+  const record = validateEvidenceRecord({
+    target: 'Osmium',
+    triplet: '0.0.0-tb51ed57c.d0dcda73.daa72092.0',
+    poolId: 'ubuntu-24.04-x64',
+    status: 'verified',
+    flags: rawFlags,
+    runUrl: 'https://github.com/awesome-os/Osmium/actions/runs/123',
+    notes: 'All checks passed.',
+  });
+  assert.equal(record.target, 'Osmium');
+  assert.equal(record.status, 'verified');
+  assert.deepEqual(record.flags, { loaded: true, testsPassed: 12, mfStartupHr: '0x00000000' });
+
+  rawFlags.loaded = false;
+  assert.equal(record.flags.loaded, true);
+});
+
+test('validateEvidenceRecord rejects invalid inputs', () => {
+  const base = {
+    target: 'Osmium',
+    triplet: '0.0.0',
+    poolId: 'ubuntu-24.04-x64',
+    status: 'verified',
+    flags: { ok: true },
+    runUrl: 'https://github.com/awesome-os/Osmium/actions/runs/123',
+    notes: 'ok',
+  };
+
+  assert.throws(() => validateEvidenceRecord(null), /JSON object/);
+  assert.throws(() => validateEvidenceRecord([]), /JSON object/);
+  assert.throws(() => validateEvidenceRecord({ ...base, target: '   ' }), /target/);
+  assert.throws(() => validateEvidenceRecord({ ...base, triplet: '' }), /triplet/);
+  assert.throws(() => validateEvidenceRecord({ ...base, poolId: '' }), /poolId/);
+  assert.throws(() => validateEvidenceRecord({ ...base, status: 'unknown' }), /status/);
+  assert.throws(() => validateEvidenceRecord({ ...base, flags: [] }), /flags/);
+  assert.throws(() => validateEvidenceRecord({ ...base, flags: { bad: {} } }), /bad/);
+  assert.throws(() => validateEvidenceRecord({ ...base, flags: { inf: Infinity } }), /inf/);
+  assert.throws(() => validateEvidenceRecord({ ...base, runUrl: 'not-a-url' }), /runUrl/);
+  assert.throws(() => validateEvidenceRecord({ ...base, runUrl: 'ftp://example.com/run' }), /protocol/);
+  assert.throws(() => validateEvidenceRecord({ ...base, notes: 42 }), /notes/);
+});
+
+test('upsertHardwareEvidence updates immutably and sorts by target then poolId', () => {
+  const initial: HardwareMatrix = {
+    schemaVersion: 1,
+    kind: 'awesome-os/hw-matrix',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    pools: [
+      {
+        id: 'ubuntu-24.04-x64',
+        os: 'linux',
+        arch: 'x64',
+        labels: ['os:linux'],
+        description: 'Linux pool',
+      },
+    ],
+    evidence: [
+      {
+        target: 'UGDF',
+        triplet: '0.0.0-old',
+        poolId: 'win11-x64-dev',
+        status: 'partial',
+        flags: { isHardwareCodec: false },
+        runUrl: 'https://github.com/awesome-os/UGDF/actions/runs/1',
+        notes: 'old',
+      },
+      {
+        target: 'cap-skia',
+        triplet: '0.0.0-a',
+        poolId: 'ubuntu-24.04-x64',
+        status: 'verified',
+        flags: { loaded: true },
+        runUrl: 'https://github.com/awesome-os/cap-skia/actions/runs/1',
+        notes: 'skia',
+      },
+    ],
+  };
+
+  const added: HardwareEvidence = {
+    target: 'cap-dawn',
+    triplet: '0.0.0-d',
+    poolId: 'win11-x64-dev',
+    status: 'verified',
+    flags: { loaded: true },
+    runUrl: 'https://github.com/awesome-os/cap-dawn/actions/runs/2',
+    notes: 'dawn',
+  };
+
+  const withAdded = upsertHardwareEvidence(initial, added, '2026-12-30T00:00:00.000Z');
+  assert.equal(initial.evidence.length, 2);
+  assert.equal(initial.updatedAt, '2026-01-01T00:00:00.000Z');
+  assert.equal(withAdded.updatedAt, '2026-12-30T00:00:00.000Z');
+  assert.deepEqual(
+    withAdded.evidence.map((e) => `${e.target}@${e.poolId}`),
+    ['cap-dawn@win11-x64-dev', 'cap-skia@ubuntu-24.04-x64', 'UGDF@win11-x64-dev'],
+  );
+
+  const replaced: HardwareEvidence = {
+    target: 'ugdf',
+    triplet: '0.0.0-new',
+    poolId: 'win11-x64-dev',
+    status: 'verified',
+    flags: { isHardwareCodec: true },
+    runUrl: 'https://github.com/awesome-os/UGDF/actions/runs/9',
+    notes: 'verified',
+  };
+
+  const withReplaced = upsertHardwareEvidence(withAdded, replaced, '2026-12-30T01:00:00.000Z');
+  assert.equal(withAdded.evidence.find((e) => e.target === 'UGDF')?.notes, 'old');
+  assert.equal(withReplaced.evidence.length, 3);
+  assert.equal(withReplaced.evidence.find((e) => e.target === 'ugdf')?.notes, 'verified');
 });

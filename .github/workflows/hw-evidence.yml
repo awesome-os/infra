@@ -1,0 +1,115 @@
+name: Record Hardware Evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Capability target name (e.g. UGDF, Osmium, cap-skia)
+        required: true
+        type: string
+      pool_id:
+        description: Hardware pool ID from manifests/hw-matrix.json
+        required: true
+        type: string
+      status:
+        description: Evidence status
+        required: true
+        type: choice
+        options:
+          - verified
+          - partial
+          - failed
+      run_url:
+        description: GitHub Actions run URL supporting this evidence
+        required: true
+        type: string
+      flags_json:
+        description: JSON object of scalar measurement flags
+        required: false
+        default: '{}'
+        type: string
+      notes:
+        description: Human-readable evidence notes
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: Validate and upsert without writing or committing manifests/hw-matrix.json
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: hw-evidence
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Build evidence payload
+        env:
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_POOL_ID: ${{ inputs.pool_id }}
+          INPUT_STATUS: ${{ inputs.status }}
+          INPUT_RUN_URL: ${{ inputs.run_url }}
+          INPUT_FLAGS_JSON: ${{ inputs.flags_json }}
+          INPUT_NOTES: ${{ inputs.notes }}
+          EVIDENCE_PATH: ${{ runner.temp }}/hw-evidence.json
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const deps = JSON.parse(fs.readFileSync('DEPS.json', 'utf8'));
+            const target = process.env.INPUT_TARGET;
+            const entry = deps.repos.find((r) => r.name.toLowerCase() === target.toLowerCase());
+            const payload = {
+              target,
+              triplet: entry?.version ?? '0.0.0',
+              poolId: process.env.INPUT_POOL_ID,
+              status: process.env.INPUT_STATUS,
+              flags: JSON.parse(process.env.INPUT_FLAGS_JSON || '{}'),
+              runUrl: process.env.INPUT_RUN_URL,
+              notes: process.env.INPUT_NOTES ?? '',
+            };
+            fs.writeFileSync(process.env.EVIDENCE_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+          "
+
+      - name: Record validated evidence
+        env:
+          EVIDENCE_PATH: ${{ runner.temp }}/hw-evidence.json
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("--file=${EVIDENCE_PATH}")
+          if [ "${DRY_RUN}" != "false" ]; then
+            ARGS+=("--dry-run")
+          fi
+          node tools/aos-cap.mts record-evidence "${ARGS[@]}"
+
+      - name: Commit & push updated hardware matrix
+        if: ${{ inputs.dry_run == false }}
+        env:
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_POOL_ID: ${{ inputs.pool_id }}
+        run: |
+          if [ -n "$(git status --porcelain manifests/hw-matrix.json)" ]; then
+            git config user.name "awesome-os-bot"
+            git config user.email "bot@awesome-os.dev"
+            git add manifests/hw-matrix.json
+            git commit -m "chore(hw-matrix): record evidence for ${INPUT_TARGET} on ${INPUT_POOL_ID}"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "manifests/hw-matrix.json unchanged."
+          fi

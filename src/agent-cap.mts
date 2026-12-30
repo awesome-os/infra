@@ -76,6 +76,125 @@ export interface CapabilityResolution {
   readonly craftBrief: CraftBrief | null;
 }
 
+const VALID_EVIDENCE_STATUSES = new Set(['verified', 'partial', 'failed']);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Validates an untrusted hardware evidence record and returns a normalized copy.
+ */
+export function validateEvidenceRecord(raw: unknown): HardwareEvidence {
+  if (!isPlainObject(raw)) {
+    throw new Error('Evidence record must be a JSON object');
+  }
+
+  const target = raw.target;
+  if (typeof target !== 'string' || target.trim().length === 0) {
+    throw new Error('Evidence record requires a non-empty string "target"');
+  }
+
+  const triplet = raw.triplet;
+  if (typeof triplet !== 'string' || triplet.trim().length === 0) {
+    throw new Error('Evidence record requires a non-empty string "triplet"');
+  }
+
+  const poolId = raw.poolId;
+  if (typeof poolId !== 'string' || poolId.trim().length === 0) {
+    throw new Error('Evidence record requires a non-empty string "poolId"');
+  }
+
+  const status = raw.status;
+  if (typeof status !== 'string' || !VALID_EVIDENCE_STATUSES.has(status)) {
+    throw new Error('Evidence record "status" must be one of: verified, partial, failed');
+  }
+
+  const rawFlags = raw.flags;
+  if (!isPlainObject(rawFlags)) {
+    throw new Error('Evidence record "flags" must be a JSON object');
+  }
+  const flags: Record<string, boolean | number | string> = {};
+  for (const [key, value] of Object.entries(rawFlags)) {
+    const valid =
+      typeof value === 'boolean' ||
+      typeof value === 'string' ||
+      (typeof value === 'number' && Number.isFinite(value));
+    if (!valid) {
+      throw new Error(`Evidence record flag "${key}" must be a boolean, finite number, or string`);
+    }
+    flags[key] = value;
+  }
+
+  const runUrl = raw.runUrl;
+  if (typeof runUrl !== 'string' || runUrl.trim().length === 0) {
+    throw new Error('Evidence record requires a non-empty string "runUrl"');
+  }
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(runUrl);
+  } catch {
+    throw new Error('Evidence record "runUrl" must be a valid URL');
+  }
+  if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+    throw new Error('Evidence record "runUrl" must use http: or https: protocol');
+  }
+
+  const notes = raw.notes;
+  if (typeof notes !== 'string') {
+    throw new Error('Evidence record "notes" must be a string');
+  }
+
+  return {
+    target,
+    triplet,
+    poolId,
+    status: status as HardwareEvidence['status'],
+    flags,
+    runUrl,
+    notes,
+  };
+}
+
+function compareStrings(a: string, b: string): number {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
+/**
+ * Pure, immutable upsert of a validated HardwareEvidence record into a matrix.
+ * Replaces any existing record matching `(target, poolId)` (case-insensitive on
+ * target) and returns evidence sorted deterministically by `target`, then `poolId`.
+ */
+export function upsertHardwareEvidence(
+  matrix: HardwareMatrix,
+  entry: HardwareEvidence,
+  updatedAt?: string,
+): HardwareMatrix {
+  const validated = validateEvidenceRecord(entry);
+  const targetLower = validated.target.toLowerCase();
+
+  const remaining = matrix.evidence.filter(
+    (e) => !(e.target.toLowerCase() === targetLower && e.poolId === validated.poolId),
+  );
+  const evidence = [...remaining, validated].sort((a, b) => {
+    const byTargetLower = compareStrings(a.target.toLowerCase(), b.target.toLowerCase());
+    if (byTargetLower !== 0) return byTargetLower;
+    const byTargetExact = compareStrings(a.target, b.target);
+    if (byTargetExact !== 0) return byTargetExact;
+    return compareStrings(a.poolId, b.poolId);
+  });
+
+  return {
+    schemaVersion: 1,
+    kind: 'awesome-os/hw-matrix',
+    updatedAt: updatedAt ?? new Date().toISOString(),
+    pools: [...matrix.pools],
+    evidence,
+  };
+}
+
 export function parseHardwareMatrix(raw: string): HardwareMatrix {
   const parsed = JSON.parse(raw) as HardwareMatrix;
   if (parsed.schemaVersion !== 1 || parsed.kind !== 'awesome-os/hw-matrix') {
