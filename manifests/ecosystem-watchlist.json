@@ -38,6 +38,11 @@
       "relatesTo": "stealify/lang"
     },
     {
+      "repo": "sebvannistel/gpu2exe",
+      "category": "compiler",
+      "relatesTo": "cap-holo-compiler"
+    },
+    {
       "repo": "awesome-os/agent-platform",
       "category": "ai-platform",
       "relatesTo": "agent-platform"
