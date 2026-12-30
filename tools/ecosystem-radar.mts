@@ -35,14 +35,31 @@ function ghJson<T>(endpoint: string): T | null {
   }
 }
 
-function ghPaginatedArray<T>(endpoint: string): T[] | null {
+function ghPaginatedOrgStats(org: string): OrgRadarSummary | null {
   try {
-    const out = execFileSync('gh', ['api', '--paginate', '--slurp', endpoint], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    const pages = JSON.parse(out) as T[][];
-    return Array.isArray(pages) ? pages.flat() : null;
+    const out = execFileSync(
+      'gh',
+      [
+        'api',
+        '--paginate',
+        `orgs/${org}/repos?per_page=100`,
+        '--jq',
+        '.[] | "\\(.stargazers_count) \\(.open_issues_count)"',
+      ],
+      { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+    );
+    let repoCount = 0;
+    let totalStars = 0;
+    let openIssues = 0;
+    for (const line of out.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const [s, i] = trimmed.split(/\s+/).map(Number);
+      repoCount += 1;
+      totalStars += Number.isFinite(s) ? s : 0;
+      openIssues += Number.isFinite(i) ? i : 0;
+    }
+    return { org, repoCount, totalStars, openIssues };
   } catch {
     return null;
   }
@@ -54,16 +71,8 @@ const watchlist = parseWatchlist(
 
 const orgs: OrgRadarSummary[] = [];
 for (const org of watchlist.orgs) {
-  const repos = ghPaginatedArray<{ stargazers_count: number; open_issues_count: number }>(
-    `orgs/${org}/repos?per_page=100`,
-  );
-  if (!repos) continue;
-  orgs.push({
-    org,
-    repoCount: repos.length,
-    totalStars: repos.reduce((s, r) => s + (r.stargazers_count ?? 0), 0),
-    openIssues: repos.reduce((s, r) => s + (r.open_issues_count ?? 0), 0),
-  });
+  const summary = ghPaginatedOrgStats(org);
+  if (summary) orgs.push(summary);
 }
 
 const upstreams: UpstreamRadarEntry[] = [];

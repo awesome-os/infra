@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/ecosystem-radar",
-  "updatedAt": "2026-12-30T07:21:35.264Z",
-  "orgs": [],
+  "updatedAt": "2026-12-30T07:22:21.243Z",
+  "orgs": [
+    {
+      "org": "awesome-os",
+      "repoCount": 226,
+      "totalStars": 13,
+      "openIssues": 27
+    },
+    {
+      "org": "stealify",
+      "repoCount": 426,
+      "totalStars": 59,
+      "openIssues": 393
+    }
+  ],
   "upstreams": [
     {
       "repo": "andreabuttarelli/feega",
