@@ -28,6 +28,7 @@ export interface UpstreamRadarEntry {
   readonly stars: number;
   readonly openIssues: number;
   readonly latestTag: string | null;
+  readonly releaseDownloads?: number;
 }
 
 export interface OrgRadarSummary {
@@ -92,19 +93,69 @@ export function renderRadarMarkdown(snapshot: EcosystemRadarSnapshot): string {
     '',
     '## Upstream & Partner Watchlist',
     '',
-    '| Repo | Category | Relates To | Branch | Latest SHA | Tag | Stars | Open Issues | Last Push |',
-    '| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | :--- |',
+    '| Repo | Category | Relates To | Branch | Latest SHA | Tag | Stars | Open Issues | Downloads | Last Push |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- |',
   );
 
   for (const u of snapshot.upstreams) {
     const sha = u.sha ? `\`${u.sha.slice(0, 7)}\`` : '—';
     const tag = u.latestTag ? `\`${u.latestTag}\`` : '—';
+    const dl = u.releaseDownloads ?? 0;
     const pushed = u.pushedAt ? u.pushedAt.slice(0, 10) : '—';
     lines.push(
-      `| [\`${u.repo}\`](https://github.com/${u.repo}) | ${u.category} | \`${u.relatesTo}\` | \`${u.branch}\` | ${sha} | ${tag} | ${u.stars} | ${u.openIssues} | ${pushed} |`,
+      `| [\`${u.repo}\`](https://github.com/${u.repo}) | ${u.category} | \`${u.relatesTo}\` | \`${u.branch}\` | ${sha} | ${tag} | ${u.stars} | ${u.openIssues} | ${dl} | ${pushed} |`,
     );
   }
 
   lines.push('');
   return lines.join('\n');
+}
+
+export interface RadarHistoryRow {
+  readonly date: string;
+  readonly orgs: Readonly<Record<string, { readonly repos: number; readonly stars: number; readonly issues: number }>>;
+  readonly upstreams: Readonly<Record<string, { readonly stars: number; readonly issues: number; readonly downloads: number; readonly tag: string | null }>>;
+}
+
+export function formatHistoryRow(snapshot: EcosystemRadarSnapshot): RadarHistoryRow {
+  const orgs: Record<string, { repos: number; stars: number; issues: number }> = {};
+  for (const o of snapshot.orgs) {
+    orgs[o.org] = { repos: o.repoCount, stars: o.totalStars, issues: o.openIssues };
+  }
+  const upstreams: Record<string, { stars: number; issues: number; downloads: number; tag: string | null }> = {};
+  for (const u of snapshot.upstreams) {
+    upstreams[u.repo] = {
+      stars: u.stars,
+      issues: u.openIssues,
+      downloads: u.releaseDownloads ?? 0,
+      tag: u.latestTag,
+    };
+  }
+  return {
+    date: snapshot.updatedAt.slice(0, 10),
+    orgs,
+    upstreams,
+  };
+}
+
+/**
+ * Idempotently appends/replaces a daily row in NDJSON time-series history.
+ */
+export function upsertHistoryNdjson(existing: string, row: RadarHistoryRow): string {
+  const byDate = new Map<string, string>();
+  for (const line of existing.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = JSON.parse(trimmed) as { date?: string };
+      if (typeof parsed.date === 'string') byDate.set(parsed.date, trimmed);
+    } catch {
+      // Skip malformed legacy lines cleanly.
+    }
+  }
+  byDate.set(row.date, JSON.stringify(row));
+  return [...byDate.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, json]) => json)
+    .join('\n') + '\n';
 }

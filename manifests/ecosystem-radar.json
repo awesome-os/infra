@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/ecosystem-radar",
-  "updatedAt": "2026-12-30T07:17:35.187Z",
-  "orgs": [
-    {
-      "org": "awesome-os",
-      "repoCount": 100,
-      "totalStars": 10,
-      "openIssues": 14
-    },
-    {
-      "org": "stealify",
-      "repoCount": 100,
-      "totalStars": 11,
-      "openIssues": 188
-    }
-  ],
+  "updatedAt": "2026-12-30T07:21:35.264Z",
+  "orgs": [],
   "upstreams": [
     {
       "repo": "andreabuttarelli/feega",
@@ -26,7 +13,8 @@
       "pushedAt": "2026-12-29T21:23:15Z",
       "stars": 248,
       "openIssues": 59,
-      "latestTag": "desktop-v0.13.0"
+      "latestTag": "desktop-v0.13.0",
+      "releaseDownloads": 735
     },
     {
       "repo": "google/dawn",
@@ -37,7 +25,8 @@
       "pushedAt": "2026-12-30T05:20:29Z",
       "stars": 1265,
       "openIssues": 30,
-      "latestTag": "v20261228.191009"
+      "latestTag": "v20261228.191009",
+      "releaseDownloads": 0
     },
     {
       "repo": "matomo-org/matomo",
@@ -48,7 +37,8 @@
       "pushedAt": "2026-12-30T03:49:33Z",
       "stars": 22142,
       "openIssues": 2411,
-      "latestTag": "6.0.1"
+      "latestTag": "6.0.1",
+      "releaseDownloads": 9273
     },
     {
       "repo": "rysana-os/ftlc",
@@ -59,7 +49,8 @@
       "pushedAt": "2026-12-29T14:02:16Z",
       "stars": 2083,
       "openIssues": 876,
-      "latestTag": "0.5.5"
+      "latestTag": "0.5.5",
+      "releaseDownloads": 21531
     },
     {
       "repo": "Unayung/omaportal",
@@ -70,7 +61,8 @@
       "pushedAt": "2026-12-30T06:03:14Z",
       "stars": 27,
       "openIssues": 5,
-      "latestTag": "v0.4.9"
+      "latestTag": "v0.4.9",
+      "releaseDownloads": 322
     },
     {
       "repo": "wcandillon/react-native-skia",
@@ -81,7 +73,8 @@
       "pushedAt": "2026-12-30T00:36:47Z",
       "stars": 8830,
       "openIssues": 125,
-      "latestTag": "v3.15.1"
+      "latestTag": "v3.15.1",
+      "releaseDownloads": 67584
     }
   ]
 }

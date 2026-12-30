@@ -1,7 +1,7 @@
 /**
  * @file tools/ecosystem-radar.mts
- * @description Zero-dependency CLI polling GitHub via `gh api` to build
- * `manifests/ecosystem-radar.json` and `ECOSYSTEM.md`.
+ * @description Zero-dependency CLI polling GitHub via `gh api --paginate` to build
+ * `manifests/ecosystem-radar.json`, `manifests/radar-history.ndjson`, and `ECOSYSTEM.md`.
  *
  * Usage:
  *   node tools/ecosystem-radar.mts [--dry-run]
@@ -12,8 +12,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildRadarSnapshot,
+  formatHistoryRow,
   parseWatchlist,
   renderRadarMarkdown,
+  upsertHistoryNdjson,
   type OrgRadarSummary,
   type UpstreamRadarEntry,
 } from '../src/ecosystem-radar.mts';
@@ -33,13 +35,26 @@ function ghJson<T>(endpoint: string): T | null {
   }
 }
 
+function ghPaginatedArray<T>(endpoint: string): T[] | null {
+  try {
+    const out = execFileSync('gh', ['api', '--paginate', '--slurp', endpoint], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    const pages = JSON.parse(out) as T[][];
+    return Array.isArray(pages) ? pages.flat() : null;
+  } catch {
+    return null;
+  }
+}
+
 const watchlist = parseWatchlist(
   fs.readFileSync(join(root, 'manifests', 'ecosystem-watchlist.json'), 'utf8'),
 );
 
 const orgs: OrgRadarSummary[] = [];
 for (const org of watchlist.orgs) {
-  const repos = ghJson<Array<{ stargazers_count: number; open_issues_count: number }>>(
+  const repos = ghPaginatedArray<{ stargazers_count: number; open_issues_count: number }>(
     `orgs/${org}/repos?per_page=100`,
   );
   if (!repos) continue;
@@ -62,6 +77,15 @@ for (const item of watchlist.upstreams) {
   const branch = item.branch ?? meta?.default_branch ?? 'main';
   const commit = ghJson<{ sha?: string }>(`repos/${item.repo}/commits/${encodeURIComponent(branch)}`);
   const rel = ghJson<{ tag_name?: string }>(`repos/${item.repo}/releases/latest`);
+  const releases = ghJson<Array<{ assets?: Array<{ download_count?: number }> }>>(
+    `repos/${item.repo}/releases?per_page=50`,
+  );
+  const releaseDownloads = Array.isArray(releases)
+    ? releases.reduce(
+        (sum, r) => sum + (r.assets ?? []).reduce((a, x) => a + (x.download_count ?? 0), 0),
+        0,
+      )
+    : 0;
   upstreams.push({
     repo: item.repo,
     category: item.category,
@@ -72,6 +96,7 @@ for (const item of watchlist.upstreams) {
     stars: meta?.stargazers_count ?? 0,
     openIssues: meta?.open_issues_count ?? 0,
     latestTag: rel?.tag_name ?? null,
+    releaseDownloads,
   });
 }
 
@@ -84,6 +109,10 @@ if (!dryRun) {
     JSON.stringify(snapshot, null, 2) + '\n',
     'utf8',
   );
+  const historyPath = join(root, 'manifests', 'radar-history.ndjson');
+  const existingHistory = fs.existsSync(historyPath) ? fs.readFileSync(historyPath, 'utf8') : '';
+  const updatedHistory = upsertHistoryNdjson(existingHistory, formatHistoryRow(snapshot));
+  fs.writeFileSync(historyPath, updatedHistory, 'utf8');
   fs.writeFileSync(join(root, 'ECOSYSTEM.md'), markdown, 'utf8');
 }
 
