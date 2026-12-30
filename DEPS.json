@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-30T05:58:41.028Z",
+  "updatedAt": "2026-12-30T14:04:39.712Z",
   "repos": [
     {
       "name": ".github",
@@ -296,7 +296,7 @@
         "cap-skia",
         "cap-dawn"
       ],
-      "commit": "d28a505",
+      "commit": "7e80cb5",
       "version": "0.0.0-t56151f95.02b571c0.3e47d6ec.0",
       "zone": "runtime",
       "plane": "drivers",
@@ -811,7 +811,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "faecd9f",
+      "commit": "3afa5fa",
       "version": "0.0.0-tef50cca4.6b20004e.d99622d2.0",
       "zone": "runtime",
       "plane": "core",
@@ -847,7 +847,7 @@
         "buildchain",
         "UGDF"
       ],
-      "commit": "a354825",
+      "commit": "7618867",
       "version": "0.0.0-tb51ed57c.d0dcda73.daa72092.0",
       "zone": "runtime",
       "plane": "core",
@@ -864,8 +864,8 @@
         ".github",
         "buildchain"
       ],
-      "commit": "f8061f1",
-      "version": "0.0.0-t60bf55eb.a324f024.fb09f799.0",
+      "commit": "1d0a757",
+      "version": "0.0.0-t60bf55eb.a324f024.d4c83065.0",
       "zone": "runtime",
       "plane": "abi",
       "specialize": false,
@@ -918,7 +918,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "7aec327",
+      "commit": "0bc199b",
       "version": "11.0.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -1007,7 +1007,7 @@
         "UGDF",
         "Osmium"
       ],
-      "commit": "d3a2b37",
+      "commit": "7907421",
       "version": "0.0.0-tb695c79c.8d5617aa.76e8b257.0",
       "zone": "runtime",
       "plane": "core",
@@ -1043,7 +1043,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "ea906d5",
+      "commit": "be5c009",
       "version": "0.0.0-t32388650.9c38a7c7.2f03f4be.0",
       "zone": "toolchain",
       "plane": "core",
@@ -1060,7 +1060,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "49c27fb",
+      "commit": "8740e32",
       "version": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
       "zone": "runtime",
       "plane": "policy",
@@ -1334,7 +1334,7 @@
         "stealify/stealify",
         "stealify/lang"
       ],
-      "commit": "8e644b4",
+      "commit": "8117e4a",
       "version": "0.0.0",
       "status": "active",
       "notes": "Node.js Stealify integration (defineBuild, runMain, b8g-cc, b8g-stealify-abi.h)."
@@ -1408,7 +1408,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "d4ec78b",
+      "commit": "e13db52",
       "version": "0.0.0",
       "zone": "runtime",
       "plane": "policy",
