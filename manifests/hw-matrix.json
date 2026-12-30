@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/hw-matrix",
-  "updatedAt": "2026-12-30T06:57:32.697Z",
+  "updatedAt": "2026-12-30T07:02:52.890Z",
   "pools": [
     {
       "id": "ubuntu-24.04-x64",
@@ -37,6 +37,19 @@
         "profile:web-rtc-https"
       ],
       "description": "Any modern browser (Safari, Chrome, Edge, Firefox) via HTTPS + WebRTC DTLS-SRTP."
+    },
+    {
+      "id": "wsl2-rtx4060ti-x64",
+      "os": "linux",
+      "arch": "x64",
+      "labels": [
+        "os:linux",
+        "arch:x64",
+        "gpu:nvidia-rtx4060ti",
+        "env:wsl2",
+        "codec:nvdec-nvenc"
+      ],
+      "description": "WSL2 Ubuntu x64 kernel 6.18.58.1 with /dev/dxg and NVIDIA GeForce RTX 4060 Ti CUDA/NVDEC/NVENC passthrough."
     }
   ],
   "evidence": [
@@ -111,6 +124,24 @@
       },
       "runUrl": "https://github.com/awesome-os/UGDF/commit/34c5a45",
       "notes": "Verified live CUDA context + NVDEC H.264/HEVC decoder caps + NVENC 13.1 on RTX 4060 Ti via ugdf_video_codec_loader --selftest."
+    },
+    {
+      "target": "UGDF",
+      "triplet": "0.0.0-t60bf55eb.a324f024.fb09f799.0",
+      "poolId": "wsl2-rtx4060ti-x64",
+      "status": "verified",
+      "flags": {
+        "abiSelfTestPassed": true,
+        "avcodecVersion": 0,
+        "cudaCtxVerified": true,
+        "cudaDeviceName": "NVIDIA GeForce RTX 4060 Ti",
+        "nvencApiVersion": "13.1",
+        "nvdecH264Supported": true,
+        "nvdecHevcSupported": true,
+        "isHardwareCodec": true
+      },
+      "runUrl": "https://github.com/awesome-os/UGDF/commit/f0c4fce",
+      "notes": "Verified live CUDA context + NVDEC H.264/HEVC + NVENC 13.1 natively on Linux/WSL2 (zero FFmpeg, zero SDK headers)."
     },
     {
       "target": "user-interfaces",
