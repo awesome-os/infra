@@ -56,7 +56,14 @@ test('aos-cap-mcp serves MCP initialize, tools/list, and all 4 agent-cap tools o
       arguments: { target: 'UGDF', os: 'windows', requireHardwareCodec: true },
     });
     const reqData = (req.result as { structuredContent: { status: string } }).structuredContent;
-    assert.equal(reqData.status, 'partial');
+    assert.equal(reqData.status, 'hit');
+
+    const browserReq = await call(8, 'tools/call', {
+      name: 'aos_cap_request',
+      arguments: { target: 'cap-chromium-content', requireNativeBrowser: true },
+    });
+    const browserData = (browserReq.result as { structuredContent: { status: string } }).structuredContent;
+    assert.equal(browserData.status, 'partial');
 
     const okConsume = await call(6, 'tools/call', {
       name: 'aos_cap_consume',

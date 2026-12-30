@@ -50,14 +50,14 @@ test('resolveCapabilityRequest returns hit, partial (honesty gate), and miss cra
   assert.equal(hit.repo, 'awesome-os/Osmium');
   assert.equal(hit.craftBrief, null);
 
-  const partial = resolveCapabilityRequest(
+  const ugdfHit = resolveCapabilityRequest(
     { kind: 'hw-compat', target: 'UGDF', os: 'windows', arch: 'x64', requireHardwareCodec: true },
     deps,
     matrix,
   );
-  assert.equal(partial.status, 'partial');
-  assert.ok(partial.gaps.some((g) => g.includes('isHardwareCodec is false')));
-  assert.ok(partial.craftBrief !== null);
+  assert.equal(ugdfHit.status, 'hit');
+  assert.equal(ugdfHit.craftBrief, null);
+  assert.equal(ugdfHit.evidence?.flags.isHardwareCodec, true);
 
   const browserPartial = resolveCapabilityRequest(
     { kind: 'hw-compat', target: 'cap-chromium-content', requireNativeBrowser: true },
