@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/ecosystem-radar",
-  "updatedAt": "2026-12-30T07:22:21.243Z",
+  "updatedAt": "2026-12-31T13:45:39.238Z",
   "orgs": [
     {
       "org": "awesome-os",
-      "repoCount": 226,
+      "repoCount": 228,
       "totalStars": 13,
-      "openIssues": 27
+      "openIssues": 28
     },
     {
       "org": "stealify",
@@ -22,23 +22,71 @@
       "category": "ui-ide",
       "relatesTo": "user-interfaces",
       "branch": "main",
-      "sha": "3f331b1ece484263729b993927724658f40426ae",
-      "pushedAt": "2026-12-29T21:23:15Z",
-      "stars": 248,
-      "openIssues": 59,
-      "latestTag": "desktop-v0.13.0",
-      "releaseDownloads": 735
+      "sha": "2610cd1a323713f9ec287df466c892ffbac985e3",
+      "pushedAt": "2026-12-31T13:41:54Z",
+      "stars": 255,
+      "openIssues": 30,
+      "latestTag": "release-v0.13.1",
+      "releaseDownloads": 746
+    },
+    {
+      "repo": "awesome-os/agent-platform",
+      "category": "ai-platform",
+      "relatesTo": "agent-platform",
+      "branch": "main",
+      "sha": "866026878413679f1e473442732b0238ed6a3ace",
+      "pushedAt": "2026-12-30T15:42:07Z",
+      "stars": 0,
+      "openIssues": 0,
+      "latestTag": null,
+      "releaseDownloads": 0
+    },
+    {
+      "repo": "awesome-os/ai-colibri",
+      "category": "ai-inference",
+      "relatesTo": "ai-colibri",
+      "branch": "main",
+      "sha": "c223690f6e87859ddf922e30c37fa3cf90c958e9",
+      "pushedAt": "2026-12-20T17:09:50Z",
+      "stars": 0,
+      "openIssues": 0,
+      "latestTag": null,
+      "releaseDownloads": 0
+    },
+    {
+      "repo": "awesome-os/cap-analytics",
+      "category": "analytics",
+      "relatesTo": "awesome-os/cap-analytics",
+      "branch": "main",
+      "sha": "fa91fa3d755fd227f704a43e8ef0cf18c7c4a07c",
+      "pushedAt": "2026-12-30T08:28:29Z",
+      "stars": 0,
+      "openIssues": 0,
+      "latestTag": null,
+      "releaseDownloads": 0
+    },
+    {
+      "repo": "awesome-os/chromium-baseline",
+      "category": "browser-runtime",
+      "relatesTo": "awesome-os/chromium-baseline",
+      "branch": "main",
+      "sha": "62d91bcd84abef068fd9248e50bfbcfa85f630d7",
+      "pushedAt": "2026-12-31T12:53:52Z",
+      "stars": 0,
+      "openIssues": 1,
+      "latestTag": "atomic-tu-45445dc8-160.0.8187.0",
+      "releaseDownloads": 12619
     },
     {
       "repo": "google/dawn",
       "category": "webgpu",
       "relatesTo": "cap-dawn",
       "branch": "main",
-      "sha": "c8e9e5be8f83d4d84939fc132ccd653ec06acb74",
-      "pushedAt": "2026-12-30T05:20:29Z",
-      "stars": 1265,
+      "sha": "8a0aa237d18a670bb52e0bdf6d87b00d7acc0109",
+      "pushedAt": "2026-12-31T08:56:32Z",
+      "stars": 1266,
       "openIssues": 30,
-      "latestTag": "v20261228.191009",
+      "latestTag": "v20261229.211901",
       "releaseDownloads": 0
     },
     {
@@ -46,48 +94,72 @@
       "category": "analytics",
       "relatesTo": "cap-analytics",
       "branch": "6.x-dev",
-      "sha": "d9520763eb1431ce9c62cf65edefba97747db925",
-      "pushedAt": "2026-12-30T03:49:33Z",
-      "stars": 22142,
-      "openIssues": 2411,
+      "sha": "27325684f1e741bf8edc0a06e6457659636595a0",
+      "pushedAt": "2026-12-31T10:40:30Z",
+      "stars": 22144,
+      "openIssues": 2412,
       "latestTag": "6.0.1",
-      "releaseDownloads": 9273
+      "releaseDownloads": 9499
     },
     {
       "repo": "rysana-os/ftlc",
       "category": "compiler",
       "relatesTo": "stealify/lang",
       "branch": "master",
-      "sha": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
-      "pushedAt": "2026-12-29T14:02:16Z",
-      "stars": 2083,
-      "openIssues": 876,
-      "latestTag": "0.5.5",
-      "releaseDownloads": 21531
+      "sha": "7233e2ee3a1d51f7301efe9fee13c26480c48b9e",
+      "pushedAt": "2026-12-31T12:38:08Z",
+      "stars": 2224,
+      "openIssues": 1527,
+      "latestTag": "0.5.10",
+      "releaseDownloads": 27784
+    },
+    {
+      "repo": "sebvannistel/gpu2exe",
+      "category": "compiler",
+      "relatesTo": "cap-holo-compiler",
+      "branch": "main",
+      "sha": "f9dd6a682204b1dae3b5d59c6bd6aaa1d1364e2e",
+      "pushedAt": "2026-12-31T12:36:49Z",
+      "stars": 4,
+      "openIssues": 1,
+      "latestTag": "v0.1.2",
+      "releaseDownloads": 9
+    },
+    {
+      "repo": "stealify/node",
+      "category": "runtime-bridge",
+      "relatesTo": "stealify/node",
+      "branch": "main",
+      "sha": "8117e4aa005a097e411ef3aadb1c35b8aafc06e6",
+      "pushedAt": "2026-12-30T08:41:46Z",
+      "stars": 0,
+      "openIssues": 1,
+      "latestTag": "v0.1.0",
+      "releaseDownloads": 6
     },
     {
       "repo": "Unayung/omaportal",
       "category": "remote-display",
       "relatesTo": "UGDF",
       "branch": "main",
-      "sha": "9e909674794c3d365d14421d54acb761870da219",
-      "pushedAt": "2026-12-30T06:03:14Z",
-      "stars": 27,
+      "sha": "1638bbc0eb8d2165aaf0368e965a2be430d2db6a",
+      "pushedAt": "2026-12-31T01:36:42Z",
+      "stars": 28,
       "openIssues": 5,
-      "latestTag": "v0.4.9",
-      "releaseDownloads": 322
+      "latestTag": "v0.5.0",
+      "releaseDownloads": 372
     },
     {
       "repo": "wcandillon/react-native-skia",
       "category": "graphics",
       "relatesTo": "react-native-ugdf",
       "branch": "main",
-      "sha": "28bc9bca7c547c1ada7bca6c335731d3f5ed4246",
-      "pushedAt": "2026-12-30T00:36:47Z",
-      "stars": 8830,
+      "sha": "afa26a2b2c73fca67cd5f0adeaacab54a28319fa",
+      "pushedAt": "2026-12-31T13:27:06Z",
+      "stars": 8832,
       "openIssues": 125,
       "latestTag": "v3.15.1",
-      "releaseDownloads": 67584
+      "releaseDownloads": 70518
     }
   ]
 }
