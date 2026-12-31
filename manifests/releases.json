@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-31T14:11:34.302Z",
+  "updatedAt": "2026-12-31T23:20:55.282Z",
   "mirrors": [
     {
       "id": "github",
@@ -24,7 +24,7 @@
   ],
   "repoCount": 29,
   "totalReleases": 86,
-  "totalAssets": 1255,
+  "totalAssets": 1256,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -2189,13 +2189,13 @@
       "fullName": "awesome-os/chromium-baseline",
       "releaseCount": 5,
       "latestTag": "atomic-tu-45445dc8-160.0.8187.0",
-      "latestTriplet": "0.0.0-tb842414f.4ea52ceb.b2f68c92.0",
+      "latestTriplet": "0.0.0-ta9da491e.45db1cab.833b284d.0",
       "latestPublishedAt": "2026-12-30T21:16:10Z",
       "releasesMdUrl": "https://github.com/awesome-os/chromium-baseline/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "atomic-tu-45445dc8-160.0.8187.0",
-          "triplet": "0.0.0-tb842414f.4ea52ceb.b2f68c92.0",
+          "triplet": "0.0.0-ta9da491e.45db1cab.833b284d.0",
           "name": "Atomic Content TU Shards (atomic-tu-45445dc8-160.0.8187.0)",
           "publishedAt": "2026-12-30T21:16:10Z",
           "prerelease": false,
@@ -2204,8 +2204,8 @@
           "assets": [
             {
               "name": "SHA512SUMS.txt",
-              "sizeBytes": 172,
-              "sha256": "1865ce6b985eabde53294c493fb29e3e69dcb0b5d0680ced6418040a2f78783f",
+              "sizeBytes": 171,
+              "sha256": "ad05f0accf72733ebde9956df8427424a281aeb2cceaed67871fdbb16c2f5b84",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/SHA512SUMS.txt",
               "contentType": "text/plain; charset=utf-8"
             },
@@ -2214,6 +2214,13 @@
               "sizeBytes": 23482317,
               "sha256": "8f07bf5caeddb3cdf7e1b1f63246bebf8a95e24f07271df7c11905cac81729ab",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-base-net-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-gpu-ipc-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 55489441,
+              "sha256": "2b3a816bfcb8c8e5e076fc4efe71823092b9a449b2843c91bc8dcb862ef2c5da",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-gpu-ipc-45445dc8-160.0.8187.0.tar.zst",
               "contentType": "application/zstd"
             },
             {
@@ -3317,7 +3324,7 @@
         },
         {
           "tagName": "v11-chromium-baseline-latest",
-          "triplet": "0.0.0-tba261517.f01c8ddd.637ad7cd.0",
+          "triplet": "0.0.0-tba261517.c1928e9c.25e86d4f.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -3326,15 +3333,15 @@
           "assets": [
             {
               "name": "chromium-baseline-linux-x86_64-holo-v11.tar.gz",
-              "sizeBytes": 39531,
-              "sha256": "a1fba0b0b829cd5d1d7f4015803a373346ff58c13726aa2afec7a846bb32aa7c",
+              "sizeBytes": 39533,
+              "sha256": "0fda40f428acb026009c8a50ebfd41dddefe029c8c84af12ce0baf8bfa2d9fe3",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/chromium-baseline-linux-x86_64-holo-v11.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-v11-manifest.json",
               "sizeBytes": 4627,
-              "sha256": "210bae975d0440074cb1498fcbefc093fac61f1dccf1e96e2a52411048d6cbb2",
+              "sha256": "ae4e91da9f3eab4f0ada4b6ead57af6f0d4452d88fbee95397759683795756f2",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/holo-v11-manifest.json",
               "contentType": "application/json"
             },
