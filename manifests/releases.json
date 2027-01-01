@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2026-12-31T23:20:55.282Z",
+  "updatedAt": "2027-01-01T06:10:25.915Z",
   "mirrors": [
     {
       "id": "github",
@@ -3324,7 +3324,7 @@
         },
         {
           "tagName": "v11-chromium-baseline-latest",
-          "triplet": "0.0.0-tba261517.c1928e9c.25e86d4f.0",
+          "triplet": "0.0.0-tba261517.142c786d.9b12f06d.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -3333,15 +3333,15 @@
           "assets": [
             {
               "name": "chromium-baseline-linux-x86_64-holo-v11.tar.gz",
-              "sizeBytes": 39533,
-              "sha256": "0fda40f428acb026009c8a50ebfd41dddefe029c8c84af12ce0baf8bfa2d9fe3",
+              "sizeBytes": 39534,
+              "sha256": "8133c8a9a1d8451734b9d7b09351ab5735578ae4f06768a2c847baf37dfd5de3",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/chromium-baseline-linux-x86_64-holo-v11.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-v11-manifest.json",
               "sizeBytes": 4627,
-              "sha256": "ae4e91da9f3eab4f0ada4b6ead57af6f0d4452d88fbee95397759683795756f2",
+              "sha256": "cceb8c6c07d3ad9d83ab078a8c7025199ac6b6b783900480e21f5a2c48af4ab2",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/holo-v11-manifest.json",
               "contentType": "application/json"
             },
