@@ -43,6 +43,16 @@
       "relatesTo": "cap-holo-compiler"
     },
     {
+      "repo": "drakestapleton/cuda.blood",
+      "category": "llm-runtime",
+      "relatesTo": "ai-colibri"
+    },
+    {
+      "repo": "drakestapleton/omega-mv",
+      "category": "compiler",
+      "relatesTo": "cap-holo-compiler"
+    },
+    {
       "repo": "awesome-os/agent-platform",
       "category": "ai-platform",
       "relatesTo": "agent-platform"
@@ -66,6 +76,16 @@
       "repo": "stealify/node",
       "category": "runtime-bridge",
       "relatesTo": "stealify/node"
+    },
+    {
+      "repo": "awesome-os/engineering-skills",
+      "category": "internal",
+      "relatesTo": "awesome-os/engineering-skills"
+    },
+    {
+      "repo": "awesome-os/b8g-benchmarks",
+      "category": "internal",
+      "relatesTo": "awesome-os/b8g-benchmarks"
     }
   ]
 }
