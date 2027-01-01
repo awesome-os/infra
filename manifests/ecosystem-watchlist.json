@@ -86,6 +86,11 @@
       "repo": "awesome-os/b8g-benchmarks",
       "category": "internal",
       "relatesTo": "awesome-os/b8g-benchmarks"
+    },
+    {
+      "repo": "constantterm/gln",
+      "category": "formal-verification",
+      "relatesTo": "algebras/proofs"
     }
   ]
 }
