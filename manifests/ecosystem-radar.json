@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "awesome-os/ecosystem-radar",
-  "updatedAt": "2027-01-01T14:20:04.423Z",
+  "updatedAt": "2027-01-02T12:53:31.854Z",
   "orgs": [
     {
       "org": "awesome-os",
@@ -22,20 +22,20 @@
       "category": "ui-ide",
       "relatesTo": "user-interfaces",
       "branch": "main",
-      "sha": "ef8b6e15317b0c52be2ed8107af6e32b02f8c039",
-      "pushedAt": "2027-01-01T12:37:52Z",
-      "stars": 258,
-      "openIssues": 33,
-      "latestTag": "release-v0.13.2",
-      "releaseDownloads": 791
+      "sha": "43afc6462998ee2fa824a68f88ffeaaddc64f55f",
+      "pushedAt": "2027-01-02T12:52:09Z",
+      "stars": 261,
+      "openIssues": 68,
+      "latestTag": "release-v0.13.3",
+      "releaseDownloads": 796
     },
     {
       "repo": "awesome-os/agent-platform",
       "category": "ai-platform",
       "relatesTo": "agent-platform",
       "branch": "main",
-      "sha": "866026878413679f1e473442732b0238ed6a3ace",
-      "pushedAt": "2026-12-30T15:42:07Z",
+      "sha": "b402ce2a5ab705e1758541bcbeedabcfcd42e594",
+      "pushedAt": "2027-01-01T14:39:48Z",
       "stars": 0,
       "openIssues": 0,
       "latestTag": null,
@@ -82,12 +82,12 @@
       "category": "browser-runtime",
       "relatesTo": "awesome-os/chromium-baseline",
       "branch": "main",
-      "sha": "b04e59eb58a2787462a4b9ac9ace29f485929e8d",
-      "pushedAt": "2027-01-01T12:55:19Z",
+      "sha": "dd2b287ea122d68e8e5a8f2c426a5b13274b3be5",
+      "pushedAt": "2027-01-02T12:05:59Z",
       "stars": 0,
       "openIssues": 1,
       "latestTag": "atomic-plan-45445dc8-160.0.8187.0",
-      "releaseDownloads": 15465
+      "releaseDownloads": 17109
     },
     {
       "repo": "awesome-os/engineering-skills",
@@ -102,13 +102,25 @@
       "releaseDownloads": 0
     },
     {
+      "repo": "constantterm/gln",
+      "category": "formal-verification",
+      "relatesTo": "algebras/proofs",
+      "branch": "main",
+      "sha": "9924a353b78b2920c20fdf585ae0e302d6206451",
+      "pushedAt": "2026-12-29T06:49:31Z",
+      "stars": 3170,
+      "openIssues": 282,
+      "latestTag": null,
+      "releaseDownloads": 0
+    },
+    {
       "repo": "drakestapleton/cuda.blood",
       "category": "llm-runtime",
       "relatesTo": "ai-colibri",
       "branch": "main",
-      "sha": "69563a9cbd2fad30bd7c45982f577fce7d953a4c",
-      "pushedAt": "2027-01-01T07:00:01Z",
-      "stars": 15,
+      "sha": "0050335aa3d8a158d627ae334d4bbd7879f554a7",
+      "pushedAt": "2027-01-02T00:03:46Z",
+      "stars": 39,
       "openIssues": 0,
       "latestTag": null,
       "releaseDownloads": 0
@@ -118,12 +130,12 @@
       "category": "compiler",
       "relatesTo": "cap-holo-compiler",
       "branch": "main",
-      "sha": "004764e6a34b8ef04e0b00e50aecff417930a619",
-      "pushedAt": "2027-01-01T05:23:48Z",
+      "sha": "6570977485f99339a38f5108a65e04dc4b117971",
+      "pushedAt": "2027-01-01T22:13:25Z",
       "stars": 35,
-      "openIssues": 2,
+      "openIssues": 3,
       "latestTag": "v2.1.7",
-      "releaseDownloads": 948
+      "releaseDownloads": 1037
     },
     {
       "repo": "google/dawn",
@@ -131,10 +143,10 @@
       "relatesTo": "cap-dawn",
       "branch": "main",
       "sha": "344a93a43667dc092deb47f5bbf030da83983511",
-      "pushedAt": "2027-01-01T09:24:27Z",
+      "pushedAt": "2027-01-02T07:54:55Z",
       "stars": 1271,
       "openIssues": 30,
-      "latestTag": "v20261229.211901",
+      "latestTag": "v20270101.012301",
       "releaseDownloads": 0
     },
     {
@@ -144,22 +156,22 @@
       "branch": "6.x-dev",
       "sha": "27325684f1e741bf8edc0a06e6457659636595a0",
       "pushedAt": "2027-01-01T04:57:12Z",
-      "stars": 22143,
-      "openIssues": 2415,
+      "stars": 22147,
+      "openIssues": 2417,
       "latestTag": "6.0.1",
-      "releaseDownloads": 9627
+      "releaseDownloads": 9788
     },
     {
       "repo": "rysana-os/ftlc",
       "category": "compiler",
       "relatesTo": "stealify/lang",
       "branch": "master",
-      "sha": "a7bc9d71f1ce9a68d298d2e1794a944967b900c3",
-      "pushedAt": "2027-01-01T07:15:10Z",
-      "stars": 2299,
-      "openIssues": 1402,
-      "latestTag": "0.6.1",
-      "releaseDownloads": 33730
+      "sha": "3a914e2e60a86c6627d2d1d6909faa0cd95097d5",
+      "pushedAt": "2027-01-02T12:35:58Z",
+      "stars": 2363,
+      "openIssues": 1596,
+      "latestTag": "0.6.3",
+      "releaseDownloads": 39842
     },
     {
       "repo": "sebvannistel/gpu2exe",
@@ -168,7 +180,7 @@
       "branch": "main",
       "sha": "9058e07bf8dbae29c824bd50b9406d45e31e21b4",
       "pushedAt": "2026-12-31T16:48:04Z",
-      "stars": 4,
+      "stars": 5,
       "openIssues": 2,
       "latestTag": "v0.1.3",
       "releaseDownloads": 13
@@ -202,12 +214,12 @@
       "category": "graphics",
       "relatesTo": "react-native-ugdf",
       "branch": "main",
-      "sha": "95e6db488e925bbbe515d331ccb1cea35327718e",
-      "pushedAt": "2026-12-31T17:06:54Z",
-      "stars": 8832,
-      "openIssues": 124,
+      "sha": "a1a8f015ca36be38cafb809d7a97b728568ed05f",
+      "pushedAt": "2027-01-01T21:06:34Z",
+      "stars": 8835,
+      "openIssues": 125,
       "latestTag": "v3.15.1",
-      "releaseDownloads": 72529
+      "releaseDownloads": 74525
     }
   ]
 }
