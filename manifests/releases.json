@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2027-01-01T19:40:05.942Z",
+  "updatedAt": "2027-01-02T05:38:35.844Z",
   "mirrors": [
     {
       "id": "github",
@@ -24,7 +24,7 @@
   ],
   "repoCount": 29,
   "totalReleases": 87,
-  "totalAssets": 1259,
+  "totalAssets": 1265,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -2220,7 +2220,7 @@
         },
         {
           "tagName": "atomic-tu-45445dc8-160.0.8187.0",
-          "triplet": "0.0.0-t2fa29be2.d56403a0.a2e0597e.0",
+          "triplet": "0.0.0-tdf4df92f.ef7a9c96.e72ade56.0",
           "name": "Atomic Content TU Shards (atomic-tu-45445dc8-160.0.8187.0)",
           "publishedAt": "2026-12-30T21:16:10Z",
           "prerelease": false,
@@ -2233,6 +2233,48 @@
               "sha256": "8f07bf5caeddb3cdf7e1b1f63246bebf8a95e24f07271df7c11905cac81729ab",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-base-net-45445dc8-160.0.8187.0.tar.zst",
               "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-blink-core-01-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 22,
+              "sha256": "f48f754672632c91725ada3f8682aa76df7b5f9af9030aee219a27b2a3f326a3",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-01-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-blink-core-01-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "sizeBytes": 177,
+              "sha256": "a84095700bea1b3d740d3531dcf98f332a58e6fd5cd7b706078c28f1a5a1d969",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-01-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "tu-blink-core-02-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 133040843,
+              "sha256": "87d79e2e33724d543ae154ae7e6658bc81c0f491ad3fedc64c57016729004c80",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-02-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-blink-core-02-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "sizeBytes": 177,
+              "sha256": "e5a6f464299da1790d75bd63938f5a53fcea8552a205c2f1f81a598de7031a44",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-02-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "tu-blink-platform-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 127362408,
+              "sha256": "3734b8de6908f8756f2eca41fe52818f3e85c1ff7cb6d1ca06880fdf163e3a8a",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-platform-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-blink-platform-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "sizeBytes": 178,
+              "sha256": "f3e32fc688a9066faa00122b2f4e4ebcb1367da3bd359a848da4c19bfcce5788",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-platform-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "contentType": "application/octet-stream"
             },
             {
               "name": "tu-cc-45445dc8-160.0.8187.0.tar.zst",
@@ -3356,7 +3398,7 @@
         },
         {
           "tagName": "v11-chromium-baseline-latest",
-          "triplet": "0.0.0-tba261517.6829c1f5.ad93afe0.0",
+          "triplet": "0.0.0-tba261517.c1928e9c.255e9fc6.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -3365,15 +3407,15 @@
           "assets": [
             {
               "name": "chromium-baseline-linux-x86_64-holo-v11.tar.gz",
-              "sizeBytes": 39530,
-              "sha256": "9042114931add8f4152a6fcbe15ece58c26822c664b137a75bb64805e7288328",
+              "sizeBytes": 39533,
+              "sha256": "fb37fd1a26bd76ae81d1723e84f5fb33ebce93156a5fb4c81f35b63477675801",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/chromium-baseline-linux-x86_64-holo-v11.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-v11-manifest.json",
               "sizeBytes": 4627,
-              "sha256": "72fc202f408cd62b295896ba6261349cce51cfc56d4b00dc37804d46cf3f1074",
+              "sha256": "bad28e4835e45b75c2e48889fc9421e094c7b2b04d97f3511f5a63dce4c9903a",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/holo-v11-manifest.json",
               "contentType": "application/json"
             },
