@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "org": "awesome-os",
-  "updatedAt": "2027-01-02T05:38:35.844Z",
+  "updatedAt": "2027-01-02T13:22:08.873Z",
   "mirrors": [
     {
       "id": "github",
@@ -24,7 +24,7 @@
   ],
   "repoCount": 29,
   "totalReleases": 87,
-  "totalAssets": 1265,
+  "totalAssets": 1267,
   "repos": [
     {
       "repo": "awesome-oci",
@@ -432,13 +432,13 @@
       "fullName": "dockerimages/awesome-os",
       "releaseCount": 1,
       "latestTag": "v11-oci-latest",
-      "latestTriplet": "0.0.0-tff491782.96dd98d3.6e0d3bfb.0",
+      "latestTriplet": "0.0.0-tff491782.53de151b.a7170656.0",
       "latestPublishedAt": "2026-12-24T23:15:21Z",
       "releasesMdUrl": "https://github.com/dockerimages/awesome-os/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-oci-latest",
-          "triplet": "0.0.0-tff491782.96dd98d3.6e0d3bfb.0",
+          "triplet": "0.0.0-tff491782.53de151b.a7170656.0",
           "name": "Awesome-OS Holo v11 Public OCI Images (v11-oci-latest)",
           "publishedAt": "2026-12-24T23:15:21Z",
           "prerelease": false,
@@ -447,127 +447,127 @@
           "assets": [
             {
               "name": "holo-cpp-linux-amd64.oci.tar.gz",
-              "sizeBytes": 7987455,
-              "sha256": "1178de0ff4233c961e1491f05898d7d01faa2d698be795aebe268e73835f0baa",
+              "sizeBytes": 7988449,
+              "sha256": "4da9cdaa47f807a467a05b38430a9b8ca0c42fe653e0dd2af2d0ab442ed68beb",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-cpp-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-lite-linux-amd64.oci.tar.gz",
-              "sizeBytes": 71143833,
-              "sha256": "77d1aeeacac1ca3088c16d18338766443226de6eb13bc14ed9a6081b01adb2a1",
+              "sizeBytes": 71145910,
+              "sha256": "865987d90a26e476b0a5359b10ba763b1c03055a60c81549442880d1d7022c9c",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-e2e-lite-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-runner-linux-amd64.oci.tar.gz",
-              "sizeBytes": 259201577,
-              "sha256": "d6ab8df74b9e1d35242c921f5ebb97186d879cdf6d90f468d77b6de5fb2a4e80",
+              "sizeBytes": 259206930,
+              "sha256": "2c84a2dbe8e15a59c7ac454bb6d6131c9297584f1a89159520e20671917840ce",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-e2e-runner-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-jvm-linux-amd64.oci.tar.gz",
-              "sizeBytes": 76933147,
-              "sha256": "faa56db2caf0464cff17fa6eb572a6c5760e2932ec032d26264db8b475924083",
+              "sizeBytes": 76933346,
+              "sha256": "9c5ba724dc39fa7269c1969ebffc40dd770820e21b1c2494a7e20d956c1532dc",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-jvm-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-node-linux-amd64.oci.tar.gz",
-              "sizeBytes": 59656619,
-              "sha256": "7a893f7bcb79ea5863516e435a836d25f6c8b1b601f818a7c4a1e5a4dbb3a7da",
+              "sizeBytes": 59653780,
+              "sha256": "735a36688bb2fea5eb9e48b47ca79379f7f6e2398f8e040c7937ffcbc12e3983",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-node-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-php-linux-amd64.oci.tar.gz",
-              "sizeBytes": 50407232,
-              "sha256": "6f2eab0567392055faecdc8c11c96e0af3d1bff03f3633146ca705ffffffcc30",
+              "sizeBytes": 50407605,
+              "sha256": "0c4f011a5880618d11bb06a7e8a40d8e40f30e60aa01963fd8ffc99ff0bbd866",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-php-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-py-linux-amd64.oci.tar.gz",
-              "sizeBytes": 19935437,
-              "sha256": "1af17bd5dec032ee1b781786e400f95f06cc2fcf98cd5e7361e119a7a69a016a",
+              "sizeBytes": 19935433,
+              "sha256": "aaa7d60baaddc0cef6ecc9c3f656e2f8c829c208e2dbe9dc358660ae45576d95",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-py-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-ruby-linux-amd64.oci.tar.gz",
-              "sizeBytes": 51057343,
-              "sha256": "688dec33fa134fa02c74bf2ffa68d922b2932ff526e3dfcb81952582fbb4bf6b",
+              "sizeBytes": 51057042,
+              "sha256": "43ace4c27e37cc9c32275d0a938f63b6b77fef152eba476a87d7ef1439861408",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/holo-ruby-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "SHA512SUMS-holo-cpp.txt",
               "sizeBytes": 162,
-              "sha256": "296c12759f4e784736544a7878e15eddb57a05b8b859ed281b75c6ac386366de",
+              "sha256": "e83493d2c1b69e83aa2fc2a347f84a34ee8779ca926d616778a6331a3e8822de",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-cpp.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-lite.txt",
               "sizeBytes": 167,
-              "sha256": "0b305ead77ef05c098a335e0a78c9e4760ad79531221ad0b379454dd7880d0db",
+              "sha256": "3372dec0a753a426b82d5ec89615160204441cfcbfac508a0bb17beccd88d1f2",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-lite.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-runner.txt",
               "sizeBytes": 169,
-              "sha256": "ab728797f970e927b7c9bfab4ef74c9cf3c1108d86d28205d08569efe7831f96",
+              "sha256": "4b863f99d62de7b44be06088c8c7092ad76cf7f62da117ecb06b1507b1db1810",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-runner.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-jvm.txt",
               "sizeBytes": 162,
-              "sha256": "df68a74982627d1e936ef7868521f6cf4d2e60c0296e5d4b6f7824791ac5cb46",
+              "sha256": "006ab19542dd033b008f85e9f4e1d7c78a20d2958c52f84a0b0feff55630b321",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-jvm.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-node.txt",
               "sizeBytes": 163,
-              "sha256": "9b4302e92705a0175cc58b4531b1373228f369a65eca8bc4bd74be5e6c62fee6",
+              "sha256": "9d39479923714f6bb223cd1a1480d91eb167a4b265d7d16d2daf81418eb1b728",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-node.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-php.txt",
               "sizeBytes": 162,
-              "sha256": "5302418e21f63db1c21dd3ee5d6213811b0db4f4c552e862d9f846898b3112d0",
+              "sha256": "6e43819139509c96730e3245e3bdf159394168e2b9f25d67c79328317a3fc39d",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-php.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-py.txt",
               "sizeBytes": 161,
-              "sha256": "f66165956580a7b59e8405e1f978eb8795fb9041d3df93f41ba029e35d44028e",
+              "sha256": "098d0bd6f5ade776c2f0d59c3d2f6c619cd914d0d199f3cf4d3cfabcc0e15426",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-py.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-ruby.txt",
               "sizeBytes": 163,
-              "sha256": "0522e8a12432f0adb1e29b188fcd4be1ff7bcf2882594734f103b8d0583be0f1",
+              "sha256": "ef957041afa043e4f6229abee7a4152937897a92deb58322e8f2b4039d6df7e5",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-holo-ruby.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-t2linux.txt",
               "sizeBytes": 161,
-              "sha256": "70e41c489e4effa8ef630f0ff2e1608b693e24a1e17ea68e69dfff4aed10ce9d",
+              "sha256": "6cf401c6aaf45a82e058a3bba02c6f72da2460302038395ed2180d944c375e12",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/SHA512SUMS-t2linux.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "t2linux-linux-amd64.oci.tar.gz",
-              "sizeBytes": 5178355,
-              "sha256": "952c49a2d76cfd692d4bfba1c2f9353720958a5a42aab999a5b05798feccaf19",
+              "sizeBytes": 5178202,
+              "sha256": "0f8fbb4e938e516a45be9ef9189b654514aadc5711796849aff6c93e543b98a6",
               "downloadUrl": "https://github.com/dockerimages/awesome-os/releases/download/v11-oci-latest/t2linux-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             }
@@ -2220,7 +2220,7 @@
         },
         {
           "tagName": "atomic-tu-45445dc8-160.0.8187.0",
-          "triplet": "0.0.0-tdf4df92f.ef7a9c96.e72ade56.0",
+          "triplet": "0.0.0-t1376e175.298ebc44.956e4902.0",
           "name": "Atomic Content TU Shards (atomic-tu-45445dc8-160.0.8187.0)",
           "publishedAt": "2026-12-30T21:16:10Z",
           "prerelease": false,
@@ -2260,6 +2260,20 @@
               "sizeBytes": 177,
               "sha256": "e5a6f464299da1790d75bd63938f5a53fcea8552a205c2f1f81a598de7031a44",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-02-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "name": "tu-blink-core-03-45445dc8-160.0.8187.0.tar.zst",
+              "sizeBytes": 162795830,
+              "sha256": "f564ec7ca7737b5e5975881f24a724c96ecd17b7b2d041bdea5f0690c65bd222",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-03-45445dc8-160.0.8187.0.tar.zst",
+              "contentType": "application/zstd"
+            },
+            {
+              "name": "tu-blink-core-03-45445dc8-160.0.8187.0.tar.zst.sha512",
+              "sizeBytes": 177,
+              "sha256": "22fd103e13ed22872852acfe0825e3b306b2a10d80095282d04aa6f430c52f05",
+              "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/atomic-tu-45445dc8-160.0.8187.0/tu-blink-core-03-45445dc8-160.0.8187.0.tar.zst.sha512",
               "contentType": "application/octet-stream"
             },
             {
@@ -3398,7 +3412,7 @@
         },
         {
           "tagName": "v11-chromium-baseline-latest",
-          "triplet": "0.0.0-tba261517.c1928e9c.255e9fc6.0",
+          "triplet": "0.0.0-tba261517.1e3f04f7.03c64502.0",
           "name": "Holo v11 Native Linux x86_64 (chromium-baseline)",
           "publishedAt": "2026-11-26T20:49:23Z",
           "prerelease": false,
@@ -3407,15 +3421,15 @@
           "assets": [
             {
               "name": "chromium-baseline-linux-x86_64-holo-v11.tar.gz",
-              "sizeBytes": 39533,
-              "sha256": "fb37fd1a26bd76ae81d1723e84f5fb33ebce93156a5fb4c81f35b63477675801",
+              "sizeBytes": 39536,
+              "sha256": "5e76229a38c982e812f017c816c4f0513938992b4e300431b959e958b05d23fc",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/chromium-baseline-linux-x86_64-holo-v11.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-v11-manifest.json",
               "sizeBytes": 4627,
-              "sha256": "bad28e4835e45b75c2e48889fc9421e094c7b2b04d97f3511f5a63dce4c9903a",
+              "sha256": "89d4c7556796c24499cabebc1678ec4c24c5e7c157b738b7bed1150106ffe526",
               "downloadUrl": "https://github.com/awesome-os/chromium-baseline/releases/download/v11-chromium-baseline-latest/holo-v11-manifest.json",
               "contentType": "application/json"
             },
@@ -3783,13 +3797,13 @@
       "fullName": "awesome-os/dockerimages",
       "releaseCount": 1,
       "latestTag": "v11-oci-latest",
-      "latestTriplet": "0.0.0-t8d8e85ca.a00690f5.c3de24eb.0",
+      "latestTriplet": "0.0.0-t8d8e85ca.796ecc40.5b8d195c.0",
       "latestPublishedAt": "2026-11-26T21:49:24Z",
       "releasesMdUrl": "https://github.com/awesome-os/dockerimages/blob/main/RELEASES.md",
       "releases": [
         {
           "tagName": "v11-oci-latest",
-          "triplet": "0.0.0-t8d8e85ca.a00690f5.c3de24eb.0",
+          "triplet": "0.0.0-t8d8e85ca.796ecc40.5b8d195c.0",
           "name": "Awesome-OS Holo v11 Public OCI Images (v11-oci-latest)",
           "publishedAt": "2026-11-26T21:49:24Z",
           "prerelease": false,
@@ -3798,127 +3812,127 @@
           "assets": [
             {
               "name": "holo-cpp-linux-amd64.oci.tar.gz",
-              "sizeBytes": 7987623,
-              "sha256": "fc2f1e49efc219c3d3aade47f19139785a6f2620bf69bd06e235358f01bf17b2",
+              "sizeBytes": 7987391,
+              "sha256": "9343281fc5dc140be57ec0cb2ec7f2ff09ab893c23fae5bb07b1b3b59f6fd7b6",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-cpp-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-lite-linux-amd64.oci.tar.gz",
-              "sizeBytes": 71145826,
-              "sha256": "035da1033fa61e18396f2e0b92379e164c1621e89b37bc35ae36aea8fc069b41",
+              "sizeBytes": 71146223,
+              "sha256": "5b289ad4e6b919fa7314ebf011849cc0e8a0817eec853b364ffb27f34968eb27",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-e2e-lite-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-e2e-runner-linux-amd64.oci.tar.gz",
-              "sizeBytes": 259204967,
-              "sha256": "f2ffd9ae78d71726e2a7aafd686297a4a29c5f791477154590657b3ff0150126",
+              "sizeBytes": 259207901,
+              "sha256": "2c6ec1538fa22b07bf6ed8f0f9214b63d863b6bc9d60c738eb28fefc6d2579d8",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-e2e-runner-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-jvm-linux-amd64.oci.tar.gz",
-              "sizeBytes": 76932916,
-              "sha256": "6ee54e221936cefd8b4ddd05f41c63f41ebaffbc659ac26b62ccd4ab7c037f62",
+              "sizeBytes": 76932835,
+              "sha256": "7ecd66369bf52a7d4135f47e89d84ddde734851e92d6be68c8a721bf53c35d86",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-jvm-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-node-linux-amd64.oci.tar.gz",
-              "sizeBytes": 59653632,
-              "sha256": "dc8681e5d86fa8b8d8615f793e739497c0b4c5944e31336463ceec59ab8b2159",
+              "sizeBytes": 59651595,
+              "sha256": "91166f0f3ca97c1bad64740e2833a781f77eb1594db02879f63232dce8246f24",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-node-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-php-linux-amd64.oci.tar.gz",
-              "sizeBytes": 50397080,
-              "sha256": "95f16955ffe2d59ee6f748ad95bb3b10f978d2dae09d03de7dcbb0bb5b388fb1",
+              "sizeBytes": 50407027,
+              "sha256": "6b0256e09a9d82646d5b5fddbafc869bd205b36e1c2cf115c782ec5d7eb356e4",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-php-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-py-linux-amd64.oci.tar.gz",
-              "sizeBytes": 19935525,
-              "sha256": "c46c7e947b6feb2d016eb139e8f565c044ca2554a5faf55753838b7446478c7c",
+              "sizeBytes": 19935438,
+              "sha256": "6c129b15cd08fd2e3d483b723430c74bdafa674e8fc0951d6873386b67c6db81",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-py-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "holo-ruby-linux-amd64.oci.tar.gz",
-              "sizeBytes": 51057715,
-              "sha256": "a9a3bcaf2a8dc796bfff14a68c0e74aa1efeb52647ae33f77d975562f10c0d65",
+              "sizeBytes": 51057880,
+              "sha256": "7662e3f1966eb351a4945bb5c259cea2b5fc3b74509fa76628842245fa24c1a0",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/holo-ruby-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             },
             {
               "name": "SHA512SUMS-holo-cpp.txt",
               "sizeBytes": 162,
-              "sha256": "6331f78dc65e6c692cb168171879948f07775dbee4d7218a8c927bc37521d3e5",
+              "sha256": "3d815d3b21b96c6837316248040023ab9b8df8996a14dd95057ff9ae45c456b1",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-cpp.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-lite.txt",
               "sizeBytes": 167,
-              "sha256": "cb5f2690d977eecc5cfb9f8469daf7a1f2acf1443a78f94a8143004972097271",
+              "sha256": "5f11afa580d2dee62e6799385e8c8d8139d051afad415fc29f04d31957a52e16",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-lite.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-e2e-runner.txt",
               "sizeBytes": 169,
-              "sha256": "106d2a3493ba9101571ecf9f90ebfbeb2a01806828d4efc3da68ecd7ec86ad04",
+              "sha256": "1dae18b5b2f25b13e61f778e2ed7ba8944267e85c002e9e0147c0e7a54b9c1a2",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-e2e-runner.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-jvm.txt",
               "sizeBytes": 162,
-              "sha256": "9b21ba63b5d909c0eed1d6e20a9bb79ceaf7c3e1205336e5787988e06b4595b2",
+              "sha256": "837593810f529d0d7b90938e881994e9a8556ecac0e015d7cd9a3f85918a7d2c",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-jvm.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-node.txt",
               "sizeBytes": 163,
-              "sha256": "4f8321fec1f456b34041366b3d9bc39402b055a6fc522397792747bf5936dbe6",
+              "sha256": "5bd16a53b04fbc3872136118ee3d4dfafd590139105c36f2f78ddaf35b8e28e3",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-node.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-php.txt",
               "sizeBytes": 162,
-              "sha256": "4c2909ab427ab278858978ca9f1beef3cd3fd3db21c1387e02dceddf5b8fa0bd",
+              "sha256": "2a6faa508ea4e6533c9338d3113f4ca3ff3ac968307f9f8e7b77ac2fda9a045c",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-php.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-py.txt",
               "sizeBytes": 161,
-              "sha256": "8d50ee4a9e38e44d3cc351451ce9f88ad7c1a522a8e81385ab5907b43db59a19",
+              "sha256": "1f171c54197997b090ecea59fe1daf65759eddd9af7a2249cae7a7f3403e9892",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-py.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-holo-ruby.txt",
               "sizeBytes": 163,
-              "sha256": "40c12ebd666c4cc30672625366f001d73fa936004f05a388ef2f6d2cf707717e",
+              "sha256": "a2f85e6d6a33fd98c572b3e85587cd51433767be22737b36272aaa22d6021ab7",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-holo-ruby.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "SHA512SUMS-t2linux.txt",
               "sizeBytes": 161,
-              "sha256": "dc8c45b49ff7b9bb8afd25f399fd9e22400caf863cef1ff75cd40306482c4e98",
+              "sha256": "23ba140e4a7fc59022902e9917a97071cd8d3cd0ba120748d32faba27ca5edf1",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/SHA512SUMS-t2linux.txt",
               "contentType": "text/plain; charset=utf-8"
             },
             {
               "name": "t2linux-linux-amd64.oci.tar.gz",
-              "sizeBytes": 5178443,
-              "sha256": "b71eb575cef8f597e3c0ffb714cb5ef208da1d5d633934c3727d20a1115ffddb",
+              "sizeBytes": 5178532,
+              "sha256": "e7e9f912534e6b2df104aa6857bc95d0060ac6f7305e7c6457b4ae180e9f21bd",
               "downloadUrl": "https://github.com/awesome-os/dockerimages/releases/download/v11-oci-latest/t2linux-linux-amd64.oci.tar.gz",
               "contentType": "application/x-gtar"
             }
