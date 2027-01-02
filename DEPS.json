@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "org": "awesome-os",
   "license": "Apache-2.0",
-  "updatedAt": "2027-01-02T05:50:42.940Z",
+  "updatedAt": "2027-01-02T13:28:13.498Z",
   "repos": [
     {
       "name": ".github",
@@ -811,7 +811,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "40a976a",
+      "commit": "935a75a",
       "version": "0.0.0-tef50cca4.6b20004e.d99622d2.0",
       "zone": "runtime",
       "plane": "core",
@@ -918,7 +918,7 @@
         ".github",
         "buildchain"
       ],
-      "commit": "6b05673",
+      "commit": "6cd1e88",
       "version": "11.0.0",
       "zone": "toolchain",
       "plane": "abi",
@@ -1043,7 +1043,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "4ae1280",
+      "commit": "dd2b287",
       "version": "0.0.0-t32388650.9c38a7c7.2f03f4be.0",
       "zone": "toolchain",
       "plane": "core",
@@ -1060,7 +1060,7 @@
         "buildchain",
         "maintenance-workflows"
       ],
-      "commit": "b402ce2",
+      "commit": "ff634c4",
       "version": "0.0.0-t5f1b1860.cce80b97.1a5f0f92.0",
       "zone": "runtime",
       "plane": "policy",
